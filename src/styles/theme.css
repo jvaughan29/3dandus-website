@@ -13,8 +13,6 @@
   --color-danger: #b3261e;
   --color-hero-overlay: rgba(239, 224, 209, 0.92);
 
-  /* Typography: Le Jour Serif (brand heading font, not on Google Fonts) is
-     approximated by Italiana; secondary text (Glacial Indifference, also not on Google Fonts) is approximated by Roboto. */
   --font-body: var(--font-roboto), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-heading: var(--font-italiana), "Le Jour Serif", "Times New Roman", serif;
   --heading-weight: 400;
