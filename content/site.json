@@ -1,0 +1,42 @@
+{
+  "name": "Shop Name",
+  "tagline": "Placeholder tagline goes here",
+  "description": "Placeholder site description for search results and link previews.",
+  "url": "https://example.com.au",
+  "contactEmail": "hello@example.com.au",
+  "announcement": "Made to order in Australia. Placeholder announcement text.",
+  "acceptingOrders": true,
+  "pausedMessage": "We're not taking new orders right now. Please check back soon.",
+  "leadTime": "Made to order. Allow 5-10 business days before dispatch.",
+  "shippingFlat": 10,
+  "nav": [
+    { "label": "Shop", "href": "/products" },
+    { "label": "Blog", "href": "/blog" },
+    { "label": "About", "href": "/about" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "footerLinks": [
+    { "label": "Shipping & Returns", "href": "/shipping-returns" },
+    { "label": "Privacy Policy", "href": "/privacy" },
+    { "label": "Terms of Service", "href": "/terms" }
+  ],
+  "social": [
+    { "label": "Instagram", "href": "https://instagram.com/" },
+    { "label": "Facebook", "href": "https://facebook.com/" }
+  ],
+  "hero": {
+    "title": "Placeholder headline for the shop",
+    "subtitle": "A short line of placeholder copy describing what you make and who it's for.",
+    "ctaLabel": "Shop all products",
+    "ctaHref": "/products",
+    "image": "/images/hero.svg"
+  },
+  "home": {
+    "featuredHeading": "Featured products",
+    "storyHeading": "Our story",
+    "storyBody": "Placeholder paragraph about how the business started and what makes the products special. Replace this with your own words.",
+    "storyCtaLabel": "Read more",
+    "storyCtaHref": "/about",
+    "storyImage": "/images/story.svg"
+  }
+}

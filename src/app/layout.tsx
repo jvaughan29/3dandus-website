@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { Italiana, Roboto } from "next/font/google";
+import { CartProvider } from "@/components/CartProvider";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { getCatalog, getSite } from "@/lib/content";
+import "@/styles/globals.css";
+
+const italiana = Italiana({ weight: "400", subsets: ["latin"], variable: "--font-italiana", display: "swap" });
+const roboto = Roboto({ weight: ["400", "700"], style: ["normal", "italic"], subsets: ["latin"], variable: "--font-roboto", display: "swap" });
+
+const site = getSite();
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name} | ${site.tagline}`, template: `%s | ${site.name}` },
+  description: site.description,
+  openGraph: { siteName: site.name, type: "website", locale: "en_AU" },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-AU" className={`${italiana.variable} ${roboto.variable}`}>
+      <body>
+        <CartProvider catalog={getCatalog()}>
+          {site.announcement && <div className="announcement">{site.announcement}</div>}
+          <Header name={site.name} nav={site.nav} />
+          <main>{children}</main>
+          <Footer site={site} />
+        </CartProvider>
+      </body>
+    </html>
+  );
+}

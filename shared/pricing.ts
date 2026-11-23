@@ -1,0 +1,54 @@
+import type { CartItem, Catalog, CatalogProduct, Colour } from "./schema";
+
+export interface PricedLine {
+  product: CatalogProduct;
+  colour: Colour;
+  quantity: number;
+  lineCents: number;
+}
+
+export interface PricedCart {
+  lines: PricedLine[];
+  subtotalCents: number;
+  shippingCents: number;
+  totalCents: number;
+}
+
+export const toCents = (dollars: number) => Math.round(dollars * 100);
+
+export const formatPrice = (cents: number) =>
+  new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" }).format(cents / 100);
+
+/**
+ * Prices a cart against the catalog. Lines that reference unknown products or
+ * colours are dropped and reported in `invalid`. Quantities of the same
+ * product + colour are merged.
+ *
+ * Shipping is the highest per-product rate in the cart (one parcel, flat rate).
+ */
+export function priceCart(
+  items: CartItem[],
+  catalog: Catalog,
+): PricedCart & { invalid: CartItem[] } {
+  const bySlug = new Map(catalog.products.map((p) => [p.slug, p]));
+  const merged = new Map<string, PricedLine>();
+  const invalid: CartItem[] = [];
+
+  for (const item of items) {
+    const product = bySlug.get(item.slug);
+    const colour = product?.colours.find((c) => c.id === item.colour);
+    if (!product || !colour) {
+      invalid.push(item);
+      continue;
+    }
+    const key = `${product.slug}|${colour.id}`;
+    const existing = merged.get(key);
+    const quantity = (existing?.quantity ?? 0) + item.quantity;
+    merged.set(key, { product, colour, quantity, lineCents: product.priceCents * quantity });
+  }
+
+  const lines = [...merged.values()];
+  const subtotalCents = lines.reduce((sum, l) => sum + l.lineCents, 0);
+  const shippingCents = lines.reduce((max, l) => Math.max(max, l.product.shippingCents), 0);
+  return { lines, subtotalCents, shippingCents, totalCents: subtotalCents + shippingCents, invalid };
+}

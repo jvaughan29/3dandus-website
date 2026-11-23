@@ -1,0 +1,112 @@
+import { z } from "zod";
+
+/* ---------- Content (authored in /content) ---------- */
+
+export const colourSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  hex: z.string().regex(/^#[0-9a-fA-F]{6}$/, "hex colour like #1a1a1a"),
+});
+export type Colour = z.infer<typeof colourSchema>;
+
+export const productFrontmatterSchema = z.object({
+  name: z.string().min(1),
+  /** Price in AUD dollars, e.g. 24 or 24.5 */
+  price: z.number().positive(),
+  summary: z.string().default(""),
+  /** Filenames inside public/images/products */
+  images: z.array(z.string()).min(1),
+  /** Colour ids from content/colours.json */
+  colours: z.array(z.string()).min(1),
+  /** Overrides the site's default flat shipping rate (AUD dollars) */
+  shipping: z.number().nonnegative().optional(),
+  featured: z.boolean().default(false),
+  /** Lower numbers appear first */
+  order: z.number().default(100),
+  /** Set true to hide the product from the site */
+  hidden: z.boolean().default(false),
+  /** Short bullet points shown under the description */
+  details: z.array(z.string()).default([]),
+});
+
+export const postFrontmatterSchema = z.object({
+  title: z.string().min(1),
+  date: z.coerce.date(),
+  excerpt: z.string().default(""),
+  image: z.string().optional(),
+  draft: z.boolean().default(false),
+});
+
+export const pageFrontmatterSchema = z.object({
+  title: z.string().min(1),
+});
+
+const linkSchema = z.object({ label: z.string(), href: z.string() });
+
+export const siteSchema = z.object({
+  name: z.string(),
+  tagline: z.string(),
+  description: z.string(),
+  /** Canonical public URL, used for sitemap and metadata */
+  url: z.string().url(),
+  contactEmail: z.string(),
+  announcement: z.string().default(""),
+  /** Flip to false to pause the shop (browsing stays on, checkout is disabled) */
+  acceptingOrders: z.boolean().default(true),
+  pausedMessage: z.string().default(""),
+  leadTime: z.string(),
+  /** Flat shipping rate in AUD dollars */
+  shippingFlat: z.number().nonnegative(),
+  nav: z.array(linkSchema),
+  footerLinks: z.array(linkSchema),
+  social: z.array(linkSchema).default([]),
+  hero: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    ctaLabel: z.string(),
+    ctaHref: z.string(),
+    image: z.string(),
+  }),
+  home: z.object({
+    featuredHeading: z.string(),
+    storyHeading: z.string(),
+    storyBody: z.string(),
+    storyCtaLabel: z.string(),
+    storyCtaHref: z.string(),
+    storyImage: z.string(),
+  }),
+});
+export type SiteConfig = z.infer<typeof siteSchema>;
+
+/* ---------- Catalog (derived; shared by storefront cart + Worker) ---------- */
+
+export interface CatalogProduct {
+  slug: string;
+  name: string;
+  priceCents: number;
+  /** Resolved shipping for this product, in cents */
+  shippingCents: number;
+  image: string;
+  colours: Colour[];
+}
+
+export interface Catalog {
+  acceptingOrders: boolean;
+  products: CatalogProduct[];
+}
+
+/* ---------- Cart / checkout payloads ---------- */
+
+export const MAX_QTY_PER_LINE = 10;
+export const MAX_LINES = 20;
+
+export const cartItemSchema = z.object({
+  slug: z.string().min(1).max(100),
+  colour: z.string().min(1).max(50),
+  quantity: z.number().int().min(1).max(MAX_QTY_PER_LINE),
+});
+export type CartItem = z.infer<typeof cartItemSchema>;
+
+export const checkoutRequestSchema = z.object({
+  items: z.array(cartItemSchema).min(1).max(MAX_LINES),
+});

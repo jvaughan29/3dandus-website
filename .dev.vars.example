@@ -1,0 +1,13 @@
+# Copy to .dev.vars (gitignored) and fill in.
+SITE_URL=http://localhost:3000
+
+# Stripe test-mode keys: https://dashboard.stripe.com/test/apikeys
+STRIPE_SECRET_KEY=sk_test_REPLACE_ME
+# Printed by `stripe listen` (see README)
+STRIPE_WEBHOOK_SECRET=whsec_REPLACE_ME
+
+# Leave RESEND_API_KEY blank to print emails to the terminal instead of sending.
+RESEND_API_KEY=
+EMAIL_FROM=Shop Name <orders@example.com.au>
+# Where new-order and contact-form notifications go
+OWNER_EMAIL=owner@example.com
