@@ -18,8 +18,9 @@ export function Header({ name, nav }: Props) {
   return (
     <header className="header">
       <div className="container header__inner">
-        <Link href="/" className="header__logo" onClick={() => setOpen(false)}>
-          {name}
+        <Link href="/" className="header__logo" aria-label={name} onClick={() => setOpen(false)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/logo.webp" alt={name} width={1000} height={372} />
         </Link>
         <nav className={`header__nav${open ? " is-open" : ""}`} aria-label="Main">
           {nav.map((item) => (
@@ -36,8 +37,9 @@ export function Header({ name, nav }: Props) {
         <div className="header__actions">
           <Link href="/cart" className="icon-btn" aria-label={`Cart${ready && count ? `, ${count} items` : ""}`}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M6 7h12l-1 13H7L6 7Z" />
-              <path d="M9 7a3 3 0 0 1 6 0" />
+              <path d="M2.5 3.5h2.8l2.4 11.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.76L20 7.5H6.2" />
+              <circle cx="9.5" cy="19.5" r="1.3" />
+              <circle cx="17" cy="19.5" r="1.3" />
             </svg>
             {ready && count > 0 && <span className="cart-count">{count}</span>}
           </Link>

@@ -74,7 +74,9 @@ button { font: inherit; cursor: pointer; }
 /* Header */
 .header { border-bottom: 1px solid var(--color-border); background: var(--color-bg); position: sticky; top: 0; z-index: 20; }
 .header__inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); gap: 24px; }
-.header__logo { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 1.3rem; text-decoration: none; letter-spacing: var(--heading-tracking); }
+.header__logo { display: flex; align-items: center; }
+.header__logo img { height: 40px; width: auto; display: block; }
+.header__logo-text { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 1.3rem; text-decoration: none; letter-spacing: var(--heading-tracking); }
 .header__nav { display: flex; gap: 28px; }
 .header__nav a { text-decoration: none; color: var(--color-text); font-size: 0.95rem; }
 .header__nav a:hover, .header__nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
