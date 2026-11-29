@@ -5,7 +5,7 @@ summary: A sculptural, finely ribbed Christmas tree in a calm Japandi style. Pla
 images:
   - wall-hook-set-1.svg
   - wall-hook-set-2.svg
-colours: [green, white]
+colours: [forest-green, warm-terracotta]
 order: 3
 featured: true
 ---

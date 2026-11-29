@@ -1,8 +1,8 @@
 [
-  { "id": "black", "name": "Black", "hex": "#1f1f1f" },
-  { "id": "white", "name": "White", "hex": "#f2f2f2" },
-  { "id": "red", "name": "Red", "hex": "#c0392b" },
-  { "id": "blue", "name": "Blue", "hex": "#2e6fb7" },
-  { "id": "green", "name": "Green", "hex": "#3f8f5b" },
-  { "id": "orange", "name": "Orange", "hex": "#e67e22" }
+  { "id": "white", "name": "Frost White", "hex": "#FFFFFF" },
+  { "id": "forest-green", "name": "Forest Green", "hex": "#174B37" },
+  { "id": "warm-terracotta", "name": "Sand", "hex": "#A26943" },
+  { "id": "red", "name": "Crimson Red", "hex": "#AA0E0F" },
+  { "id": "forest-moss-green", "name": "Forest Moss Green", "hex": "#4B5424" },
+  { "id": "translucent-orange", "name": "Amber Glow", "hex": "#FDB14F" }
 ]

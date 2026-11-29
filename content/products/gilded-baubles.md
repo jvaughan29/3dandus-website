@@ -5,7 +5,7 @@ summary: Three sculptural ornaments in warm amber and deep red, each hung from a
 images:
   - wall-hook-set-1.svg
   - wall-hook-set-2.svg
-colours: [red, orange]
+colours: [red, translucent-orange]
 order: 2
 featured: true
 ---
