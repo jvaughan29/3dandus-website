@@ -58,6 +58,8 @@ export async function handleCheckout(c: Context<{ Bindings: Env }>) {
           },
         },
       ],
+      // Abandoned carts expire after an hour so the `expired` webhook tidies up pending orders.
+      expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
       success_url: `${site}/checkout/success`,
       cancel_url: `${site}/cart`,
     });

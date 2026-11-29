@@ -30,11 +30,24 @@ export async function handleStripeWebhook(c: Context<{ Bindings: Env }>) {
       if (session.payment_status === "paid") await markPaid(env, session);
       break;
     }
+    case "checkout.session.async_payment_failed":
     case "checkout.session.expired": {
       const session = event.data.object as Stripe.Checkout.Session;
       await env.DB.prepare("UPDATE orders SET status = 'expired' WHERE stripe_session_id = ? AND status = 'pending'")
         .bind(session.id)
         .run();
+      break;
+    }
+    case "charge.refunded": {
+      const charge = event.data.object as Stripe.Charge;
+      const paymentIntent = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
+      if (paymentIntent && charge.refunded) {
+        await env.DB.prepare(
+          "UPDATE orders SET refunded_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE stripe_payment_intent = ? AND refunded_at IS NULL",
+        )
+          .bind(paymentIntent)
+          .run();
+      }
       break;
     }
   }
