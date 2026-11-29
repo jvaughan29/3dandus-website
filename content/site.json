@@ -1,10 +1,10 @@
 {
   "name": "3D&US",
-  "tagline": "Placeholder tagline goes here",
-  "description": "Placeholder site description for search results and link previews.",
-  "url": "https://example.com.au",
-  "contactEmail": "hello@example.com.au",
-  "announcement": "Made to order in Australia. Placeholder announcement text.",
+  "tagline": "Your mess becomes your decor",
+  "description": "3D&US is a Melbourne studio designing and 3D printing considered desk organisers, home decor and gifts from plant-based PLA. Made to order and shipped Australia-wide.",
+  "url": "https://3dandus.com.au",
+  "contactEmail": "contact@3dandus.com.au",
+  "announcement": "Designed and 3D printed to order in Melbourne. Flat-rate $10 shipping Australia-wide.",
   "acceptingOrders": true,
   "pausedMessage": "We're not taking new orders right now. Please check back soon.",
   "leadTime": "Made to order. Allow 5-10 business days before dispatch.",
@@ -21,16 +21,16 @@
     { "label": "Terms of Service", "href": "/terms" }
   ],
   "social": [
-    { "label": "Instagram", "href": "https://instagram.com/" },
-    { "label": "Facebook", "href": "https://facebook.com/" }
+    { "label": "Instagram", "href": "https://instagram.com/3d_and_us" },
+    { "label": "Facebook", "href": "https://www.facebook.com/people/3DUs/61596816830964/" }
   ],
   "instagram": {
     "handle": "3d_and_us",
     "embedUrl": ""
   },
   "hero": {
-    "title": "Placeholder headline for the shop",
-    "subtitle": "A short line of placeholder copy describing what you make and who it's for.",
+    "title": "Pieces worth leaving out",
+    "subtitle": "Desk organisers, seasonal decor and thoughtful gifts, designed in Melbourne and 3D printed to order in plant-based PLA.",
     "ctaLabel": "Shop all products",
     "ctaHref": "/products",
     "image": "/images/hero.svg"
@@ -38,7 +38,7 @@
   "home": {
     "featuredHeading": "Featured products",
     "storyHeading": "Our story",
-    "storyBody": "Placeholder paragraph about how the business started and what makes the products special. Replace this with your own words.",
+    "storyBody": "3D&US started with a simple idea: the things you use every day should be worth displaying. We design every piece in-house and print it to order in Melbourne, using plant-based PLA. From desk organisers to Christmas decor, each item is made in small batches with care, so your mess becomes your decor.",
     "storyCtaLabel": "Read more",
     "storyCtaHref": "/about",
     "storyImage": "/images/story.svg"
