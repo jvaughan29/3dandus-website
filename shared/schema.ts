@@ -53,12 +53,16 @@ export const siteSchema = z.object({
   footerLinks: z.array(linkSchema),
   social: z.array(linkSchema).default([]),
   /** Instagram feed page. `handle` embeds the public profile; `embedUrl` overrides it (e.g. a Behold or SnapWidget iframe URL). */
+  /** Intro line under the heading on the shop page */
+  shop: z.object({ intro: z.string().default("") }).default({ intro: "" }),
   instagram: z
     .object({
+      /** Intro line under the heading on the Instagram page */
+      intro: z.string().default(""),
       handle: z.string().default(""),
       embedUrl: z.string().default(""),
     })
-    .default({ handle: "", embedUrl: "" }),
+    .default({ intro: "", handle: "", embedUrl: "" }),
   hero: z.object({
     title: z.string(),
     subtitle: z.string(),

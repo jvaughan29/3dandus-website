@@ -12,7 +12,7 @@ export default function InstagramPage() {
     <div className="container">
       <div className="page-title insta__title">
         <h1>Instagram</h1>
-        <p>See what we&rsquo;re making, behind-the-scenes and new designs as they happen.</p>
+        {instagram.intro && <p>{instagram.intro}</p>}
       </div>
       <div className="section--tight">
         {embedSrc ? (

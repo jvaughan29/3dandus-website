@@ -24,7 +24,11 @@
     { "label": "Instagram", "href": "https://instagram.com/3d_and_us" },
     { "label": "Facebook", "href": "https://www.facebook.com/people/3DUs/61596816830964/" }
   ],
+  "shop": {
+    "intro": "All products are made to order."
+  },
   "instagram": {
+    "intro": "See what we’re making, behind-the-scenes and new designs as they happen.",
     "handle": "3d_and_us",
     "embedUrl": ""
   },

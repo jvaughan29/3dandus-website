@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { ProductCard } from "@/components/ProductCard";
-import { getProducts } from "@/lib/content";
+import { getProducts, getSite } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Shop" };
 
 export default function ProductsPage() {
   const products = getProducts();
+  const { shop } = getSite();
   return (
     <div className="container">
       <div className="page-title">
         <h1>Shop</h1>
-        <p>All products are made to order.</p>
+        {shop.intro && <p>{shop.intro}</p>}
       </div>
       <div className="section--tight">
         <div className="grid">
