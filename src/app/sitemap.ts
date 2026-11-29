@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPages, getPosts, getProducts, getSite } from "@/lib/content";
+import { getPages, getProducts, getSite } from "@/lib/content";
 
 export const dynamic = "force-static";
 
@@ -8,10 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
     "/products",
-    "/blog",
+    "/instagram",
     "/contact",
     ...getProducts().map((p) => `/products/${p.slug}`),
-    ...getPosts().map((p) => `/blog/${p.slug}`),
     ...getPages().map((p) => `/${p.slug}`),
   ];
   return paths.map((p) => ({ url: `${base}${p}` }));

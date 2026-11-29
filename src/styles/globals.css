@@ -50,6 +50,18 @@ button { font: inherit; cursor: pointer; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn--outline { background: transparent; color: var(--color-accent); }
 .btn--block { width: 100%; }
+.btn--sm { padding: 9px 20px; font-size: 0.875rem; letter-spacing: 0.02em; }
+
+/* Instagram page */
+.insta__title { text-align: center; }
+.insta__title p { margin-left: auto; margin-right: auto; }
+.insta { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.insta__frame {
+  width: 100%; max-width: 540px; overflow: hidden;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); box-shadow: 0 8px 28px rgba(77, 14, 19, 0.1);
+}
+.insta__iframe { display: block; width: 100%; height: 900px; border: 0; }
 .link-arrow { text-decoration: none; font-weight: 500; white-space: nowrap; }
 .link-arrow:hover { text-decoration: underline; }
 

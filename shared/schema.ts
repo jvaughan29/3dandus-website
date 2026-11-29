@@ -29,14 +29,6 @@ export const productFrontmatterSchema = z.object({
   details: z.array(z.string()).default([]),
 });
 
-export const postFrontmatterSchema = z.object({
-  title: z.string().min(1),
-  date: z.coerce.date(),
-  excerpt: z.string().default(""),
-  image: z.string().optional(),
-  draft: z.boolean().default(false),
-});
-
 export const pageFrontmatterSchema = z.object({
   title: z.string().min(1),
 });
@@ -60,6 +52,13 @@ export const siteSchema = z.object({
   nav: z.array(linkSchema),
   footerLinks: z.array(linkSchema),
   social: z.array(linkSchema).default([]),
+  /** Instagram feed page. `handle` embeds the public profile; `embedUrl` overrides it (e.g. a Behold or SnapWidget iframe URL). */
+  instagram: z
+    .object({
+      handle: z.string().default(""),
+      embedUrl: z.string().default(""),
+    })
+    .default({ handle: "", embedUrl: "" }),
   hero: z.object({
     title: z.string(),
     subtitle: z.string(),

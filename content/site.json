@@ -11,7 +11,7 @@
   "shippingFlat": 10,
   "nav": [
     { "label": "Shop", "href": "/products" },
-    { "label": "Blog", "href": "/blog" },
+    { "label": "Instagram", "href": "/instagram" },
     { "label": "About", "href": "/about" },
     { "label": "Contact", "href": "/contact" }
   ],
@@ -24,6 +24,10 @@
     { "label": "Instagram", "href": "https://instagram.com/" },
     { "label": "Facebook", "href": "https://facebook.com/" }
   ],
+  "instagram": {
+    "handle": "3d_and_us",
+    "embedUrl": ""
+  },
   "hero": {
     "title": "Placeholder headline for the shop",
     "subtitle": "A short line of placeholder copy describing what you make and who it's for.",

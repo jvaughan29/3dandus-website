@@ -6,7 +6,6 @@ import { z } from "zod";
 import {
   colourSchema,
   pageFrontmatterSchema,
-  postFrontmatterSchema,
   productFrontmatterSchema,
   siteSchema,
   type Catalog,
@@ -114,33 +113,6 @@ export function getCatalog(): Catalog {
     })),
   };
 }
-
-/* ---------- Blog ---------- */
-
-export interface Post {
-  slug: string;
-  title: string;
-  date: Date;
-  excerpt: string;
-  image?: string;
-  html: string;
-}
-
-export function getPosts(): Post[] {
-  return readMarkdownDir("blog", postFrontmatterSchema)
-    .filter((p) => !p.data.draft)
-    .map(({ slug, data, body }) => ({
-      slug,
-      title: data.title,
-      date: data.date,
-      excerpt: data.excerpt,
-      image: data.image,
-      html: renderMarkdown(body),
-    }))
-    .sort((a, b) => b.date.getTime() - a.date.getTime());
-}
-
-export const getPost = (slug: string) => getPosts().find((p) => p.slug === slug);
 
 /* ---------- Static pages ---------- */
 
