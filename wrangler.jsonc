@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "shop",
+	"name": "3dandus",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-11-01",
 	"compatibility_flags": [
@@ -16,13 +16,15 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "shop",
-			"database_id": "4242827e-45bb-459d-bf0f-8ad067abd64c",
+			"database_name": "3dandus",
+			"database_id": "3eec9112-428d-4daf-b902-972393ce2c09",
 			"migrations_dir": "migrations",
 			"remote": true
 		}
 	],
 	"vars": {
-		"SITE_URL": "https://3dandus.com.au"
+		"SITE_URL": "https://3dandus.com.au",
+		"EMAIL_FROM": "3D&US <noreply@3dandus.com.au>",
+		"OWNER_EMAIL": "contact@3dandus.com.au"
 	}
 }

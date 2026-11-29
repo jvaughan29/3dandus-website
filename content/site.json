@@ -7,7 +7,7 @@
   "announcement": "Designed and 3D printed to order in Melbourne. Flat-rate $10 shipping Australia-wide.",
   "acceptingOrders": true,
   "pausedMessage": "We're not taking new orders right now. Please check back soon.",
-  "leadTime": "Made to order. Allow 5-10 business days before dispatch.",
+  "leadTime": "Made to order. Allow 1-2 business days before dispatch.",
   "shippingFlat": 10,
   "nav": [
     { "label": "Shop", "href": "/products" },
