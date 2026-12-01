@@ -3,8 +3,11 @@ name: Japandi Tree
 price: 20
 summary: A sculptural, finely ribbed Christmas tree in a calm Japandi style. Plant-based, made to order, and available in two sizes.
 images:
-  - wall-hook-set-1.svg
-  - wall-hook-set-2.svg
+  - japandi-tree-1.webp
+  - japandi-tree-2.webp
+  - japandi-tree-3.webp
+  - japandi-tree-4.webp
+  - japandi-tree-5.webp
 colours: [forest-green, warm-terracotta]
 order: 3
 featured: true

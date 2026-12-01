@@ -37,7 +37,7 @@
     "subtitle": "Desk organisers, seasonal decor and thoughtful gifts, designed in Melbourne and 3D printed to order in plant-based PLA.",
     "ctaLabel": "Shop all products",
     "ctaHref": "/products",
-    "image": "/images/hero.svg"
+    "image": "/images/hero.webp"
   },
   "home": {
     "featuredHeading": "Featured products",
@@ -45,6 +45,6 @@
     "storyBody": "3D&US started with a simple idea: the things you use every day should be worth displaying. We design every piece in-house and print it to order in Melbourne, using plant-based PLA. From desk organisers to Christmas decor, each item is made in small batches with care, so your mess becomes your decor.",
     "storyCtaLabel": "Read more",
     "storyCtaHref": "/about",
-    "storyImage": "/images/story.svg"
+    "storyImage": "/images/story.webp"
   }
 }

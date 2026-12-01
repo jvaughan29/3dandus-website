@@ -3,8 +3,10 @@ name: Frost Coasters
 price: 15
 summary: Four finely detailed snowflake coasters in soft matte ivory. Plant-based, made to order, and easy to gift.
 images:
-  - wall-hook-set-1.svg
-  - wall-hook-set-2.svg
+  - frost-coasters-1.webp
+  - frost-coasters-2.webp
+  - frost-coasters-3.webp
+  - frost-coasters-4.webp
 colours: [white]
 order: 1
 featured: true
