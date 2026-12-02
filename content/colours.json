@@ -1,8 +1,14 @@
 [
-  { "id": "white", "name": "Frost White", "hex": "#FFFFFF" },
-  { "id": "forest-green", "name": "Forest Green", "hex": "#174B37" },
-  { "id": "warm-terracotta", "name": "Sand", "hex": "#A26943" },
-  { "id": "red", "name": "Crimson Red", "hex": "#AA0E0F" },
-  { "id": "forest-moss-green", "name": "Forest Moss Green", "hex": "#4B5424" },
-  { "id": "translucent-orange", "name": "Amber Glow", "hex": "#FDB14F" }
+  {"id": "white", "name": "Frost White", "hex": "#FFFFFF"},
+  {"id": "forest-green", "name": "Forest Green", "hex": "#174B37"},
+  {"id": "warm-terracotta", "name": "Sand", "hex": "#A26943"},
+  {"id": "red", "name": "Crimson Red", "hex": "#AA0E0F"},
+  {"id": "forest-moss-green", "name": "Forest Moss Green", "hex": "#4B5424"},
+  {"id": "translucent-orange", "name": "Amber Glow", "hex": "#FDB14F"},
+  {"id": "pink", "name": "Pink", "hex": "#D9A5A8"},
+  {"id": "burgundy", "name": "Burgundy", "hex": "#6B1A24"},
+  {"id": "chocolate-brown", "name": "Chocolate Brown", "hex": "#5A3A29"},
+  {"id": "ice-blue", "name": "Ice Blue", "hex": "#B7D3E3"},
+  {"id": "cream", "name": "Cream", "hex": "#EFE4CF"},
+  {"id": "olive-green", "name": "Olive Green", "hex": "#6B7142"}
 ]

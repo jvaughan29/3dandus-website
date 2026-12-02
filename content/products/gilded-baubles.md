@@ -3,10 +3,10 @@ name: Gilded Baubles
 price: 15
 summary: Three sculptural ornaments in warm amber and deep red, each hung from a velvet ribbon. Plant-based, made to order, and an easy stocking filler.
 images:
-  - gilded-baubles-1.webp
-  - gilded-baubles-2.webp
-  - gilded-baubles-3.webp
   - gilded-baubles-setting.webp
+  - gilded-baubles-studio-1.webp
+  - gilded-baubles-studio-2.webp
+  - gilded-baubles-studio-3.webp
 colours: [red, translucent-orange]
 order: 2
 featured: true
