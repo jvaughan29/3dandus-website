@@ -7,7 +7,7 @@ images:
   - japandi-tree-2.webp
   - japandi-tree-3.webp
   - japandi-tree-4.webp
-  - japandi-tree-5.webp
+  - japandi-tree-setting.webp
 colours: [forest-green, warm-terracotta]
 order: 3
 featured: true

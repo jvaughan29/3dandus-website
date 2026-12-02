@@ -6,7 +6,7 @@ images:
   - frost-coasters-1.webp
   - frost-coasters-2.webp
   - frost-coasters-3.webp
-  - frost-coasters-4.webp
+  - frost-coasters-setting.webp
 colours: [white]
 order: 1
 featured: true

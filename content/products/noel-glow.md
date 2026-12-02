@@ -9,8 +9,8 @@ images:
   - noel-glow-4.webp
   - noel-glow-5.webp
   - noel-glow-6.webp
-  - noel-glow-7.webp
-  - noel-glow-8.webp
+  - noel-glow-setting-1.webp
+  - noel-glow-setting-2.webp
 colours: [forest-moss-green, white]
 order: 4
 featured: true

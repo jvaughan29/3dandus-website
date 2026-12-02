@@ -6,7 +6,7 @@ images:
   - gilded-baubles-1.webp
   - gilded-baubles-2.webp
   - gilded-baubles-3.webp
-  - gilded-baubles-4.webp
+  - gilded-baubles-setting.webp
 colours: [red, translucent-orange]
 order: 2
 featured: true
