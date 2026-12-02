@@ -28,8 +28,8 @@ export async function handleCheckout(c: Context<{ Bindings: Env }>) {
     ).bind(orderId, cart.subtotalCents, cart.shippingCents, cart.totalCents),
     ...cart.lines.map((l) =>
       env.DB.prepare(
-        "INSERT INTO order_items (order_id, product_slug, product_name, colour, quantity, unit_price_cents) VALUES (?, ?, ?, ?, ?, ?)",
-      ).bind(orderId, l.product.slug, l.product.name, l.colour.name, l.quantity, l.product.priceCents),
+        "INSERT INTO order_items (order_id, product_slug, product_name, colour, size, quantity, unit_price_cents) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      ).bind(orderId, l.product.slug, l.product.name, l.colour.name, l.size?.name ?? null, l.quantity, l.unitCents),
     ),
   ]);
 
@@ -43,8 +43,8 @@ export async function handleCheckout(c: Context<{ Bindings: Env }>) {
         quantity: l.quantity,
         price_data: {
           currency: "aud",
-          unit_amount: l.product.priceCents,
-          product_data: { name: `${l.product.name} (${l.colour.name})` },
+          unit_amount: l.unitCents,
+          product_data: { name: `${l.product.name} (${[l.size?.name, l.colour.name].filter(Boolean).join(", ")})` },
         },
       })),
       shipping_address_collection: { allowed_countries: ["AU"] },

@@ -39,7 +39,7 @@ export interface OrderEmailData {
   customerName: string | null;
   email: string;
   address: string[];
-  items: { name: string; colour: string; quantity: number; unitPriceCents: number }[];
+  items: { name: string; colour: string; size?: string | null; quantity: number; unitPriceCents: number }[];
   subtotalCents: number;
   shippingCents: number;
   totalCents: number;
@@ -47,9 +47,11 @@ export interface OrderEmailData {
 
 const shortId = (id: string) => id.slice(0, 8).toUpperCase();
 
+const itemOptions = (i: { colour: string; size?: string | null }) => [i.size, i.colour].filter(Boolean).join(", ");
+
 function itemRowsText(d: OrderEmailData) {
   return d.items
-    .map((i) => `- ${i.quantity} x ${i.name} (${i.colour}) ${formatPrice(i.unitPriceCents * i.quantity)}`)
+    .map((i) => `- ${i.quantity} x ${i.name} (${itemOptions(i)}) ${formatPrice(i.unitPriceCents * i.quantity)}`)
     .join("\n");
 }
 
@@ -57,7 +59,7 @@ function itemRowsHtml(d: OrderEmailData) {
   return d.items
     .map(
       (i) =>
-        `<tr><td style="padding:6px 0">${i.quantity} &times; ${escapeHtml(i.name)} (${escapeHtml(i.colour)})</td><td style="padding:6px 0;text-align:right">${formatPrice(i.unitPriceCents * i.quantity)}</td></tr>`,
+        `<tr><td style="padding:6px 0">${i.quantity} &times; ${escapeHtml(i.name)} (${escapeHtml(itemOptions(i))})</td><td style="padding:6px 0;text-align:right">${formatPrice(i.unitPriceCents * i.quantity)}</td></tr>`,
     )
     .join("");
 }

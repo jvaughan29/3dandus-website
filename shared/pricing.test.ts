@@ -6,8 +6,20 @@ const black = { id: "black", name: "Black", hex: "#000000" };
 const catalog: Catalog = {
   acceptingOrders: true,
   products: [
-    { slug: "small", name: "Small", priceCents: 2000, shippingCents: 1000, image: "a.svg", colours: [black] },
-    { slug: "big", name: "Big", priceCents: 9000, shippingCents: 2500, image: "b.svg", colours: [black] },
+    { slug: "small", name: "Small", priceCents: 2000, sizes: [], shippingCents: 1000, image: "a.svg", colours: [black] },
+    { slug: "big", name: "Big", priceCents: 9000, sizes: [], shippingCents: 2500, image: "b.svg", colours: [black] },
+    {
+      slug: "tree",
+      name: "Tree",
+      priceCents: 2000,
+      sizes: [
+        { id: "small", name: "Small", priceCents: 2000 },
+        { id: "large", name: "Large", priceCents: 3000 },
+      ],
+      shippingCents: 1000,
+      image: "c.svg",
+      colours: [black],
+    },
   ],
 };
 
@@ -38,5 +50,30 @@ describe("priceCart", () => {
     expect(cart.invalid).toHaveLength(2);
     expect(cart.lines).toHaveLength(0);
     expect(cart.totalCents).toBe(0);
+  });
+
+  it("prices by size, defaults to the first size and keeps sizes on separate lines", () => {
+    const cart = priceCart(
+      [
+        { slug: "tree", colour: "black", quantity: 1 },
+        { slug: "tree", colour: "black", size: "small", quantity: 1 },
+        { slug: "tree", colour: "black", size: "large", quantity: 2 },
+      ],
+      catalog,
+    );
+    expect(cart.lines).toHaveLength(2);
+    expect(cart.subtotalCents).toBe(2 * 2000 + 2 * 3000);
+  });
+
+  it("rejects unknown sizes, and sizes on unsized products", () => {
+    const cart = priceCart(
+      [
+        { slug: "tree", colour: "black", size: "huge", quantity: 1 },
+        { slug: "small", colour: "black", size: "large", quantity: 1 },
+      ],
+      catalog,
+    );
+    expect(cart.invalid).toHaveLength(2);
+    expect(cart.lines).toHaveLength(0);
   });
 });

@@ -9,10 +9,25 @@ export const colourSchema = z.object({
 });
 export type Colour = z.infer<typeof colourSchema>;
 
+export const sizeFrontmatterSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  /** Price in AUD dollars for this size */
+  price: z.number().positive(),
+});
+
+export interface Size {
+  id: string;
+  name: string;
+  priceCents: number;
+}
+
 export const productFrontmatterSchema = z.object({
   name: z.string().min(1),
-  /** Price in AUD dollars, e.g. 24 or 24.5 */
+  /** Price in AUD dollars, e.g. 24 or 24.5. With `sizes`, set it to the lowest size price (shown as "from"). */
   price: z.number().positive(),
+  /** Optional size options. Each size has its own price; the first is the default. */
+  sizes: z.array(sizeFrontmatterSchema).default([]),
   summary: z.string().default(""),
   /** Filenames inside public/images/products */
   images: z.array(z.string()).min(1),
@@ -87,6 +102,8 @@ export interface CatalogProduct {
   slug: string;
   name: string;
   priceCents: number;
+  /** Size options (each with its own price). Empty when the product has one size. The first is the default. */
+  sizes: Size[];
   /** Resolved shipping for this product, in cents */
   shippingCents: number;
   image: string;
@@ -106,6 +123,8 @@ export const MAX_LINES = 20;
 export const cartItemSchema = z.object({
   slug: z.string().min(1).max(100),
   colour: z.string().min(1).max(50),
+  /** Required only for products that have sizes; defaults to the first size. */
+  size: z.string().min(1).max(50).optional(),
   quantity: z.number().int().min(1).max(MAX_QTY_PER_LINE),
 });
 export type CartItem = z.infer<typeof cartItemSchema>;

@@ -84,10 +84,10 @@ async function markPaid(env: Env, session: Stripe.Checkout.Session) {
   if (!order) return;
 
   const items = await env.DB.prepare(
-    "SELECT product_name, colour, quantity, unit_price_cents FROM order_items WHERE order_id = ?",
+    "SELECT product_name, colour, size, quantity, unit_price_cents FROM order_items WHERE order_id = ?",
   )
     .bind(order.id)
-    .all<{ product_name: string; colour: string; quantity: number; unit_price_cents: number }>();
+      .all<{ product_name: string; colour: string; size: string | null; quantity: number; unit_price_cents: number }>();
 
   const data: OrderEmailData = {
     orderId: order.id,
@@ -97,6 +97,7 @@ async function markPaid(env: Env, session: Stripe.Checkout.Session) {
     items: items.results.map((i) => ({
       name: i.product_name,
       colour: i.colour,
+      size: i.size,
       quantity: i.quantity,
       unitPriceCents: i.unit_price_cents,
     })),

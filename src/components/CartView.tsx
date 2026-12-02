@@ -32,7 +32,7 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          items: cart.lines.map((l) => ({ slug: l.product.slug, colour: l.colour.id, quantity: l.quantity })),
+          items: cart.lines.map((l) => ({ slug: l.product.slug, colour: l.colour.id, size: l.size?.id, quantity: l.quantity })),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
@@ -48,7 +48,7 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
     <div className="cart">
       <div>
         {cart.lines.map((line) => (
-          <div className="cart__line" key={`${line.product.slug}|${line.colour.id}`}>
+          <div className="cart__line" key={`${line.product.slug}|${line.colour.id}|${line.size?.id ?? ""}`}>
             <img className="cart__thumb" src={productImageUrl(line.product.image)} alt="" />
             <div>
               <Link href={`/products/${line.product.slug}`} className="cart__name">
@@ -56,19 +56,19 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
               </Link>
               <div className="cart__meta">
                 <span className="cart__dot" style={{ backgroundColor: line.colour.hex }} />
-                {line.colour.name} · {formatPrice(line.product.priceCents)}
+                {line.size ? `${line.size.name} · ` : ""}{line.colour.name} · {formatPrice(line.unitCents)}
               </div>
               <div className="cart__actions">
                 <div className="qty">
-                  <button type="button" aria-label="Decrease quantity" onClick={() => setQty(line.product.slug, line.colour.id, line.quantity - 1)}>
+                  <button type="button" aria-label="Decrease quantity" onClick={() => setQty(line.product.slug, line.colour.id, line.size?.id, line.quantity - 1)}>
                     −
                   </button>
                   <span>{line.quantity}</span>
-                  <button type="button" aria-label="Increase quantity" onClick={() => setQty(line.product.slug, line.colour.id, line.quantity + 1)}>
+                  <button type="button" aria-label="Increase quantity" onClick={() => setQty(line.product.slug, line.colour.id, line.size?.id, line.quantity + 1)}>
                     +
                   </button>
                 </div>
-                <button type="button" className="cart__remove" onClick={() => remove(line.product.slug, line.colour.id)}>
+                <button type="button" className="cart__remove" onClick={() => remove(line.product.slug, line.colour.id, line.size?.id)}>
                   Remove
                 </button>
               </div>

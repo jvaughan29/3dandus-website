@@ -10,6 +10,7 @@ import {
   siteSchema,
   type Catalog,
   type Colour,
+  type Size,
   type SiteConfig,
 } from "../../shared/schema";
 import { toCents } from "../../shared/pricing";
@@ -53,6 +54,7 @@ export interface Product {
   slug: string;
   name: string;
   priceCents: number;
+  sizes: Size[];
   shippingCents: number;
   summary: string;
   images: string[];
@@ -84,7 +86,8 @@ export function getProducts(): Product[] {
       return {
         slug,
         name: data.name,
-        priceCents: toCents(data.price),
+        priceCents: toCents(data.sizes.length ? Math.min(...data.sizes.map((s) => s.price)) : data.price),
+        sizes: data.sizes.map((s) => ({ id: s.id, name: s.name, priceCents: toCents(s.price) })),
         shippingCents: toCents(data.shipping ?? site.shippingFlat),
         summary: data.summary,
         images: data.images,
@@ -107,6 +110,7 @@ export function getCatalog(): Catalog {
       slug: p.slug,
       name: p.name,
       priceCents: p.priceCents,
+      sizes: p.sizes,
       shippingCents: p.shippingCents,
       image: p.images[0],
       colours: p.colours,

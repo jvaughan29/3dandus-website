@@ -9,18 +9,19 @@ const STORAGE_KEY = "cart:v1";
 type Action =
   | { type: "load"; items: CartItem[] }
   | { type: "add"; item: CartItem }
-  | { type: "setQty"; slug: string; colour: string; quantity: number }
-  | { type: "remove"; slug: string; colour: string }
+  | { type: "setQty"; slug: string; colour: string; size?: string; quantity: number }
+  | { type: "remove"; slug: string; colour: string; size?: string }
   | { type: "clear" };
 
-const same = (a: CartItem, slug: string, colour: string) => a.slug === slug && a.colour === colour;
+const same = (a: CartItem, slug: string, colour: string, size?: string) =>
+  a.slug === slug && a.colour === colour && (a.size ?? "") === (size ?? "");
 
 function reducer(items: CartItem[], action: Action): CartItem[] {
   switch (action.type) {
     case "load":
       return action.items;
     case "add": {
-      const existing = items.find((i) => same(i, action.item.slug, action.item.colour));
+      const existing = items.find((i) => same(i, action.item.slug, action.item.colour, action.item.size));
       if (!existing) return [...items, action.item];
       return items.map((i) =>
         i === existing ? { ...i, quantity: Math.min(MAX_QTY_PER_LINE, i.quantity + action.item.quantity) } : i,
@@ -28,10 +29,10 @@ function reducer(items: CartItem[], action: Action): CartItem[] {
     }
     case "setQty":
       return items
-        .map((i) => (same(i, action.slug, action.colour) ? { ...i, quantity: Math.min(MAX_QTY_PER_LINE, action.quantity) } : i))
+        .map((i) => (same(i, action.slug, action.colour, action.size) ? { ...i, quantity: Math.min(MAX_QTY_PER_LINE, action.quantity) } : i))
         .filter((i) => i.quantity > 0);
     case "remove":
-      return items.filter((i) => !same(i, action.slug, action.colour));
+      return items.filter((i) => !same(i, action.slug, action.colour, action.size));
     case "clear":
       return [];
   }
@@ -43,8 +44,8 @@ interface CartContextValue {
   count: number;
   cart: PricedCart;
   add: (item: CartItem) => void;
-  setQty: (slug: string, colour: string, quantity: number) => void;
-  remove: (slug: string, colour: string) => void;
+  setQty: (slug: string, colour: string, size: string | undefined, quantity: number) => void;
+  remove: (slug: string, colour: string, size?: string) => void;
   clear: () => void;
 }
 
@@ -57,12 +58,19 @@ export function CartProvider({ catalog, children }: { catalog: Catalog; children
   useEffect(() => {
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
-      if (Array.isArray(stored)) dispatch({ type: "load", items: stored });
+      if (Array.isArray(stored)) {
+        // Carts saved before sizes existed: give sized products their default (first) size.
+        const items = (stored as CartItem[]).map((i) => {
+          const sizes = catalog.products.find((p) => p.slug === i.slug)?.sizes ?? [];
+          return sizes.length && !i.size ? { ...i, size: sizes[0].id } : i;
+        });
+        dispatch({ type: "load", items });
+      }
     } catch {
       /* ignore corrupt storage */
     }
     setReady(true);
-  }, []);
+  }, [catalog]);
 
   useEffect(() => {
     if (!ready) return;
@@ -74,8 +82,8 @@ export function CartProvider({ catalog, children }: { catalog: Catalog; children
   }, [items, ready]);
 
   const add = useCallback((item: CartItem) => dispatch({ type: "add", item }), []);
-  const setQty = useCallback((slug: string, colour: string, quantity: number) => dispatch({ type: "setQty", slug, colour, quantity }), []);
-  const remove = useCallback((slug: string, colour: string) => dispatch({ type: "remove", slug, colour }), []);
+  const setQty = useCallback((slug: string, colour: string, size: string | undefined, quantity: number) => dispatch({ type: "setQty", slug, colour, size, quantity }), []);
+  const remove = useCallback((slug: string, colour: string, size?: string) => dispatch({ type: "remove", slug, colour, size }), []);
   const clear = useCallback(() => dispatch({ type: "clear" }), []);
 
   const value = useMemo<CartContextValue>(() => {

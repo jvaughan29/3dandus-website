@@ -36,12 +36,12 @@ export default async function ProductPage({ params }: Props) {
     name: product.name,
     description: product.summary,
     image: product.images.map((i) => new URL(productImageUrl(i), site.url).toString()),
-    offers: {
+    offers: (product.sizes.length ? product.sizes.map((s) => s.priceCents) : [product.priceCents]).map((cents) => ({
       "@type": "Offer",
       priceCurrency: "AUD",
-      price: (product.priceCents / 100).toFixed(2),
+      price: (cents / 100).toFixed(2),
       availability: "https://schema.org/MadeToOrder",
-    },
+    })),
   };
 
   return (
@@ -53,9 +53,13 @@ export default async function ProductPage({ params }: Props) {
         <ProductGallery images={product.images.map(productImageUrl)} alt={product.name} />
         <div>
           <h1>{product.name}</h1>
-          <p className="product__price">{formatPrice(product.priceCents)}</p>
-          {!site.acceptingOrders && <p className="notice">{site.pausedMessage}</p>}
-          <PurchasePanel slug={product.slug} colours={product.colours} />
+          <PurchasePanel
+            slug={product.slug}
+            colours={product.colours}
+            sizes={product.sizes}
+            priceCents={product.priceCents}
+            pausedMessage={site.pausedMessage}
+          />
           <div className="product__notes">
             <p>{site.leadTime}</p>
             <p>Shipping within Australia: {formatPrice(product.shippingCents)} flat rate.</p>

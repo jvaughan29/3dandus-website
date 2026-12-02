@@ -2,20 +2,28 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Colour } from "@shared/schema";
+import { formatPrice } from "@shared/pricing";
+import type { Colour, Size } from "@shared/schema";
 import { useCart } from "./CartProvider";
 
 interface Props {
   slug: string;
   colours: Colour[];
+  sizes: Size[];
+  /** Price for products without sizes */
+  priceCents: number;
+  pausedMessage: string;
 }
 
-export function PurchasePanel({ slug, colours }: Props) {
+export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage }: Props) {
   const { add, catalog } = useCart();
   const [colourId, setColourId] = useState(colours[0].id);
+  const [sizeId, setSizeId] = useState(sizes[0]?.id);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const selected = colours.find((c) => c.id === colourId) ?? colours[0];
+  const size = sizes.find((s) => s.id === sizeId) ?? sizes[0];
+  const unitCents = size?.priceCents ?? priceCents;
 
   useEffect(() => {
     if (!added) return;
@@ -25,6 +33,30 @@ export function PurchasePanel({ slug, colours }: Props) {
 
   return (
     <div>
+      <p className="product__price">{formatPrice(unitCents)}</p>
+      {!catalog.acceptingOrders && <p className="notice">{pausedMessage}</p>}
+      {sizes.length > 0 && (
+        <div className="field">
+          <span className="field__label" id="size-label">
+            Size: <span>{size.name}</span>
+          </span>
+          <div className="size-options" role="radiogroup" aria-labelledby="size-label">
+            {sizes.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                role="radio"
+                aria-checked={s.id === size.id}
+                className="size-option"
+                onClick={() => setSizeId(s.id)}
+              >
+                {s.name} · {formatPrice(s.priceCents)}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="field">
         <span className="field__label" id="colour-label">
           Colour: <span>{selected.name}</span>
@@ -64,7 +96,7 @@ export function PurchasePanel({ slug, colours }: Props) {
         className="btn btn--block"
         disabled={!catalog.acceptingOrders}
         onClick={() => {
-          add({ slug, colour: colourId, quantity });
+          add({ slug, colour: colourId, size: size?.id, quantity });
           setAdded(true);
         }}
       >
