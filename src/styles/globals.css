@@ -166,11 +166,15 @@ button { font: inherit; cursor: pointer; }
 
 /* Product page */
 .product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; padding: 24px 0 0; }
-@media (max-width: 860px) { .product { grid-template-columns: 1fr; gap: 28px; } }
-.gallery__main { aspect-ratio: 1 / 1; background: var(--color-bg); border-radius: var(--radius); overflow: hidden; }
-.gallery__main img { width: 100%; height: 100%; object-fit: cover; }
-.gallery__thumbs { display: flex; gap: 10px; margin-top: 10px; }
-.gallery__thumb { width: 72px; height: 72px; padding: 0; border: 2px solid transparent; border-radius: var(--radius); overflow: hidden; background: var(--color-bg); }
+@media (max-width: 860px) { .product { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.gallery__main {
+  aspect-ratio: 1 / 1; background: var(--color-bg); border-radius: var(--radius);
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.gallery__main::-webkit-scrollbar { display: none; }
+.gallery__main img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; scroll-snap-stop: always; }
+.gallery__thumbs { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; }
+.gallery__thumb { flex: none; width: 72px; height: 72px; padding: 0; border: 2px solid transparent; border-radius: var(--radius); overflow: hidden; background: var(--color-bg); }
 .gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
 /* Studio shots on white/light grey: multiply lets the page colour show through. */
 img.studio { mix-blend-mode: multiply; }
