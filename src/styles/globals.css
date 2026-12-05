@@ -121,12 +121,16 @@ button { font: inherit; cursor: pointer; }
 .hero { position: relative; background: var(--color-surface); }
 .hero__image { width: 100%; height: clamp(320px, 48vw, 540px); object-fit: cover; }
 .hero__overlay { position: absolute; inset: 0; display: flex; align-items: center; }
-.hero__content { max-width: 520px; background: var(--color-hero-overlay); padding: 36px; border-radius: var(--radius-lg); }
-.hero__content p { color: var(--color-muted); font-size: 1.05rem; }
+.hero__overlay::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.28); }
+.hero__overlay .container { position: relative; }
+.hero__content { max-width: 640px; margin: 0 auto; text-align: center; color: #f7efe3; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+.hero__content h1, .hero__content p { white-space: pre-line; }
+.hero__content h1 { color: inherit; }
+.hero__content p { color: inherit; font-size: 1.1rem; margin-bottom: 0; }
 @media (max-width: 700px) {
-  .hero__overlay { position: static; }
-  .hero__content { max-width: none; background: none; padding: 28px 0 0; }
-  .hero__image { height: 240px; }
+  .hero__image { height: 340px; }
+  .hero__content h1 { font-size: 1.9rem; }
+  .hero__content p { font-size: 1rem; }
 }
 
 /* Product grid */

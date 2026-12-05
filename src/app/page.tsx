@@ -15,9 +15,6 @@ export default function HomePage() {
             <div className="hero__content">
               <h1>{site.hero.title}</h1>
               <p>{site.hero.subtitle}</p>
-              <Link href={site.hero.ctaHref} className="btn">
-                {site.hero.ctaLabel}
-              </Link>
             </div>
           </div>
         </div>
