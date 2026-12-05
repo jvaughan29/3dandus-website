@@ -9,6 +9,7 @@ images:
 colours: [red]
 order: 5
 featured: true
+type: seasonal
 ---
 
 A small, playful finishing touch for the festive table. This little Santa hat sits over the neck of a bottle, with a rounded pompom. It turns a bottle into a ready-made gift, with no wrapping needed.

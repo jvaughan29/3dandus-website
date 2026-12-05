@@ -35,6 +35,9 @@ export const productFrontmatterSchema = z.object({
   colours: z.array(z.string()).min(1),
   /** Overrides the site's default flat shipping rate (AUD dollars) */
   shipping: z.number().nonnegative().optional(),
+  /** "seasonal" products appear on the seasonal page; "normal" products on the main shop page */
+  type: z.enum(["seasonal", "normal"]),
+  /** Shown in "Featured products" on the home page, independent of type */
   featured: z.boolean().default(false),
   /** Lower numbers appear first */
   order: z.number().default(100),
@@ -68,6 +71,8 @@ export const siteSchema = z.object({
   footerLinks: z.array(linkSchema),
   social: z.array(linkSchema).default([]),
   /** Instagram feed page. `handle` embeds the public profile; `embedUrl` overrides it (e.g. a Behold or SnapWidget iframe URL). */
+  /** Current seasonal range. `keyword` is the nav label and page heading (e.g. "Christmas"). */
+  seasonal: z.object({ keyword: z.string().min(1), intro: z.string().default("") }),
   /** Intro line under the heading on the shop page */
   shop: z.object({ intro: z.string().default("") }).default({ intro: "" }),
   instagram: z

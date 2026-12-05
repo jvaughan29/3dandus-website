@@ -15,6 +15,7 @@ images:
 colours: [forest-green, warm-terracotta]
 order: 3
 featured: true
+type: seasonal
 ---
 
 A Christmas tree reduced to its simplest form. Four softly rounded tiers, finely ribbed and finished with a slender tip, make a sculptural piece that sits comfortably in a minimal, Japandi-style home. Place it on a sideboard, shelf or dining table. It brings a festive feeling without any clutter.

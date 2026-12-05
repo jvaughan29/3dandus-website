@@ -11,6 +11,7 @@ images:
 colours: [white]
 order: 1
 featured: true
+type: seasonal
 ---
 
 Delicate, intricate and quietly festive. Each coaster is a finely detailed snowflake, no two quite alike, with a soft matte finish that sits well against dark timber, stone or linen. They work on the coffee table, the sideboard or the Christmas dining table.

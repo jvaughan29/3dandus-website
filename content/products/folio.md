@@ -8,7 +8,8 @@ images:
   - folio-3.webp
 colours: [pink, burgundy, chocolate-brown, ice-blue, cream, olive-green]
 order: 7
-featured: true
+featured: false
+type: normal
 ---
 
 Folio keeps your everyday essentials upright, within reach and beautifully composed. Its softly rounded, gently ribbed form holds a laptop, a favourite book or an iPad, so a desk, shelf or bedside table feels deliberate rather than cluttered. The sculptural curves look just as elegant when the stand is empty.

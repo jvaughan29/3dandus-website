@@ -6,7 +6,8 @@ images:
   - mess-and-method-placeholder.svg
 colours: [pink, burgundy, chocolate-brown, ice-blue, cream, olive-green]
 order: 6
-featured: true
+featured: false
+type: normal
 hidden: true
 ---
 

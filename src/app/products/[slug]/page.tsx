@@ -47,7 +47,10 @@ export default async function ProductPage({ params }: Props) {
   return (
     <div className="container">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/products">Shop</Link> / {product.name}
+        <Link href={product.type === "seasonal" ? "/seasonal" : "/products"}>
+          {product.type === "seasonal" ? getSite().seasonal.keyword : "Everyday"}
+        </Link>{" "}
+        / {product.name}
       </nav>
       <div className="product">
         <ProductGallery images={product.images.map(productImageUrl)} alt={product.name} />

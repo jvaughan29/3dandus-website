@@ -59,6 +59,7 @@ export interface Product {
   summary: string;
   images: string[];
   colours: Colour[];
+  type: "seasonal" | "normal";
   featured: boolean;
   order: number;
   details: string[];
@@ -92,6 +93,7 @@ export function getProducts(): Product[] {
         summary: data.summary,
         images: data.images,
         colours: productColours,
+        type: data.type,
         featured: data.featured,
         order: data.order,
         details: data.details,

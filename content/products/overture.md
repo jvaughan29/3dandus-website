@@ -10,6 +10,7 @@ images:
 colours: [pink, burgundy, chocolate-brown, ice-blue, cream, olive-green]
 order: 9
 featured: false
+type: normal
 ---
 
 Overture is a quiet place for your headphones to rest. A tall, graceful arch cradles them above the desk, while the softly ridged profile behind adds a sculptural rhythm that holds its own even when the stand is empty. At the base, a shallow tray gathers the small things that tend to drift across a workspace, such as paperclips, a ring or a spare key, and gives them a calm, considered place to land.

@@ -15,6 +15,7 @@ images:
 colours: [forest-moss-green, white]
 order: 4
 featured: true
+type: seasonal
 ---
 
 A quiet, sculptural take on the Christmas tree. Three tiers of fine honeycomb ribs rise to a softly rounded peak. Place a flameless LED tea light inside, and the glow filters through the folds. It casts a gentle pattern of shadows across your table, mantel or windowsill.

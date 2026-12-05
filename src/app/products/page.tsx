@@ -1,25 +1,10 @@
 import type { Metadata } from "next";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductList } from "@/components/ProductList";
 import { getProducts, getSite } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Shop" };
+export const metadata: Metadata = { title: "Everyday" };
 
 export default function ProductsPage() {
-  const products = getProducts();
-  const { shop } = getSite();
-  return (
-    <div className="container">
-      <div className="page-title">
-        <h1>Shop</h1>
-        {shop.intro && <p>{shop.intro}</p>}
-      </div>
-      <div className="section--tight">
-        <div className="grid">
-          {products.map((p) => (
-            <ProductCard key={p.slug} product={p} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+  const products = getProducts().filter((p) => p.type === "normal");
+  return <ProductList title="Everyday" intro={getSite().shop.intro} products={products} />;
 }

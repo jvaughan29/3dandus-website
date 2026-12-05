@@ -11,6 +11,11 @@ const roboto = Roboto({ weight: ["400", "700"], style: ["normal", "italic"], sub
 
 const site = getSite();
 
+// Seasonal link sits right after the main products link; its label is the seasonal keyword from site.json.
+const nav = site.nav.flatMap((item) =>
+  item.href === "/products" ? [item, { label: site.seasonal.keyword, href: "/seasonal" }] : [item],
+);
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | ${site.tagline}`, template: `%s | ${site.name}` },
@@ -24,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <CartProvider catalog={getCatalog()}>
           {site.announcement && <div className="announcement">{site.announcement}</div>}
-          <Header name={site.name} nav={site.nav} />
+          <Header name={site.name} nav={nav} />
           <main>{children}</main>
           <Footer site={site} />
         </CartProvider>

@@ -10,6 +10,7 @@ images:
 colours: [red, translucent-orange]
 order: 2
 featured: true
+type: seasonal
 ---
 
 Three sculptural ornaments, each with its own character. One is a slender teardrop with spiralling ribs, one is an ornate finial with fine relief detail, and one is a rounded bauble with a lattice pattern. Each hangs from a velvet ribbon. Together they add a layer of richness to the tree without making it feel crowded.

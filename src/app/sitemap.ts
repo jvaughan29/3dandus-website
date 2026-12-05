@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
     "/products",
+    "/seasonal",
     "/instagram",
     "/contact",
     ...getProducts().map((p) => `/products/${p.slug}`),

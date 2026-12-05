@@ -10,7 +10,7 @@
   "leadTime": "Made to order. Allow 1-2 business days before dispatch.",
   "shippingFlat": 10,
   "nav": [
-    { "label": "Shop", "href": "/products" },
+    { "label": "Everyday", "href": "/products" },
     { "label": "Instagram", "href": "/instagram" },
     { "label": "About", "href": "/about" },
     { "label": "Contact", "href": "/contact" }
@@ -24,6 +24,10 @@
     { "label": "Instagram", "href": "https://instagram.com/3d_and_us" },
     { "label": "Facebook", "href": "https://www.facebook.com/people/3DUs/61596816830964/" }
   ],
+  "seasonal": {
+    "keyword": "Christmas",
+    "intro": "Festive pieces, designed and 3D printed to order."
+  },
   "shop": {
     "intro": "All products are made to order."
   },
