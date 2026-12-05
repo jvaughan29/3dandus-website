@@ -16,7 +16,7 @@ export function Footer({ site }: { site: SiteConfig }) {
           <h3>Shop</h3>
           <ul>
             {site.nav
-              .flatMap((l) => (l.href === "/products" ? [l, { label: site.seasonal.keyword, href: "/seasonal" }] : [l]))
+              .flatMap((l) => (l.href === "/products" ? [l, { label: site.home.seasonalHeading, href: "/seasonal" }] : [l]))
               .map((l) => (
               <li key={l.href}>
                 <Link href={l.href}>{l.label}</Link>

@@ -9,7 +9,6 @@ images:
   - gilded-baubles-studio-3.webp
 colours: [red, translucent-orange]
 order: 2
-featured: true
 type: seasonal
 ---
 

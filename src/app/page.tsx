@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductList } from "@/components/ProductList";
 import { getProducts, getSite } from "@/lib/content";
 
 export default function HomePage() {
   const site = getSite();
-  const featured = getProducts().filter((p) => p.featured);
+  const seasonal = site.home.range === "seasonal";
+  const products = getProducts().filter((p) => p.type === (seasonal ? "seasonal" : "normal"));
 
   return (
     <>
@@ -20,20 +21,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section__head">
-            <h2>{site.home.featuredHeading}</h2>
-            <Link href="/products" className="link-arrow">
-              View all →
-            </Link>
-          </div>
-          <div className="grid">
-            {featured.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
-        </div>
+      <nav className="container range-links" aria-label="Browse ranges">
+        <Link href="/products" className={`btn${seasonal ? " btn--outline" : ""}`}>
+          {site.home.everydayHeading}
+        </Link>
+        <Link href="/seasonal" className={`btn${seasonal ? "" : " btn--outline"}`}>
+          {site.home.seasonalHeading}
+        </Link>
+      </nav>
+
+      <section>
+        <ProductList
+          headingLevel={2}
+          title={seasonal ? site.seasonal.keyword : site.home.everydayHeading}
+          intro={seasonal ? site.seasonal.intro : site.shop.intro}
+          products={products}
+        />
       </section>
 
       <section className="section section--surface">

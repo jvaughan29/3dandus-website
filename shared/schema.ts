@@ -37,8 +37,6 @@ export const productFrontmatterSchema = z.object({
   shipping: z.number().nonnegative().optional(),
   /** "seasonal" products appear on the seasonal page; "normal" products on the main shop page */
   type: z.enum(["seasonal", "normal"]),
-  /** Shown in "Featured products" on the home page, independent of type */
-  featured: z.boolean().default(false),
   /** Lower numbers appear first */
   order: z.number().default(100),
   /** Set true to hide the product from the site */
@@ -89,7 +87,12 @@ export const siteSchema = z.object({
     image: z.string(),
   }),
   home: z.object({
-    featuredHeading: z.string(),
+    /** Which range the home page shows: the "seasonal" range or the "normal" (everyday) range */
+    range: z.enum(["seasonal", "normal"]).default("seasonal"),
+    everydayHeading: z.string().default("Everyday"),
+    seasonalHeading: z.string().default("Moments"),
+    /** Heading on the seasonal page; {keyword} is replaced by seasonal.keyword */
+    seasonalPageHeading: z.string().default("Moment is {keyword}"),
     storyHeading: z.string(),
     storyBody: z.string(),
     storyCtaLabel: z.string(),

@@ -14,7 +14,6 @@ images:
   - japandi-tree-setting.webp
 colours: [forest-green, warm-terracotta]
 order: 3
-featured: true
 type: seasonal
 ---
 

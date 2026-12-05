@@ -14,7 +14,6 @@ images:
   - noel-glow-setting-2.webp
 colours: [forest-moss-green, white]
 order: 4
-featured: true
 type: seasonal
 ---
 

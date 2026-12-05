@@ -6,5 +6,5 @@ export const metadata: Metadata = { title: "Everyday" };
 
 export default function ProductsPage() {
   const products = getProducts().filter((p) => p.type === "normal");
-  return <ProductList title="Everyday" intro={getSite().shop.intro} products={products} />;
+  return <ProductList title={getSite().home.everydayHeading} intro={getSite().shop.intro} products={products} />;
 }

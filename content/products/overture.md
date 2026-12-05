@@ -9,7 +9,6 @@ images:
   - overture-burgundy-1.webp
 colours: [pink, burgundy, chocolate-brown, ice-blue, cream, olive-green]
 order: 9
-featured: false
 type: normal
 ---
 

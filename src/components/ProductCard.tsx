@@ -15,6 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
         />
       </div>
       <h3 className="card__title">{product.name}</h3>
+      {product.summary && <p className="card__excerpt">{product.summary}</p>}
       <p className="card__price">{product.sizes.length > 1 ? "From " : ""}{formatPrice(product.priceCents)}</p>
     </Link>
   );

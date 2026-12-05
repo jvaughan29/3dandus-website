@@ -13,7 +13,7 @@ const site = getSite();
 
 // Seasonal link sits right after the main products link; its label is the seasonal keyword from site.json.
 const nav = site.nav.flatMap((item) =>
-  item.href === "/products" ? [item, { label: site.seasonal.keyword, href: "/seasonal" }] : [item],
+  item.href === "/products" ? [item, { label: site.home.seasonalHeading, href: "/seasonal" }] : [item],
 );
 
 export const metadata: Metadata = {

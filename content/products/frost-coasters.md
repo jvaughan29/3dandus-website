@@ -10,7 +10,6 @@ images:
   - frost-coasters-setting.webp
 colours: [white]
 order: 1
-featured: true
 type: seasonal
 ---
 

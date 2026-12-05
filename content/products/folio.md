@@ -8,7 +8,6 @@ images:
   - folio-3.webp
 colours: [pink, burgundy, chocolate-brown, ice-blue, cream, olive-green]
 order: 7
-featured: false
 type: normal
 ---
 

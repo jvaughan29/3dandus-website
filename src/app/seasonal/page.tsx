@@ -9,5 +9,5 @@ export function generateMetadata(): Metadata {
 export default function SeasonalPage() {
   const { seasonal } = getSite();
   const products = getProducts().filter((p) => p.type === "seasonal");
-  return <ProductList title={seasonal.keyword} intro={seasonal.intro} products={products} />;
+  return <ProductList title={getSite().home.seasonalPageHeading.replace("{keyword}", seasonal.keyword)} intro={seasonal.intro} products={products} />;
 }

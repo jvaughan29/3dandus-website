@@ -8,7 +8,6 @@ images:
   - santa-toppers-studio-2.webp
 colours: [red]
 order: 5
-featured: true
 type: seasonal
 ---
 

@@ -42,7 +42,10 @@
     "image": "/images/hero.webp"
   },
   "home": {
-    "featuredHeading": "Featured products",
+    "range": "seasonal",
+    "everydayHeading": "Everyday",
+    "seasonalHeading": "Moments",
+    "seasonalPageHeading": "Moment is {keyword}",
     "storyHeading": "Our story",
     "storyBody": "3D&US started with a simple idea: the things you use every day should be worth displaying. We design every piece in-house and print it to order in Melbourne, using plant-based PLA. From desk organisers to Christmas decor, each item is made in small batches with care, so your mess becomes your decor.",
     "storyCtaLabel": "Read more",
