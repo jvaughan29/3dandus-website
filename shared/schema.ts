@@ -86,8 +86,6 @@ export const siteSchema = z.object({
   hero: z.object({
     title: z.string(),
     subtitle: z.string(),
-    ctaLabel: z.string(),
-    ctaHref: z.string(),
     image: z.string(),
   }),
   home: z.object({

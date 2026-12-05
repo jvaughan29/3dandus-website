@@ -39,8 +39,6 @@
   "hero": {
     "title": "Helping turn your mess into\ndecor, one print at a time",
     "subtitle": "Objects for the home, and the moments in it.\nEach one printed to order.",
-    "ctaLabel": "Shop all products",
-    "ctaHref": "/products",
     "image": "/images/hero.webp"
   },
   "home": {
