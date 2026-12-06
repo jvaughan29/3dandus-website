@@ -99,6 +99,21 @@ export const siteSchema = z.object({
     storyCtaHref: z.string(),
     storyImage: z.string(),
   }),
+  about: z.object({
+    storyLabel: z.string(),
+    storyHeading: z.string(),
+    /** Paragraphs separated by blank lines */
+    storyBody: z.string(),
+    /** Kept separate from home.storyImage so the two can use different photos */
+    storyImage: z.string(),
+    /** Lines of the pull-quote band */
+    quote: z.array(z.string()),
+    aboutLabel: z.string(),
+    aboutHeading: z.string(),
+    aboutBody: z.string(),
+    whatWeDoLabel: z.string(),
+    whatWeDo: z.array(z.object({ title: z.string(), body: z.string() })),
+  }),
 });
 export type SiteConfig = z.infer<typeof siteSchema>;
 

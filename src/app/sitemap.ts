@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/products",
     "/seasonal",
     "/instagram",
+    "/about",
     "/contact",
     ...getProducts().map((p) => `/products/${p.slug}`),
     ...getPages().map((p) => `/${p.slug}`),

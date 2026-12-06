@@ -5,7 +5,9 @@ import { getProducts, getSite } from "@/lib/content";
 export default function HomePage() {
   const site = getSite();
   const seasonal = site.home.range === "seasonal";
-  const products = getProducts().filter((p) => p.type === (seasonal ? "seasonal" : "normal"));
+  const products = getProducts().filter(
+    (p) => p.type === (seasonal ? "seasonal" : "normal"),
+  );
 
   return (
     <>
@@ -21,16 +23,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      <nav className="container range-links" aria-label="Browse ranges">
-        <Link href="/products" className={`btn${seasonal ? " btn--outline" : ""}`}>
-          {site.home.everydayHeading}
-        </Link>
-        <Link href="/seasonal" className={`btn${seasonal ? "" : " btn--outline"}`}>
-          {site.home.seasonalHeading}
-        </Link>
-      </nav>
+      <div className="band band--cool">
+        <nav className="container range-links" aria-label="Browse ranges">
+          <Link
+            href="/products"
+            className={`btn${seasonal ? " btn--outline" : ""}`}
+          >
+            {site.home.everydayHeading}
+          </Link>
+          <Link
+            href="/seasonal"
+            className={`btn${seasonal ? "" : " btn--outline"}`}
+          >
+            {site.home.seasonalHeading}
+          </Link>
+        </nav>
+      </div>
 
-      <section>
+      <section className="band band--warm">
         <ProductList
           headingLevel={2}
           title={seasonal ? site.seasonal.keyword : site.home.everydayHeading}
@@ -39,15 +49,19 @@ export default function HomePage() {
         />
       </section>
 
-      <section className="section section--surface">
-        <div className="container split">
-          <img src={site.home.storyImage} alt="" />
-          <div>
+      <section className="section story story--home">
+        <div className="container story__grid">
+          <div className="story__text">
             <h2>{site.home.storyHeading}</h2>
-            <p className="muted">{site.home.storyBody}</p>
-            <Link href={site.home.storyCtaHref} className="btn btn--outline">
-              {site.home.storyCtaLabel}
+            {site.home.storyBody.split(/\n\s*\n/).map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+            <Link href={site.home.storyCtaHref} className="story__cta">
+              {site.home.storyCtaLabel} <span aria-hidden="true">→</span>
             </Link>
+          </div>
+          <div className="story__frame">
+            <img src={site.home.storyImage} alt="" />
           </div>
         </div>
       </section>
