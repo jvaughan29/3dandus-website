@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .header__logo img { height: 56px; width: auto; display: block; }
 .header__logo-text { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 1.3rem; text-decoration: none; letter-spacing: var(--heading-tracking); }
 .header__nav { display: flex; gap: 28px; }
-.header__nav a { text-decoration: none; color: var(--color-text); font-family: var(--font-heading); font-size: 1.2rem; letter-spacing: var(--heading-tracking); }
+.header__nav a { text-decoration: none; color: var(--color-text); font-family: var(--font-heading); font-size: 1.2rem; letter-spacing: var(--heading-tracking); text-transform: uppercase; }
 .header__nav a:hover, .header__nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 .header__actions { display: flex; align-items: center; gap: 8px; }
 .icon-btn {

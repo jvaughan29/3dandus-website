@@ -12,9 +12,12 @@ const roboto = Roboto({ weight: ["400", "700"], style: ["normal", "italic"], sub
 const site = getSite();
 
 // Seasonal link sits right after the main products link; its label is the seasonal keyword from site.json.
-const nav = site.nav.flatMap((item) =>
-  item.href === "/products" ? [item, { label: site.home.seasonalHeading, href: "/seasonal" }] : [item],
-);
+const nav = [
+  { label: "Home", href: "/" },
+  ...site.nav.flatMap((item) =>
+    item.href === "/products" ? [item, { label: site.home.seasonalHeading, href: "/seasonal" }] : [item],
+  ),
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
