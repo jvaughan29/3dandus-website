@@ -15,7 +15,7 @@
   --color-hero-overlay: rgba(239, 224, 209, 0.92);
 
   --font-body: var(--font-roboto), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-heading: var(--font-italiana), "Le Jour Serif", "Times New Roman", serif;
+  --font-heading: var(--font-alice), "Times New Roman", serif;
   --heading-weight: 400;
   --heading-tracking: 0.04em;
 

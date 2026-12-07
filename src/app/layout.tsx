@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { GoogleTagManager } from "@next/third-parties/google";
-import { Italiana, Roboto } from "next/font/google";
+import { Alice, Roboto } from "next/font/google";
 import { CartProvider } from "@/components/CartProvider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getCatalog, getSite } from "@/lib/content";
 import "@/styles/globals.css";
 
-const italiana = Italiana({ weight: "400", subsets: ["latin"], variable: "--font-italiana", display: "swap" });
+const alice = Alice({ weight: "400", subsets: ["latin"], variable: "--font-alice", display: "swap" });
 const roboto = Roboto({ weight: ["400", "700"], style: ["normal", "italic"], subsets: ["latin"], variable: "--font-roboto", display: "swap" });
 
 const site = getSite();
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AU" className={`${italiana.variable} ${roboto.variable}`}>
+    <html lang="en-AU" className={`${alice.variable} ${roboto.variable}`}>
       <GoogleTagManager gtmId="GTM-KHP6FMFT" />
       <body>
         <CartProvider catalog={getCatalog()}>

@@ -1,6 +1,6 @@
 # Shop
 
-A small, made-to-order online store: browse products, pick a colour, pay with Stripe, get an email confirmation. Built as a low-cost alternative to a hosted store platform, and as a technical experiment.
+A small, made-to-order online store: browse products, pick a colour, pay with Stripe, get an email confirmation.
 
 ## What it is
 
