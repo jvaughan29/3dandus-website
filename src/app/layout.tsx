@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Italiana, Roboto } from "next/font/google";
 import { CartProvider } from "@/components/CartProvider";
 import { Footer } from "@/components/Footer";
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-AU" className={`${italiana.variable} ${roboto.variable}`}>
+      <GoogleTagManager gtmId="GTM-KHP6FMFT" />
       <body>
         <CartProvider catalog={getCatalog()}>
           {site.announcement && <div className="announcement">{site.announcement}</div>}
