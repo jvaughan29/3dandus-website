@@ -6,11 +6,11 @@ sizes:
   - { id: large, name: Large, price: 30 }
 summary: A sculptural, finely ribbed Christmas tree in a calm Japandi style. Plant-based, and made to order.
 images:
-  - japandi-tree-1.webp
+  - japandi-tree-5.webp
   - japandi-tree-2.webp
   - japandi-tree-3.webp
   - japandi-tree-4.webp
-  - japandi-tree-5.webp
+  - japandi-tree-1.webp
 colours: [forest-green, warm-terracotta]
 order: 3
 type: seasonal
