@@ -3,8 +3,8 @@ name: "Overture"
 price: 25
 summary: A sculptural, plant-based PLA headphone stand with a built-in catch-all tray, made to order.
 images:
-  - overture-1.webp
   - overture-2.webp
+  - overture-1.webp
   - overture-3.webp
   - overture-4.webp
   - overture-5.webp
