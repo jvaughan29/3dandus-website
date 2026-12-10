@@ -79,8 +79,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Header */
 .header { border-bottom: 1px solid var(--color-border); background: var(--color-bg); position: sticky; top: 0; z-index: 20; }
 .header__inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); gap: 24px; }
-.header__logo { display: flex; align-items: center; }
-.header__logo img { height: 56px; width: auto; display: block; }
+.header__logo { display: flex; align-items: center; flex-shrink: 0; }
+.header__logo img { height: 56px; width: auto; max-width: none; flex-shrink: 0; aspect-ratio: 1000 / 372; display: block; }
 .header__logo-text { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 1.3rem; text-decoration: none; letter-spacing: var(--heading-tracking); }
 .header__nav { display: flex; gap: 28px; }
 .header__nav a { text-decoration: none; color: var(--color-text); font-family: var(--font-heading); font-size: 1.2rem; letter-spacing: var(--heading-tracking); text-transform: uppercase; }

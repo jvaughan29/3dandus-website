@@ -8,10 +8,15 @@ import { useCart } from "./CartProvider";
 interface Props {
   name: string;
   nav: { label: string; href: string }[];
+  /** Slugs of products that belong under the seasonal ("Moments") tab */
+  seasonalSlugs: string[];
 }
 
-export function Header({ name, nav }: Props) {
+export function Header({ name, nav, seasonalSlugs }: Props) {
   const pathname = usePathname();
+  // Product pages live under /products/ regardless of range, so map seasonal ones to the seasonal tab.
+  const productSlug = pathname.startsWith("/products/") ? pathname.slice("/products/".length) : null;
+  const activePath = productSlug && seasonalSlugs.includes(productSlug) ? "/seasonal" : pathname;
   const [open, setOpen] = useState(false);
   const { count, ready } = useCart();
 
@@ -27,7 +32,7 @@ export function Header({ name, nav }: Props) {
             <Link
               key={item.href}
               href={item.href}
-              aria-current={pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/")) ? "page" : undefined}
+              aria-current={activePath === item.href || (item.href !== "/" && activePath.startsWith(item.href + "/")) ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
               {item.label}

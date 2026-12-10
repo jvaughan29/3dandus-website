@@ -4,7 +4,7 @@ import { Alice, Roboto } from "next/font/google";
 import { CartProvider } from "@/components/CartProvider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { getCatalog, getSite } from "@/lib/content";
+import { getCatalog, getProducts, getSite } from "@/lib/content";
 import "@/styles/globals.css";
 
 const alice = Alice({ weight: "400", subsets: ["latin"], variable: "--font-alice", display: "swap" });
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <CartProvider catalog={getCatalog()}>
           {site.announcement && <div className="announcement">{site.announcement}</div>}
-          <Header name={site.name} nav={nav} />
+          <Header name={site.name} nav={nav} seasonalSlugs={getProducts().filter((p) => p.type === "seasonal").map((p) => p.slug)} />
           <main>{children}</main>
           <Footer site={site} />
         </CartProvider>
