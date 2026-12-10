@@ -3,9 +3,9 @@ name: Santa Toppers
 price: 5
 summary: A little Santa hat for the neck of a bottle. Plant-based, made to order, and an easy host gift.
 images:
-  - santa-toppers-setting.webp
-  - santa-toppers-studio-1.webp
-  - santa-toppers-studio-2.webp
+  - santa-toppers-1.webp
+  - santa-toppers-2.webp
+  - santa-toppers-3.webp
 colours: [red]
 order: 5
 type: seasonal

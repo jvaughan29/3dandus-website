@@ -3,11 +3,10 @@ name: Frost Coasters
 price: 15
 summary: Four finely detailed snowflake coasters. Plant-based, made to order, and easy to gift.
 images:
-  - frost-coasters-setting-1.webp
-  - frost-coasters-setting-2.webp
-  - frost-coasters-studio-1.webp
-  - frost-coasters-studio-2.webp
-  - frost-coasters-studio-3.webp
+  - frost-coasters-1.webp
+  - frost-coasters-2.webp
+  - frost-coasters-3.webp
+  - frost-coasters-4.webp
 colours: [white]
 order: 1
 type: seasonal

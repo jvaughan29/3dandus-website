@@ -1,9 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { isStudioShot } from "@/lib/images";
-
-const studio = (src: string) => (isStudioShot(src) ? "studio" : undefined);
 
 export function ProductGallery({ images, alt }: { images: string[]; alt: string }) {
   const [index, setIndex] = useState(0);
@@ -25,7 +22,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
         }}
       >
         {images.map((src, i) => (
-          <img key={src} src={src} alt={i === 0 ? alt : `${alt} (${i + 1})`} className={studio(src)} />
+          <img key={src} src={src} alt={i === 0 ? alt : `${alt} (${i + 1})`} />
         ))}
       </div>
       {images.length > 1 && (
@@ -39,7 +36,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
               aria-current={i === index}
               onClick={() => goTo(i)}
             >
-              <img src={src} alt="" className={studio(src)} />
+              <img src={src} alt="" />
             </button>
           ))}
         </div>

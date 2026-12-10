@@ -95,7 +95,7 @@ Without Stripe keys you can still browse the whole site; only checkout needs the
 - **Products**: one Markdown file per product in `content/products/`. The frontmatter holds name, price (AUD dollars), images, colours and an optional `shipping` override; the body is the description. Colour ids come from `content/colours.json`.
 - **Instagram feed** (`/instagram`): set `instagram.handle` in `content/site.json` to embed your public profile, or set `instagram.embedUrl` to a third-party widget iframe URL (Behold, SnapWidget, etc.) for a fuller grid.
 - **Pages** (about, policies): Markdown files in `content/pages/`. Each file name becomes the URL, e.g. `about.md` becomes `/about`. To link a new page in the nav or footer, add it to `content/site.json`.
-- **Images**: put files in `public/images/products/` and reference the filename. Resize before committing (about 1600px on the long edge, WebP, under ~300 KB each) so the repository stays small. Photos shot on a white or light grey backdrop can have `-studio` in the filename (e.g. `gilded-baubles-studio-1.webp`); they are blended into the page colour automatically. Other images are shown as they are. The base path for images is defined in one place, `src/lib/images.ts`.
+- **Images**: put files in `public/images/products/` and reference the filename. Resize before committing (about 1600px on the long edge, WebP, under ~300 KB each) so the repository stays small. The base path for images is defined in one place, `src/lib/images.ts`.
 - **Theme**: change the tokens at the top of `src/styles/theme.css`.
 
 Content is validated when you run `npm run dev` or `npm run build`, so typos in frontmatter (unknown colour, missing image, bad price) fail loudly with the file name.
