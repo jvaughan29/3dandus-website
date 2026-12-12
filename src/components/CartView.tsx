@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { formatPrice } from "@shared/pricing";
-import { productImageUrl } from "@/lib/images";
 import { useCart } from "./CartProvider";
+import { ProductLine } from "./ProductLine";
 
 export function CartView({ pausedMessage }: { pausedMessage: string }) {
   const { cart, ready, catalog, setQty, remove } = useCart();
@@ -48,17 +48,12 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
     <div className="cart">
       <div>
         {cart.lines.map((line) => (
-          <div className="cart__line" key={`${line.product.slug}|${line.colour.id}|${line.size?.id ?? ""}`}>
-            <img className="cart__thumb" src={productImageUrl(line.product.image)} alt="" />
-            <div>
-              <Link href={`/products/${line.product.slug}`} className="cart__name">
-                {line.product.name}
-              </Link>
-              <div className="cart__meta">
-                <span className="cart__dot" style={{ backgroundColor: line.colour.hex }} />
-                {line.size ? `${line.size.name} · ` : ""}{line.colour.name} · {formatPrice(line.unitCents)}
-              </div>
-              <div className="cart__actions">
+          <ProductLine
+            key={`${line.product.slug}|${line.colour.id}|${line.size?.id ?? ""}`}
+            line={line}
+            aside={formatPrice(line.lineCents)}
+            actions={
+              <>
                 <div className="qty">
                   <button type="button" aria-label="Decrease quantity" onClick={() => setQty(line.product.slug, line.colour.id, line.size?.id, line.quantity - 1)}>
                     −
@@ -71,10 +66,9 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
                 <button type="button" className="cart__remove" onClick={() => remove(line.product.slug, line.colour.id, line.size?.id)}>
                   Remove
                 </button>
-              </div>
-            </div>
-            <div className="cart__total">{formatPrice(line.lineCents)}</div>
-          </div>
+              </>
+            }
+          />
         ))}
       </div>
 

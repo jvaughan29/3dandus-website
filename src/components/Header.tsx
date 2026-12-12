@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
 import { useCart } from "./CartProvider";
+import { useWishlist } from "./WishlistProvider";
 
 const SOCIAL_ICONS: Record<string, React.ReactNode> = {
   Instagram: <FaInstagram aria-hidden="true" />,
@@ -28,6 +29,7 @@ export function Header({ name, nav, social, seasonalSlugs }: Props) {
   const [open, setOpen] = useState(false);
   const socialLinks = social.filter((s) => s.label in SOCIAL_ICONS);
   const { count, ready } = useCart();
+  const wishlist = useWishlist();
 
   return (
     <header className="header">
@@ -50,6 +52,12 @@ export function Header({ name, nav, social, seasonalSlugs }: Props) {
         </nav>
         <div className="header__right">
         <div className="header__actions">
+          <Link href="/wishlist" className="icon-btn" aria-label={`Wishlist${wishlist.ready && wishlist.count ? `, ${wishlist.count} items` : ""}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6z" />
+            </svg>
+            {wishlist.ready && wishlist.count > 0 && <span className="cart-count">{wishlist.count}</span>}
+          </Link>
           <Link href="/cart" className="icon-btn" aria-label={`Cart${ready && count ? `, ${count} items` : ""}`}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M2.5 3.5h2.8l2.4 11.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.76L20 7.5H6.2" />

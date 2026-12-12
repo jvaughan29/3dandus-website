@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { formatPrice } from "@shared/pricing";
 import type { Colour, Size } from "@shared/schema";
 import { useCart } from "./CartProvider";
+import { useWishlist } from "./WishlistProvider";
 
 interface Props {
   slug: string;
@@ -17,6 +18,7 @@ interface Props {
 
 export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage }: Props) {
   const { add, catalog } = useCart();
+  const wishlist = useWishlist();
   const [colourId, setColourId] = useState(colours[0].id);
   const [sizeId, setSizeId] = useState(sizes[0]?.id);
   const [quantity, setQuantity] = useState(1);
@@ -24,6 +26,9 @@ export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage 
   const selected = colours.find((c) => c.id === colourId) ?? colours[0];
   const size = sizes.find((s) => s.id === sizeId) ?? sizes[0];
   const unitCents = size?.priceCents ?? priceCents;
+
+  const wishItem = { slug, colour: colourId, size: size?.id, quantity: 1 };
+  const saved = wishlist.ready && wishlist.has(wishItem);
 
   useEffect(() => {
     if (!added) return;
@@ -102,6 +107,14 @@ export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage 
       >
         Add to cart
       </button>
+      <button type="button" className="btn btn--outline btn--block" style={{ marginTop: 10 }} aria-pressed={saved} onClick={() => wishlist.toggle(wishItem)}>
+        {saved ? "♥ Saved to wishlist" : "♡ Add to wishlist"}
+      </button>
+      {saved && (
+        <p role="status" className="muted" style={{ marginTop: 12 }}>
+          <Link href="/wishlist">View wishlist</Link>
+        </p>
+      )}
       {added && (
         <p role="status" className="muted" style={{ marginTop: 12 }}>
           Added to your cart. <Link href="/cart">View cart</Link>
