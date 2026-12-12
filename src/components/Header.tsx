@@ -3,21 +3,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
 import { useCart } from "./CartProvider";
+
+const SOCIAL_ICONS: Record<string, React.ReactNode> = {
+  Instagram: <FaInstagram aria-hidden="true" />,
+  Facebook: <FaFacebookF aria-hidden="true" />,
+  TikTok: <FaTiktok aria-hidden="true" />,
+};
 
 interface Props {
   name: string;
   nav: { label: string; href: string }[];
+  social: { label: string; href: string }[];
   /** Slugs of products that belong under the seasonal ("Moments") tab */
   seasonalSlugs: string[];
 }
 
-export function Header({ name, nav, seasonalSlugs }: Props) {
+export function Header({ name, nav, social, seasonalSlugs }: Props) {
   const pathname = usePathname();
   // Product pages live under /products/ regardless of range, so map seasonal ones to the seasonal tab.
   const productSlug = pathname.startsWith("/products/") ? pathname.slice("/products/".length) : null;
   const activePath = productSlug && seasonalSlugs.includes(productSlug) ? "/seasonal" : pathname;
   const [open, setOpen] = useState(false);
+  const socialLinks = social.filter((s) => s.label in SOCIAL_ICONS);
   const { count, ready } = useCart();
 
   return (
@@ -39,6 +48,7 @@ export function Header({ name, nav, seasonalSlugs }: Props) {
             </Link>
           ))}
         </nav>
+        <div className="header__right">
         <div className="header__actions">
           <Link href="/cart" className="icon-btn" aria-label={`Cart${ready && count ? `, ${count} items` : ""}`}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -59,6 +69,14 @@ export function Header({ name, nav, seasonalSlugs }: Props) {
               {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
           </button>
+        </div>
+        <div className="header__social">
+            {socialLinks.map((s) => (
+              <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label={s.label}>
+                {SOCIAL_ICONS[s.label]}
+              </a>
+            ))}
+        </div>
         </div>
       </div>
     </header>

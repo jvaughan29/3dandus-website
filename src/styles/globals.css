@@ -85,6 +85,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .header__nav { display: flex; gap: 28px; }
 .header__nav a { text-decoration: none; color: var(--color-text); font-family: var(--font-heading); font-size: 1.2rem; letter-spacing: var(--heading-tracking); text-transform: uppercase; }
 .header__nav a:hover, .header__nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.header__right { display: flex; align-items: center; gap: 20px; }
+.header__social { display: flex; align-items: center; gap: 0; padding-left: 20px; border-left: 1px solid var(--color-border); }
+.header__social .icon-btn { width: 34px; height: 34px; }
+.header__social .icon-btn svg { width: 18px; height: 18px; }
 .header__actions { display: flex; align-items: center; gap: 8px; }
 .icon-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
@@ -106,6 +110,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     flex-direction: column; gap: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-border);
   }
   .header__nav.is-open { display: flex; }
+  .header__social { display: none; }
   .header__nav a { padding: 14px var(--gutter); border-top: 1px solid var(--color-border); }
   .header__inner { gap: 8px; }
   .header__logo { margin-right: auto; }

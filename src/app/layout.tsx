@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <CartProvider catalog={getCatalog()}>
           {site.announcement && <div className="announcement">{site.announcement}</div>}
-          <Header name={site.name} nav={nav} seasonalSlugs={getProducts().filter((p) => p.type === "seasonal").map((p) => p.slug)} />
+          <Header name={site.name} nav={nav} social={site.social} seasonalSlugs={getProducts().filter((p) => p.type === "seasonal").map((p) => p.slug)} />
           <main>{children}</main>
           <Footer site={site} />
         </CartProvider>
