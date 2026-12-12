@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
+import type { SearchItem } from "@/lib/search";
 import { useCart } from "./CartProvider";
+import { SearchBox } from "./SearchBox";
 import { useWishlist } from "./WishlistProvider";
 
 const SOCIAL_ICONS: Record<string, React.ReactNode> = {
@@ -19,14 +21,22 @@ interface Props {
   social: { label: string; href: string }[];
   /** Slugs of products that belong under the seasonal ("Moments") tab */
   seasonalSlugs: string[];
+  /** Product index for the search panel */
+  searchItems: SearchItem[];
 }
 
-export function Header({ name, nav, social, seasonalSlugs }: Props) {
+export function Header({ name, nav, social, seasonalSlugs, searchItems }: Props) {
   const pathname = usePathname();
   // Product pages live under /products/ regardless of range, so map seasonal ones to the seasonal tab.
   const productSlug = pathname.startsWith("/products/") ? pathname.slice("/products/".length) : null;
   const activePath = productSlug && seasonalSlugs.includes(productSlug) ? "/seasonal" : pathname;
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  // The mobile menu and the search panel share the same space, so only one is open at a time.
+  const onSearchOpenChange = useCallback((next: boolean) => {
+    setSearchOpen(next);
+    if (next) setOpen(false);
+  }, []);
   const socialLinks = social.filter((s) => s.label in SOCIAL_ICONS);
   const { count, ready } = useCart();
   const wishlist = useWishlist();
@@ -52,6 +62,7 @@ export function Header({ name, nav, social, seasonalSlugs }: Props) {
         </nav>
         <div className="header__right">
         <div className="header__actions">
+          <SearchBox items={searchItems} open={searchOpen} onOpenChange={onSearchOpenChange} />
           <Link href="/wishlist" className="icon-btn" aria-label={`Wishlist${wishlist.ready && wishlist.count ? `, ${wishlist.count} items` : ""}`}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6z" />
@@ -71,7 +82,10 @@ export function Header({ name, nav, social, seasonalSlugs }: Props) {
             className="icon-btn menu-toggle"
             aria-label="Menu"
             aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => {
+              setOpen((o) => !o);
+              setSearchOpen(false);
+            }}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
               {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}

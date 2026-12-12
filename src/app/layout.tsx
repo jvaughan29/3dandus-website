@@ -5,7 +5,7 @@ import { CartProvider } from "@/components/CartProvider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WishlistProvider } from "@/components/WishlistProvider";
-import { getCatalog, getProducts, getSite } from "@/lib/content";
+import { getCatalog, getProducts, getSearchIndex, getSite } from "@/lib/content";
 import "@/styles/globals.css";
 
 const alice = Alice({ weight: "400", subsets: ["latin"], variable: "--font-alice", display: "swap" });
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CartProvider catalog={getCatalog()}>
           <WishlistProvider>
           {site.announcement && <div className="announcement">{site.announcement}</div>}
-          <Header name={site.name} nav={nav} social={site.social} seasonalSlugs={getProducts().filter((p) => p.type === "seasonal").map((p) => p.slug)} />
+          <Header name={site.name} nav={nav} social={site.social} seasonalSlugs={getProducts().filter((p) => p.type === "seasonal").map((p) => p.slug)} searchItems={getSearchIndex()} />
           <main>{children}</main>
           <Footer site={site} />
           </WishlistProvider>

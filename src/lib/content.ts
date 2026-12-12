@@ -14,6 +14,7 @@ import {
   type SiteConfig,
 } from "../../shared/schema";
 import { toCents } from "../../shared/pricing";
+import type { SearchItem } from "./search";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -116,6 +117,30 @@ export function getCatalog(): Catalog {
       colours: p.colours,
     })),
   };
+}
+
+/** Plain-text search index for the header search, built at build time. */
+export function getSearchIndex(): SearchItem[] {
+  const stripHtml = (html: string) =>
+    html
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  return getProducts().map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    summary: p.summary,
+    image: p.images[0],
+    priceCents: p.priceCents,
+    fromPrice: p.sizes.length > 1,
+    colours: p.colours.map((c) => c.name),
+    text: [...p.details, p.sizes.map((s) => s.name).join(" "), stripHtml(p.descriptionHtml)].join(" "),
+    order: p.order,
+  }));
 }
 
 /* ---------- Static pages ---------- */
