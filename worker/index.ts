@@ -3,6 +3,7 @@ import { z } from "zod";
 import { handleCheckout } from "./checkout";
 import { escapeHtml, sendEmail } from "./email";
 import type { Env } from "./env";
+import { getFeed } from "./instagram";
 import { handleStripeWebhook } from "./webhook";
 
 const app = new Hono<{ Bindings: Env }>().basePath("/api");
@@ -40,6 +41,13 @@ app.post("/contact", async (c) => {
     return c.json({ error: "Could not send your message. Please try again later." }, 502);
   }
   return c.json({ ok: true });
+});
+
+app.get("/instagram", async (c) => {
+  const result = await getFeed({ env: c.env, waitUntil: (p) => c.executionCtx.waitUntil(p) });
+  if ("error" in result) return c.json({ error: "Instagram feed unavailable" }, 502);
+  c.header("Cache-Control", "public, max-age=300");
+  return c.json({ posts: result.posts });
 });
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));

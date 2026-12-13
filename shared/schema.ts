@@ -68,7 +68,6 @@ export const siteSchema = z.object({
   nav: z.array(linkSchema),
   footerLinks: z.array(linkSchema),
   social: z.array(linkSchema).default([]),
-  /** Instagram feed page. `handle` embeds the public profile; `embedUrl` overrides it (e.g. a Behold or SnapWidget iframe URL). */
   /** Current seasonal range. `keyword` is the nav label and page heading (e.g. "Christmas"). */
   seasonal: z.object({ keyword: z.string().min(1), intro: z.string().default("") }),
   /** Intro line under the heading on the shop page */
@@ -77,10 +76,10 @@ export const siteSchema = z.object({
     .object({
       /** Intro line under the heading on the Instagram page */
       intro: z.string().default(""),
+      /** Instagram username; drives the Follow button */
       handle: z.string().default(""),
-      embedUrl: z.string().default(""),
     })
-    .default({ intro: "", handle: "", embedUrl: "" }),
+    .default({ intro: "", handle: "" }),
   hero: z.object({
     title: z.string(),
     subtitle: z.string(),

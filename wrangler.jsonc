@@ -18,13 +18,13 @@
 			"binding": "DB",
 			"database_name": "3dandus",
 			"database_id": "3eec9112-428d-4daf-b902-972393ce2c09",
-			"migrations_dir": "migrations",
-			"remote": true
+			"migrations_dir": "migrations"
 		}
 	],
 	"vars": {
 		"SITE_URL": "https://3dandus.com.au",
 		"EMAIL_FROM": "3D&US <noreply@3dandus.com.au>",
-		"OWNER_EMAIL": "contact@3dandus.com.au"
+		"OWNER_EMAIL": "contact@3dandus.com.au",
+		"IG_USER_ID": "17841451392800025"
 	}
 }

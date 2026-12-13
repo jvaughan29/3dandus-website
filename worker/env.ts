@@ -8,4 +8,8 @@ export interface Env {
   RESEND_API_KEY?: string;
   EMAIL_FROM: string;
   OWNER_EMAIL: string;
+  /** Instagram business account ID (public, in wrangler.jsonc vars) */
+  IG_USER_ID: string;
+  /** Never-expiring Graph API token. Secret: `wrangler secret put IG_TOKEN` */
+  IG_TOKEN: string;
 }

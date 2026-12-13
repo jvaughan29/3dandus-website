@@ -10,3 +10,7 @@ STRIPE_WEBHOOK_SECRET=whsec_REPLACE_ME
 RESEND_API_KEY=
 # Where new-order and contact-form notifications go
 OWNER_EMAIL=owner@example.com
+
+# Instagram Graph API token (never-expiring "EAA..." token) for the /instagram page feed.
+# Locally it goes here; in production use `npx wrangler secret put IG_TOKEN`.
+IG_TOKEN=

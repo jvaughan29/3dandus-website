@@ -47,6 +47,7 @@ Prerequisites: Node.js 20 or newer and npm. For payments you also need a free St
    - `STRIPE_WEBHOOK_SECRET`: printed by the `stripe listen` command in step 5.
    - `RESEND_API_KEY`: optional. If left blank, emails are printed to the terminal instead of being sent.
    - `OWNER_EMAIL` / `EMAIL_FROM`: where notifications go and the sender name.
+   - `IG_TOKEN`: optional. Instagram Graph API token for the Instagram page.
 
 3. Create the local database tables:
 
@@ -100,9 +101,28 @@ Without Stripe keys you can still browse the whole site; only checkout needs the
 
 Content is validated when you run `npm run dev` or `npm run build`, so typos in frontmatter (unknown colour, missing image, bad price) fail loudly with the file name.
 
+## Deploying
+
+Non-secret settings (`SITE_URL`, `EMAIL_FROM`, `OWNER_EMAIL`, `IG_USER_ID`) are in `wrangler.jsonc`. Set the secrets once, using your live Stripe key and the signing secret of a webhook endpoint pointing at `https://<your-domain>/api/stripe-webhook`:
+
+```bash
+npx wrangler secret put STRIPE_SECRET_KEY
+npx wrangler secret put STRIPE_WEBHOOK_SECRET
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put IG_TOKEN
+```
+
+Then, for each release, apply any new migrations to the production database and deploy:
+
+```bash
+npx wrangler d1 migrations apply DB --remote
+npm run build
+npx wrangler deploy
+```
+
 ## Marking an order as shipped
 
-For now this is a manual database edit. Locally:
+For now this is a manual database edit. Locally (use `--remote` instead of `--local` for production):
 
 ```bash
 npx wrangler d1 execute DB --local --command "UPDATE orders SET shipped = 1, shipped_at = datetime('now'), tracking_number = 'ABC123' WHERE id = 'ORDER_ID'"
