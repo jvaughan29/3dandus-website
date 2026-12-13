@@ -4,7 +4,7 @@ price: 50
 summary: A sculptural, fluted desk organiser in plant-based PLA, with removable inserts, made to order.
 images:
   - mess-and-method-placeholder.svg
-colours: [pink, burgundy, chocolate-brown, ice-blue, cream, olive-green]
+colours: [burgundy, chocolate-brown, ice-blue, cream, olive-green]
 order: 6
 type: normal
 hidden: true

@@ -9,6 +9,8 @@
   {"id": "burgundy", "name": "Burgundy", "hex": "#6B1A24"},
   {"id": "chocolate-brown", "name": "Chocolate Brown", "hex": "#5A3A29"},
   {"id": "ice-blue", "name": "Ice Blue", "hex": "#B7D3E3"},
-  {"id": "cream", "name": "Cream", "hex": "#EFE4CF"},
-  {"id": "olive-green", "name": "Olive Green", "hex": "#6B7142"}
+  {"id": "bone-white", "name": "Bone White", "hex": "#EFE4CF"},
+  {"id": "olive-green", "name": "Olive Green", "hex": "#6B7142"},
+  {"id": "sparkling-black", "name": "Sparkling Black", "hex": "#000000"},
+  {"id": "blue", "name": "Blue", "hex": "#0000FF"}
 ]
