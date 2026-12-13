@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FRESH_MS, REFRESH_LOCK_MS, cacheState, getFeed, normalizeMedia, type InstagramPost } from "./instagram";
+import { FRESH_MS, MAX_POSTS, REFRESH_LOCK_MS, cacheState, getFeed, normalizeMedia, type InstagramPost } from "./instagram";
 
 const FAKE_TOKEN = "EAAfake-test-token";
 const NOW = Date.parse("2026-12-13T12:00:00Z");
@@ -21,15 +21,17 @@ describe("normalizeMedia", () => {
     const [p] = normalizeMedia({ data: [media(1, { media_type: "VIDEO", media_url: "https://cdn.example/v.mp4", thumbnail_url: "https://cdn.example/t.jpg" })] });
     expect(p.type).toBe("video");
     expect(p.imageUrl).toBe("https://cdn.example/t.jpg");
+    expect(p.videoUrl).toBe("https://cdn.example/v.mp4");
   });
   it("handles carousels and images", () => {
     const posts = normalizeMedia({ data: [media(1, { media_type: "CAROUSEL_ALBUM" }), media(2)] });
     expect(posts.map((p) => p.type)).toEqual(["carousel", "image"]);
     expect(posts[0].imageUrl).toBe("https://cdn.example/img1.jpg");
+    expect(posts[0].videoUrl).toBeUndefined();
   });
-  it("caps at 12 and drops unusable items", () => {
-    const data = [{ id: "x" }, ...Array.from({ length: 20 }, (_, i) => media(i))];
-    expect(normalizeMedia({ data })).toHaveLength(12);
+  it("caps at MAX_POSTS and drops unusable items", () => {
+    const data = [{ id: "x" }, ...Array.from({ length: MAX_POSTS + 20 }, (_, i) => media(i))];
+    expect(normalizeMedia({ data })).toHaveLength(MAX_POSTS);
   });
   it("strips paging and unknown fields", () => {
     const out = JSON.stringify(

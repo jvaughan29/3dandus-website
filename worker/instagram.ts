@@ -4,12 +4,14 @@ export interface InstagramPost {
   id: string;
   type: "image" | "video" | "carousel";
   imageUrl: string;
+  /** Videos only: playable mp4 (signed, expires like the images) */
+  videoUrl?: string;
   permalink: string;
   caption: string;
   timestamp: string;
 }
 
-export const MAX_POSTS = 12;
+export const MAX_POSTS = 48;
 /** Cached copy is served as-is for this long. */
 export const FRESH_MS = 60 * 60 * 1000;
 /** A claimed refresh blocks other refreshes for this long (also throttles retries after failures). */
@@ -45,10 +47,12 @@ export function normalizeMedia(raw: unknown): InstagramPost[] {
     const id = str(m.id);
     const permalink = str(m.permalink);
     if (!id || !imageUrl || !permalink) continue;
+    const videoUrl = isVideo ? str(m.media_url) : "";
     posts.push({
       id,
       type: isVideo ? "video" : m.media_type === "CAROUSEL_ALBUM" ? "carousel" : "image",
       imageUrl,
+      ...(videoUrl && { videoUrl }),
       permalink,
       caption: str(m.caption),
       timestamp: str(m.timestamp),

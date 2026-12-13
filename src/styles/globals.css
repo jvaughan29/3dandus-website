@@ -61,21 +61,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .insta__title { text-align: center; }
 .insta__title p { margin-left: auto; margin-right: auto; }
 .insta { display: flex; flex-direction: column; align-items: center; gap: 32px; }
-.insta__grid { width: 100%; display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 1000px) { .insta__grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 560px) { .insta__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
-.insta__tile { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radius); background: var(--color-surface); }
-.insta__tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
-.insta__tile:hover img, .insta__tile:focus-visible img { transform: scale(1.03); }
+.insta__grid { width: 100%; display: flex; align-items: flex-start; gap: 16px; }
+.insta__sentinel { height: 1px; margin-top: -32px; }
+.insta__col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 560px) { .insta__grid, .insta__col { gap: 10px; } }
+.insta__tile { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--color-surface); }
+.insta__tile img, .insta__tile video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+.insta__tile:hover img, .insta__tile:hover video, .insta__tile:focus-visible img, .insta__tile:focus-visible video { transform: scale(1.03); }
 .insta__badge {
   position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   background: rgba(77, 14, 19, 0.7); color: var(--color-accent-contrast);
 }
 .insta__badge svg { width: 12px; height: 12px; }
+/* Caption slides up on hover (hover-capable devices only) */
+.insta__caption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px;
+  background: linear-gradient(to top, rgba(77, 14, 19, 0.85), rgba(77, 14, 19, 0));
+  color: var(--color-accent-contrast); font-size: 0.85rem; line-height: 1.4;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
+@media (hover: hover) {
+  .insta__caption { opacity: 0; transform: translateY(6px); transition: opacity 0.25s, transform 0.25s; }
+  .insta__tile:hover .insta__caption, .insta__tile:focus-visible .insta__caption { opacity: 1; transform: none; }
+}
+@media (hover: none) { .insta__caption { display: none; } }
 .insta__skeleton { background: var(--color-surface); animation: insta-pulse 1.4s ease-in-out infinite; }
 @keyframes insta-pulse { 50% { opacity: 0.55; } }
-@media (prefers-reduced-motion: reduce) { .insta__tile img { transition: none; } .insta__skeleton { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .insta__tile img, .insta__tile video, .insta__caption { transition: none; } .insta__skeleton { animation: none; } }
 .link-arrow { text-decoration: none; font-weight: 500; white-space: nowrap; }
 .link-arrow:hover { text-decoration: underline; }
 
