@@ -7,7 +7,7 @@ images:
   - trove-2.webp
   - trove-3.webp
   - trove-4.webp
-colours: [pink, burgundy, chocolate-brown, ice-blue, cream, olive-green]
+colours: [pink, burgundy, chocolate-brown, ice-blue, bone-white, olive-green]
 order: 8
 type: normal
 ---

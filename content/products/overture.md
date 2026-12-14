@@ -8,7 +8,7 @@ images:
   - overture-3.webp
   - overture-4.webp
   - overture-5.webp
-colours: [pink, burgundy, chocolate-brown, ice-blue, cream, olive-green]
+colours: [pink, burgundy, chocolate-brown, ice-blue, bone-white, olive-green]
 order: 9
 type: normal
 ---
