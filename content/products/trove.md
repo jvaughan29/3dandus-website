@@ -1,17 +1,25 @@
 ---
 name: "Trove Set"
 price: 30
-summary: A set of three softly scalloped, stackable trays in matte plant-based PLA, made to order.
+summary: Three scalloped, stackable trays for jewellery, keys and small essentials, that can be placed anywhere you want.
 images:
   - trove-1.webp
   - trove-2.webp
   - trove-3.webp
   - trove-4.webp
-colours: [pink, burgundy, chocolate-brown, ice-blue, cream, olive-green]
+colours: [burgundy, chocolate-brown, bone-white, olive-green, sparkling-black]
 order: 8
 type: normal
 ---
 
-Trove is a set of three softly scalloped trays that stack into one tidy, sculptural form. Each tray gives jewellery, keys and small essentials a place of their own, and when they are stacked, the gentle curves read like a piece of decor rather than storage. Keep them together on a dresser, or set them out across a hallway console or bedside table.
+Trove is a set of three softly scalloped trays that stack into one neat, sculptural form. Each tray gives jewellery, keys and small essentials their own place, and once stacked, the gentle curves look more like decor than storage. Keep the set together on a dresser, or spread the trays across a hallway console, bedside table or desk.
 
-It is printed in matte, plant-based PLA, with a textured, velvety finish that is a pleasure to look at and touch. Each piece is made to order, so small variations are part of its charm.
+Trove is printed only when you order it, so small variations are part of its charm.
+
+**Details:** Set of 3 trays & a lid
+
+**Dimensions:** 15 cm long × 14 cm wide
+**Height:** variable
+
+**Print time:** 10 hours
+

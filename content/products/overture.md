@@ -8,11 +8,14 @@ images:
   - overture-3.webp
   - overture-4.webp
   - overture-5.webp
-colours: [pink, burgundy, chocolate-brown, ice-blue, cream, olive-green]
+colours: [burgundy, chocolate-brown, bone-white, olive-green, sparkling-black]
 order: 9
 type: normal
 ---
 
-Overture is a quiet place for your headphones to rest. A tall, graceful arch cradles them above the desk, while the softly ridged profile behind adds a sculptural rhythm that holds its own even when the stand is empty. At the base, a shallow tray gathers the small things that tend to drift across a workspace, such as paperclips, a ring or a spare key, and gives them a calm, considered place to land.
+Overture gives your headphones a place to rest. A tall, curved arch holds them up off the desk, and the softly ridged profile at the back keeps the stand looking sculptural even when it’s empty. At the base, a shallow tray holds the small things that collect around a workspace, like a ring, a spare key or a few paperclips.
 
-Overture is printed in matte, plant-based PLA, which gives it a velvety, muted finish that looks refined in any light. Each piece is made to order, so small variations are part of its charm.
+Overture is printed only when you order it and takes around 8 hours to print, so small variations are part of its charm.
+
+**Dimensions:** 25 cm high × 14 cm wide × 7 cm deep
+**Print time:** 8 hours

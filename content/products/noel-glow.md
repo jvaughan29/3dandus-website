@@ -16,8 +16,12 @@ order: 4
 type: seasonal
 ---
 
-A quiet, sculptural take on the Christmas tree. Three tiers of fine honeycomb ribs rise to a softly rounded peak. Place a flameless LED tea light inside, and the glow filters through the folds. It casts a gentle pattern of shadows across your table, mantel or windowsill.
+A softly sculpted Christmas tree for the quieter corners of the season. Fine honeycomb ribs rise in tiers to a gentle peak, and once a tea light is placed inside, its glow filters through the folds and casts a delicate pattern of light and shadow across a mantel, side table or windowsill.
 
-It is 3D printed from plant-based PLA and made to order. It works as a restrained centrepiece or a considered gift, and it still looks good with the light off. Each piece is made to order, so small variations are part of its charm.
+Choose Forest Moss Green for a deep, wintry warmth, or Frost White for something lighter and more luminous. Either will sit easily among greenery, candles and the rest of your festive styling, and makes a considered gift for someone who loves a beautifully set home.
+
+**Options:** Forest Moss Green & Frost White
+
+**Dimensions:** 9.2 × 9.2 × 10 cm
 
 *Designed for use with flameless LED tea lights only. Not suitable for real flame.*

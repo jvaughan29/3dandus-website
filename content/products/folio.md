@@ -13,6 +13,8 @@ type: normal
 
 Folio gives the things you reach for every day a place to stand. It holds a laptop, a favourite book or an iPad upright, so a desk, shelf or bedside table looks arranged rather than cluttered. The rounded, softly ribbed form looks just as good when the stand is empty.
 
-Folio is printed in matte, plant-based PLA, which has a velvety, muted finish that settles quietly into any room. It comes in four tones: Burgundy, Chocolate Brown, Bone White, Olive Green and Sparkling Black. Each Folio is printed only when you order it and takes around 16 hours to print, so small variations are part of its charm.
+Folio is printed in matte, plant-based PLA, which has a velvety, muted finish that settles quietly into any room. It comes in four tones: Burgundy, Chocolate Brown, Bone White, Olive Green and Sparkling Black. Each Folio is printed only when you order it, so small variations are part of its charm.
+
+**Print time:** 16 hours
 
 **Dimensions:** 22 cm long × 11 cm wide × 19 cm high
