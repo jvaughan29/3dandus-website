@@ -20,10 +20,20 @@ const catalog: Catalog = {
       image: "c.svg",
       colours: [black],
     },
+    { slug: "baubles", name: "Baubles", priceCents: 1500, sizes: [], shippingCents: 500, image: "d.svg", colours: [] },
   ],
 };
 
 describe("priceCart", () => {
+  it("prices a product with no colour options, and rejects a colour for it", () => {
+    const ok = priceCart([{ slug: "baubles", quantity: 2 }], catalog);
+    expect(ok.invalid).toHaveLength(0);
+    expect(ok.lines[0].colour).toBeUndefined();
+    expect(ok.subtotalCents).toBe(3000);
+    expect(priceCart([{ slug: "baubles", colour: "black", quantity: 1 }], catalog).invalid).toHaveLength(1);
+    expect(priceCart([{ slug: "small", quantity: 1 }], catalog).invalid).toHaveLength(1);
+  });
+
   it("merges duplicate lines and uses the highest shipping rate", () => {
     const cart = priceCart(
       [

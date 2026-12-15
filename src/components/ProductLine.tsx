@@ -12,8 +12,8 @@ export function ProductLine({ line, actions, aside }: { line: PricedLine; action
           {line.product.name}
         </Link>
         <div className="cart__meta">
-          <span className="cart__dot" style={{ backgroundColor: line.colour.hex }} />
-          {line.size ? `${line.size.name} · ` : ""}{line.colour.name} · {formatPrice(line.unitCents)}
+          {line.colour && <span className="cart__dot" style={{ backgroundColor: line.colour.hex }} />}
+          {line.size ? `${line.size.name} · ` : ""}{line.colour ? `${line.colour.name} · ` : ""}{formatPrice(line.unitCents)}
         </div>
         <div className="cart__actions">{actions}</div>
       </div>

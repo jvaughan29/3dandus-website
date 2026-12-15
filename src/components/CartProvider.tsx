@@ -9,11 +9,11 @@ const STORAGE_KEY = "cart:v1";
 type Action =
   | { type: "load"; items: CartItem[] }
   | { type: "add"; item: CartItem }
-  | { type: "setQty"; slug: string; colour: string; size?: string; quantity: number }
-  | { type: "remove"; slug: string; colour: string; size?: string }
+  | { type: "setQty"; slug: string; colour?: string; size?: string; quantity: number }
+  | { type: "remove"; slug: string; colour?: string; size?: string }
   | { type: "clear" };
 
-const same = (a: CartItem, slug: string, colour: string, size?: string) =>
+const same = (a: CartItem, slug: string, colour: string | undefined, size?: string) =>
   a.slug === slug && a.colour === colour && (a.size ?? "") === (size ?? "");
 
 function reducer(items: CartItem[], action: Action): CartItem[] {
@@ -44,8 +44,8 @@ interface CartContextValue {
   count: number;
   cart: PricedCart;
   add: (item: CartItem) => void;
-  setQty: (slug: string, colour: string, size: string | undefined, quantity: number) => void;
-  remove: (slug: string, colour: string, size?: string) => void;
+  setQty: (slug: string, colour: string | undefined, size: string | undefined, quantity: number) => void;
+  remove: (slug: string, colour: string | undefined, size?: string) => void;
   clear: () => void;
 }
 
@@ -82,8 +82,8 @@ export function CartProvider({ catalog, children }: { catalog: Catalog; children
   }, [items, ready]);
 
   const add = useCallback((item: CartItem) => dispatch({ type: "add", item }), []);
-  const setQty = useCallback((slug: string, colour: string, size: string | undefined, quantity: number) => dispatch({ type: "setQty", slug, colour, size, quantity }), []);
-  const remove = useCallback((slug: string, colour: string, size?: string) => dispatch({ type: "remove", slug, colour, size }), []);
+  const setQty = useCallback((slug: string, colour: string | undefined, size: string | undefined, quantity: number) => dispatch({ type: "setQty", slug, colour, size, quantity }), []);
+  const remove = useCallback((slug: string, colour: string | undefined, size?: string) => dispatch({ type: "remove", slug, colour, size }), []);
   const clear = useCallback(() => dispatch({ type: "clear" }), []);
 
   const value = useMemo<CartContextValue>(() => {

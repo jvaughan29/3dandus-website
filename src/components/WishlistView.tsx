@@ -25,7 +25,7 @@ export function WishlistView() {
   return (
     <div>
       {lines.map((line) => {
-        const item = { slug: line.product.slug, colour: line.colour.id, size: line.size?.id, quantity: 1 };
+        const item = { slug: line.product.slug, colour: line.colour?.id, size: line.size?.id, quantity: 1 };
         return (
           <ProductLine
             key={`${item.slug}|${item.colour}|${item.size ?? ""}`}

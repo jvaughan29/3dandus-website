@@ -19,11 +19,11 @@ interface Props {
 export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage }: Props) {
   const { add, catalog } = useCart();
   const wishlist = useWishlist();
-  const [colourId, setColourId] = useState(colours[0].id);
+  const [colourId, setColourId] = useState(colours[0]?.id);
   const [sizeId, setSizeId] = useState(sizes[0]?.id);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
-  const selected = colours.find((c) => c.id === colourId) ?? colours[0];
+  const selected = colours.find((c) => c.id === colourId) ?? colours[0];  // undefined when the product has no colours
   const size = sizes.find((s) => s.id === sizeId) ?? sizes[0];
   const unitCents = size?.priceCents ?? priceCents;
 
@@ -62,6 +62,7 @@ export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage 
         </div>
       )}
 
+      {selected && (
       <div className="field">
         <span className="field__label" id="colour-label">
           Colour: <span>{selected.name}</span>
@@ -82,6 +83,7 @@ export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage 
           ))}
         </div>
       </div>
+      )}
 
       <div className="field">
         <span className="field__label">Quantity</span>
