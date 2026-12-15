@@ -63,10 +63,6 @@ export default async function ProductPage({ params }: Props) {
             priceCents={product.priceCents}
             pausedMessage={site.pausedMessage}
           />
-          <div className="product__notes">
-            <p>{site.leadTime}</p>
-            <p>Shipping within Australia: {formatPrice(product.shippingCents)} flat rate.</p>
-          </div>
           <div className="prose" style={{ marginTop: 24 }}>
             <div dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
             {product.details.length > 0 && (
