@@ -20,7 +20,7 @@ Japandi Trees bring the season indoors quietly. Each tree has a simple, tapering
 
 They are printed in plant-based PLA in two sizes, each in its own tone. The large tree comes in Pine Green, a deep, grounded green. The small tree comes in Sand, a soft, warm neutral. Each tree is printed only when you order it, so small variations are part of its charm.
 
-**Large, Pine Green:** 21 cm high. 
+**Large, Forest Green:** 21 cm high. 
 **Print time:** 5 hours
 
 **Small, Sand:** 15 cm high
