@@ -19,6 +19,7 @@ Trove is printed only when you order it, so small variations are part of its cha
 **Details:** Set of 3 trays & a lid
 
 **Dimensions:** 15 cm long × 14 cm wide
+
 **Height:** variable
 
 **Print time:** 10 hours

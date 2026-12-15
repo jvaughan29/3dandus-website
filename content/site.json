@@ -11,7 +11,7 @@
   "shippingFlat": 10,
   "nav": [
     {
-      "label": "CORE",
+      "label": "Core",
       "href": "/products"
     },
     {
@@ -73,9 +73,9 @@
   },
   "home": {
     "range": "seasonal",
-    "everydayHeading": "CORE",
+    "everydayHeading": "Core",
     "seasonalHeading": "Seasonal",
-    "seasonalPageHeading": "Seasonal is {keyword}",
+    "seasonalPageHeading": "Season is {keyword}",
     "storyHeading": "Two sisters, two chaotic desks and one 3D printer.",
     "storyBody": "What started with a gifted 3D printer and a simple tray turned into something a little bigger. Between our work-from-home chaos and love for all things organisation, we started creating practical pieces that look just as good as they work.\n\nWe print every order ourselves, one at a time, in the colours we would keep in our own house.\n\nNothing is warehoused. Your piece starts on the printer after you order it.",
     "storyCtaLabel": "Our story",
