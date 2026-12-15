@@ -9,7 +9,6 @@ images:
   - gilded-baubles-4.webp
   - gilded-baubles-1.webp
   - gilded-baubles-6.webp
-colours: [red, translucent-orange]
 order: 2
 type: seasonal
 ---
@@ -19,6 +18,8 @@ Three sculptural ornaments, each with its own character. One is a slender teardr
 The ornaments are 3D printed from plant-based PLA and made to order. They are light enough for any branch. They also work as a styled arrangement in a bowl, on a wreath or tied to a gift. They are an easy stocking filler or host gift. Each set is made to order, so small variations in finish are part of its charm.
 
 **Details:** Set of 3 Baubles. 2 Translucent Orange, 1 Red
+
+**Print time:** 10 hours per set
 
 **Dimensions:** 6.5cm Diameter
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatPrice } from "@shared/pricing";
 import { ProductGallery } from "@/components/ProductGallery";
 import { PurchasePanel } from "@/components/PurchasePanel";
 import { getProduct, getProducts, getSite } from "@/lib/content";
@@ -63,10 +62,6 @@ export default async function ProductPage({ params }: Props) {
             priceCents={product.priceCents}
             pausedMessage={site.pausedMessage}
           />
-          <div className="product__notes">
-            <p>{site.leadTime}</p>
-            <p>Shipping within Australia: {formatPrice(product.shippingCents)} flat rate.</p>
-          </div>
           <div className="prose" style={{ marginTop: 24 }}>
             <div dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
             {product.details.length > 0 && (

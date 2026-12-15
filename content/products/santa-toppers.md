@@ -11,6 +11,12 @@ order: 5
 type: seasonal
 ---
 
-A small, playful finishing touch for the festive table. This little Santa hat sits over the neck of a bottle, with a rounded pompom. It turns a bottle into a ready-made gift, with no wrapping needed.
+A small finishing touch for the festive table. This little Santa hat slips over the neck of a bottle and turns it into a gift that’s ready to hand over, with no wrapping needed.
 
-The topper is 3D printed from plant-based PLA and made to order. It fits wine bottles and all standard spirit and alcohol bottles, slips on easily and can be reused each Christmas. It also works as a table setting accent or a host gift. Each piece is made to order, so small variations are part of its charm.
+It fits wine bottles and most standard spirit bottles, so it works for a host gift, a Christmas lunch, or a bottle you’re bringing to a friend’s. Afterwards it can go in with the decorations and come out again next year.
+
+Each topper is 3D printed from plant-based PLA and made to order.
+
+**Dimensions:** 4.6 cm wide × 6.6 cm tall
+
+**Print time:** 1 hour

@@ -32,7 +32,7 @@ export const productFrontmatterSchema = z.object({
   /** Filenames inside public/images/products */
   images: z.array(z.string()).min(1),
   /** Colour ids from content/colours.json */
-  colours: z.array(z.string()).min(1),
+  colours: z.array(z.string()).default([]),
   /** Overrides the site's default flat shipping rate (AUD dollars) */
   shipping: z.number().nonnegative().optional(),
   /** "seasonal" products appear on the seasonal page; "normal" products on the main shop page */
@@ -142,7 +142,8 @@ export const MAX_LINES = 20;
 
 export const cartItemSchema = z.object({
   slug: z.string().min(1).max(100),
-  colour: z.string().min(1).max(50),
+  /** Omitted for products with no colour options */
+  colour: z.string().min(1).max(50).optional(),
   /** Required only for products that have sizes; defaults to the first size. */
   size: z.string().min(1).max(50).optional(),
   quantity: z.number().int().min(1).max(MAX_QTY_PER_LINE),

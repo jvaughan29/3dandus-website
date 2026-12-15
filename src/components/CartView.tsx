@@ -32,7 +32,7 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          items: cart.lines.map((l) => ({ slug: l.product.slug, colour: l.colour.id, size: l.size?.id, quantity: l.quantity })),
+          items: cart.lines.map((l) => ({ slug: l.product.slug, colour: l.colour?.id, size: l.size?.id, quantity: l.quantity })),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
@@ -49,21 +49,21 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
       <div>
         {cart.lines.map((line) => (
           <ProductLine
-            key={`${line.product.slug}|${line.colour.id}|${line.size?.id ?? ""}`}
+            key={`${line.product.slug}|${line.colour?.id}|${line.size?.id ?? ""}`}
             line={line}
             aside={formatPrice(line.lineCents)}
             actions={
               <>
                 <div className="qty">
-                  <button type="button" aria-label="Decrease quantity" onClick={() => setQty(line.product.slug, line.colour.id, line.size?.id, line.quantity - 1)}>
+                  <button type="button" aria-label="Decrease quantity" onClick={() => setQty(line.product.slug, line.colour?.id, line.size?.id, line.quantity - 1)}>
                     −
                   </button>
                   <span>{line.quantity}</span>
-                  <button type="button" aria-label="Increase quantity" onClick={() => setQty(line.product.slug, line.colour.id, line.size?.id, line.quantity + 1)}>
+                  <button type="button" aria-label="Increase quantity" onClick={() => setQty(line.product.slug, line.colour?.id, line.size?.id, line.quantity + 1)}>
                     +
                   </button>
                 </div>
-                <button type="button" className="cart__remove" onClick={() => remove(line.product.slug, line.colour.id, line.size?.id)}>
+                <button type="button" className="cart__remove" onClick={() => remove(line.product.slug, line.colour?.id, line.size?.id)}>
                   Remove
                 </button>
               </>

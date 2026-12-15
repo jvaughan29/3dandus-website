@@ -1,17 +1,17 @@
 {
   "name": "3D&US",
   "tagline": "Your mess becomes your decor",
-  "description": "3D&US is a Melbourne studio designing and 3D printing considered desk organisers, home decor and gifts from plant-based PLA. Made to order and shipped Australia-wide.",
+  "description": "3D&US is a Melbourne studio designing and 3D printing curated pieces for your home from plant-based PLA. Made to order and shipped Australia-wide.",
   "url": "https://3dandus.com.au",
   "contactEmail": "contact@3dandus.com.au",
-  "announcement": "Designed and 3D printed to order in Melbourne. Flat-rate $10 shipping Australia-wide.",
+  "announcement": "Designed and 3D printed to order in Melbourne.",
   "acceptingOrders": true,
   "pausedMessage": "We're not taking new orders right now. Please check back soon.",
-  "leadTime": "Made to order. Allow 1-2 business days before dispatch.",
+  "leadTime": "Made to order. Dispatched within 48 hours of order.",
   "shippingFlat": 10,
   "nav": [
     {
-      "label": "Everyday",
+      "label": "Core",
       "href": "/products"
     },
     {
@@ -60,7 +60,7 @@
     "intro": "Festive pieces, designed and 3D printed to order."
   },
   "shop": {
-    "intro": "All products are made to order."
+    "intro": "Made to order."
   },
   "instagram": {
     "intro": "See what we’re making, behind-the-scenes and new designs as they happen.",
@@ -68,14 +68,14 @@
   },
   "hero": {
     "title": "Helping turn your mess into\ndecor, one print at a time",
-    "subtitle": "Objects for the home, and the moments in it.\nEach one printed to order.",
+    "subtitle": "Objects for the home, and the moments in it.\nEach printed to order.",
     "image": "/images/hero.webp"
   },
   "home": {
     "range": "seasonal",
-    "everydayHeading": "Everyday",
-    "seasonalHeading": "Moments",
-    "seasonalPageHeading": "Moment is {keyword}",
+    "everydayHeading": "Core",
+    "seasonalHeading": "Seasonal",
+    "seasonalPageHeading": "Season is {keyword}",
     "storyHeading": "Two sisters, two chaotic desks and one 3D printer.",
     "storyBody": "What started with a gifted 3D printer and a simple tray turned into something a little bigger. Between our work-from-home chaos and love for all things organisation, we started creating practical pieces that look just as good as they work.\n\nWe print every order ourselves, one at a time, in the colours we would keep in our own house.\n\nNothing is warehoused. Your piece starts on the printer after you order it.",
     "storyCtaLabel": "Our story",
@@ -85,7 +85,7 @@
   "about": {
     "storyLabel": "Our story",
     "storyHeading": "Two sisters, two chaotic desks and one 3D printer.",
-    "storyBody": "What started with a gifted 3D printer and a simple tray turned into something a little bigger. Between our work-from-home chaos and love for all things organisation, we started creating practical pieces that look just as good as they work.\n\nWe print every order ourselves, one at a time, in the colours we would keep in our own house. Nothing is warehoused.\n\nYour piece starts on the printer after you order it.",
+    "storyBody": "So, someone gave us a 3D printer, and the first thing we made was a simple tray.\nWe both work from home, and anyone who does knows how it goes. The desk slowly fills up with chargers, pens, notebooks and the mug you meant to take back to the kitchen. We’ve always loved getting things in order, so that tray was really just us trying to get our own desks back. Then we kept going. We started looking for pieces that actually earn their spot on a desk, things that are useful and still nice to look at.\nThat’s still how we pick everything in the range. If we wouldn’t want it in our own home, it doesn’t make it in.\nWe print every order ourselves, one piece at a time, in colours we’d happily keep around the house. Nothing sits in a warehouse. Your piece goes on the printer once you’ve ordered it, and it’s made just for you.",
     "storyImage": "/images/story.webp",
     "quote": [
       "Most organisers are made to be hidden away. We think the things you use every day should be worth displaying.",

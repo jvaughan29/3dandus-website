@@ -2,7 +2,8 @@ import type { CartItem, Catalog, CatalogProduct, Colour, Size } from "./schema";
 
 export interface PricedLine {
   product: CatalogProduct;
-  colour: Colour;
+  /** Undefined for products with no colour options */
+  colour?: Colour;
   /** Set only for products with size options */
   size?: Size;
   quantity: number;
@@ -42,7 +43,8 @@ export function priceCart(
   for (const item of items) {
     const product = bySlug.get(item.slug);
     const colour = product?.colours.find((c) => c.id === item.colour);
-    if (!product || !colour) {
+    // A product with colour options needs a valid colour; one without must not be given any.
+    if (!product || (product.colours.length ? !colour : item.colour)) {
       invalid.push(item);
       continue;
     }
@@ -52,7 +54,7 @@ export function priceCart(
       continue;
     }
     const unitCents = size?.priceCents ?? product.priceCents;
-    const key = `${product.slug}|${colour.id}|${size?.id ?? ""}`;
+    const key = `${product.slug}|${colour?.id ?? ""}|${size?.id ?? ""}`;
     const existing = merged.get(key);
     const quantity = (existing?.quantity ?? 0) + item.quantity;
     merged.set(key, { product, colour, size, quantity, unitCents, lineCents: unitCents * quantity });
