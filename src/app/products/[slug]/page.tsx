@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatPrice } from "@shared/pricing";
 import { ProductGallery } from "@/components/ProductGallery";
 import { PurchasePanel } from "@/components/PurchasePanel";
 import { getProduct, getProducts, getSite } from "@/lib/content";
