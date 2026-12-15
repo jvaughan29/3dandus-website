@@ -18,4 +18,5 @@ Overture gives your headphones a place to rest. A tall, curved arch holds them u
 Overture is printed only when you order it and takes around 8 hours to print, so small variations are part of its charm.
 
 **Dimensions:** 25 cm high × 14 cm wide × 7 cm deep
+
 **Print time:** 8 hours
