@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { formatPrice } from "@shared/pricing";
-import { productImageUrl } from "@/lib/images";
 import type { Product } from "@/lib/content";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -8,7 +7,7 @@ export function ProductCard({ product }: { product: Product }) {
     <Link href={`/products/${product.slug}`} className="card">
       <div className="card__media">
         <img
-          src={productImageUrl(product.images[0])}
+          src={product.images[0].thumbUrl}
           alt={product.name}
           loading="lazy"
         />

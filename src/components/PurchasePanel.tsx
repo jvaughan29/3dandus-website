@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { formatPrice } from "@shared/pricing";
 import type { Colour, Size } from "@shared/schema";
+import { swatchBackground } from "@/lib/swatch";
 import { useCart } from "./CartProvider";
 import { useWishlist } from "./WishlistProvider";
 
@@ -77,7 +78,7 @@ export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage 
               aria-label={c.name}
               title={c.name}
               className="swatch"
-              style={{ backgroundColor: c.hex }}
+              style={{ background: swatchBackground(c) }}
               onClick={() => setColourId(c.id)}
             />
           ))}

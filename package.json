@@ -7,13 +7,15 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "npm run catalog && concurrently -k -n web,api -c cyan,magenta \"next dev\" \"npm:dev:api\"",
+    "dev": "npm run content && concurrently -k -n web,api -c cyan,magenta \"next dev\" \"npm:dev:api\"",
     "dev:api": "mkdir -p out && wrangler dev --port 8787",
-    "catalog": "tsx scripts/generate-catalog.ts",
-    "build": "npm run catalog && next build",
-    "typecheck": "npm run catalog && tsc --noEmit && tsc --noEmit -p worker",
+    "content": "tsx scripts/export-content.ts",
+    "build": "npm run content && next build",
+    "typecheck": "npm run content && tsc --noEmit && tsc --noEmit -p worker",
     "test": "vitest run",
     "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "rm -rf .wrangler/state && npm run db:migrate && npm run db:seed",
     "db:orders": "wrangler d1 execute DB --local --command \"SELECT id, status, email, total_cents, shipped, created_at FROM orders ORDER BY created_at DESC LIMIT 20\""
   },
   "dependencies": {

@@ -4,6 +4,7 @@ out/
 .wrangler/
 .dev.vars
 worker/generated/
+.generated/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store

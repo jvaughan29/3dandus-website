@@ -10,7 +10,8 @@
 		"directory": "./out",
 		"not_found_handling": "404-page",
 		"run_worker_first": [
-			"/api/*"
+			"/api/*",
+			"/media/*"
 		]
 	},
 	"d1_databases": [
@@ -21,10 +22,22 @@
 			"migrations_dir": "migrations"
 		}
 	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "3dandus-media"
+		},
+		{
+			"bucket_name": "3dandus-media",
+			"binding": "_3dandus_media"
+		}
+	],
 	"vars": {
 		"SITE_URL": "https://3dandus.com.au",
 		"EMAIL_FROM": "3D&US <noreply@3dandus.com.au>",
 		"OWNER_EMAIL": "contact@3dandus.com.au",
-		"IG_USER_ID": "17841451392800025"
+		"IG_USER_ID": "17841451392800025",
+		"ACCESS_TEAM_DOMAIN": "3dandus.cloudflareaccess.com",
+		"ACCESS_AUD": "1c965452abbdf45bb2faf8462023420b64e9ecceca551360db02057cfc562396"
 	}
 }

@@ -1,14 +1,18 @@
 import { Hono } from "hono";
 import { z } from "zod";
+import { createAdminApp } from "./admin";
 import { handleCheckout } from "./checkout";
 import { escapeHtml, sendEmail } from "./email";
 import type { Env } from "./env";
 import { getFeed } from "./instagram";
+import { handleMedia } from "./media";
 import { handleStripeWebhook } from "./webhook";
 
 const app = new Hono<{ Bindings: Env }>().basePath("/api");
 
 app.get("/health", (c) => c.json({ ok: true }));
+
+app.route("/admin", createAdminApp());
 
 app.post("/checkout", handleCheckout);
 app.post("/stripe-webhook", handleStripeWebhook);
@@ -52,4 +56,8 @@ app.get("/instagram", async (c) => {
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));
 
-export default app;
+const root = new Hono<{ Bindings: Env }>();
+root.get("/media/*", handleMedia);
+root.route("/", app);
+
+export default root;

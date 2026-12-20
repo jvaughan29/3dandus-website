@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatPrice } from "@shared/pricing";
-import { productImageUrl } from "@/lib/images";
 import { prepare, search, tokenise, type SearchItem } from "@/lib/search";
 
 interface Props {
@@ -146,7 +145,7 @@ export function SearchBox({ items, open, onOpenChange }: Props) {
                     onClick={() => close()}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={productImageUrl(r.image)} alt="" width={56} height={56} />
+                    <img src={r.image} alt="" width={56} height={56} />
                     <span className="search__text">
                       <span className="search__name">{r.name}</span>
                       {r.summary && <span className="search__summary">{r.summary}</span>}

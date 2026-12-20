@@ -1,20 +1,32 @@
 import { z } from "zod";
 
-/* ---------- Content (authored in /content) ---------- */
+/* ---------- Content ---------- */
+
+const hexColour = z.string().regex(/^#[0-9a-fA-F]{6}$/, "hex colour like #1a1a1a");
+
+export const slugSchema = z
+  .string()
+  .min(1)
+  .max(80)
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase letters, numbers and single hyphens");
 
 export const colourSchema = z.object({
-  id: z.string().min(1),
-  name: z.string().min(1),
-  hex: z.string().regex(/^#[0-9a-fA-F]{6}$/, "hex colour like #1a1a1a"),
+  /** Slug of the name at creation. Never changes: carts reference it. */
+  id: slugSchema,
+  name: z.string().trim().min(1).max(60),
+  hex: hexColour,
+  /** Second colour of a two-tone option */
+  hex2: hexColour.nullish(),
 });
 export type Colour = z.infer<typeof colourSchema>;
 
-export const sizeFrontmatterSchema = z.object({
-  id: z.string().min(1),
-  name: z.string().min(1),
-  /** Price in AUD dollars for this size */
-  price: z.number().positive(),
-});
+export const colourInputSchema = colourSchema
+  .omit({ id: true })
+  .refine((c) => !c.hex2 || c.hex2.toLowerCase() !== c.hex.toLowerCase(), {
+    path: ["hex2"],
+    message: "Pick a different colour from the first one",
+  });
+export type ColourInput = z.infer<typeof colourInputSchema>;
 
 export interface Size {
   id: string;
@@ -22,47 +34,95 @@ export interface Size {
   priceCents: number;
 }
 
-export const productFrontmatterSchema = z.object({
-  name: z.string().min(1),
-  /** Price in AUD dollars, e.g. 24 or 24.5. With `sizes`, set it to the lowest size price (shown as "from"). */
-  price: z.number().positive(),
-  /** Optional size options. Each size has its own price; the first is the default. */
-  sizes: z.array(sizeFrontmatterSchema).default([]),
-  summary: z.string().default(""),
-  /** Filenames inside public/images/products */
-  images: z.array(z.string()).min(1),
-  /** Colour ids from content/colours.json */
-  colours: z.array(z.string()).default([]),
-  /** Overrides the site's default flat shipping rate (AUD dollars) */
-  shipping: z.number().nonnegative().optional(),
-  /** "seasonal" products appear on the seasonal page; "normal" products on the main shop page */
-  type: z.enum(["seasonal", "normal"]),
-  /** Lower numbers appear first */
-  order: z.number().default(100),
-  /** Set true to hide the product from the site */
-  hidden: z.boolean().default(false),
-  /** Short bullet points shown under the description */
-  details: z.array(z.string()).default([]),
+const measure = z.number().positive().max(10000).nullable();
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .nullable()
+    .transform((v) => (v ? v : null));
+
+export const productSizeSchema = z.object({
+  id: slugSchema,
+  name: z.string().trim().min(1).max(40),
+  priceCents: z.number().int().positive(),
+  heightCm: measure,
+  printTimeHours: measure,
 });
+export type ProductSize = z.infer<typeof productSizeSchema>;
+
+export const productImageSchema = z.object({
+  key: z.string().min(1),
+  /** Small version for cards and search. Null: use the full image. */
+  thumbKey: z.string().min(1).nullable(),
+});
+
+export const productRecordSchema = z
+  .object({
+    slug: slugSchema,
+    name: z.string().trim().min(1).max(100),
+    type: z.enum(["seasonal", "normal"]),
+    summary: z.string().trim().max(300).default(""),
+    /** Blank lines separate paragraphs */
+    description: z.string().trim().max(5000).default(""),
+    /** With sizes, the lowest size price */
+    priceCents: z.number().int().positive(),
+    /** Null: use the site's flat rate */
+    shippingCents: z.number().int().nonnegative().nullable(),
+    sortOrder: z.number().int().default(100),
+    /** No page, sitemap or search entry */
+    hidden: z.boolean().default(false),
+    lengthCm: measure,
+    widthCm: measure,
+    heightCm: measure,
+    diameterCm: measure,
+    dimensionsNote: optionalText(100),
+    printTimeHours: measure,
+    includes: optionalText(200),
+    careNote: optionalText(300),
+    images: z.array(productImageSchema),
+    /** In display order; the first is the default */
+    colourIds: z.array(slugSchema),
+    /** In display order; the first is the default */
+    sizes: z.array(productSizeSchema),
+  })
+  .superRefine((p, ctx) => {
+    if (!p.hidden && p.images.length === 0) {
+      ctx.addIssue({ code: "custom", path: ["images"], message: "A visible product needs at least one image" });
+    }
+    if (new Set(p.sizes.map((s) => s.id)).size !== p.sizes.length) {
+      ctx.addIssue({ code: "custom", path: ["sizes"], message: "Size ids must be unique" });
+    }
+    if (new Set(p.colourIds).size !== p.colourIds.length) {
+      ctx.addIssue({ code: "custom", path: ["colourIds"], message: "A colour can only be listed once" });
+    }
+  });
+export type ProductRecord = z.infer<typeof productRecordSchema>;
 
 export const pageFrontmatterSchema = z.object({
   title: z.string().min(1),
 });
 
-const linkSchema = z.object({ label: z.string(), href: z.string() });
+const requiredText = z.string().trim().min(1, "Required");
+const href = z
+  .string()
+  .trim()
+  .refine((h) => h.startsWith("/") || /^https?:\/\/\S+$/.test(h), "Use a path like /about or a full https:// link");
+const linkSchema = z.object({ label: requiredText, href });
 
 export const siteSchema = z.object({
-  name: z.string(),
-  tagline: z.string(),
-  description: z.string(),
+  name: requiredText,
+  tagline: requiredText,
+  description: requiredText,
   /** Canonical public URL, used for sitemap and metadata */
   url: z.string().url(),
-  contactEmail: z.string(),
+  contactEmail: z.email(),
   announcement: z.string().default(""),
   /** Flip to false to pause the shop (browsing stays on, checkout is disabled) */
   acceptingOrders: z.boolean().default(true),
   pausedMessage: z.string().default(""),
-  leadTime: z.string(),
+  leadTime: requiredText,
   /** Flat shipping rate in AUD dollars */
   shippingFlat: z.number().nonnegative(),
   nav: z.array(linkSchema),
@@ -77,13 +137,14 @@ export const siteSchema = z.object({
       /** Intro line under the heading on the Instagram page */
       intro: z.string().default(""),
       /** Instagram username; drives the Follow button */
-      handle: z.string().default(""),
+      handle: z.string().trim().regex(/^[A-Za-z0-9._]*$/, "Username only, without the @").default(""),
     })
     .default({ intro: "", handle: "" }),
+  /** `image` is an R2 object key */
   hero: z.object({
-    title: z.string(),
-    subtitle: z.string(),
-    image: z.string(),
+    title: requiredText,
+    subtitle: z.string().trim().default(""),
+    image: z.string().min(1),
   }),
   home: z.object({
     /** Which range the home page shows: the "seasonal" range or the "normal" (everyday) range */
@@ -92,29 +153,36 @@ export const siteSchema = z.object({
     seasonalHeading: z.string().default("Moments"),
     /** Heading on the seasonal page; {keyword} is replaced by seasonal.keyword */
     seasonalPageHeading: z.string().default("Moment is {keyword}"),
-    storyHeading: z.string(),
-    storyBody: z.string(),
-    storyCtaLabel: z.string(),
-    storyCtaHref: z.string(),
-    storyImage: z.string(),
+    storyHeading: requiredText,
+    storyBody: requiredText,
+    storyCtaLabel: requiredText,
+    storyCtaHref: href,
+    storyImage: z.string().min(1),
   }),
   about: z.object({
-    storyLabel: z.string(),
-    storyHeading: z.string(),
+    storyLabel: requiredText,
+    storyHeading: requiredText,
     /** Paragraphs separated by blank lines */
-    storyBody: z.string(),
+    storyBody: requiredText,
     /** Kept separate from home.storyImage so the two can use different photos */
-    storyImage: z.string(),
+    storyImage: z.string().min(1),
     /** Lines of the pull-quote band */
-    quote: z.array(z.string()),
-    aboutLabel: z.string(),
-    aboutHeading: z.string(),
-    aboutBody: z.string(),
-    whatWeDoLabel: z.string(),
-    whatWeDo: z.array(z.object({ title: z.string(), body: z.string() })),
+    quote: z.array(requiredText),
+    aboutLabel: requiredText,
+    aboutHeading: requiredText,
+    aboutBody: requiredText,
+    whatWeDoLabel: requiredText,
+    whatWeDo: z.array(z.object({ title: requiredText, body: requiredText })),
   }),
 });
 export type SiteConfig = z.infer<typeof siteSchema>;
+
+export const contentExportSchema = z.object({
+  site: siteSchema,
+  colours: z.array(colourSchema),
+  products: z.array(productRecordSchema),
+});
+export type ContentExport = z.infer<typeof contentExportSchema>;
 
 /* ---------- Catalog (derived; shared by storefront cart + Worker) ---------- */
 

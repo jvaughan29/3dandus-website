@@ -6,8 +6,8 @@ A small, made-to-order online store: browse products, pick a colour, pay with St
 
 - **Storefront**: a statically exported Next.js (React, TypeScript) site with a home page, product grid, product pages, an Instagram feed page, an about/story page, policy pages, a cart and a contact form. It's designed to look like an ordinary shop.
 - **API**: a small Cloudflare Worker (Hono) under `/api/*` that creates Stripe Checkout sessions, receives Stripe webhooks, records orders, and sends emails.
-- **Content lives in git**: products, pages, colours and site text are Markdown/JSON files in `content/`. Product images live in `public/images/`.
-- **Database (Cloudflare D1)** stores orders only. Each order has a `shipped` column and a `tracking_number`, which you update by hand for now.
+- **Content lives in the database**: products, colours and site text are rows in Cloudflare D1, and product and site images are objects in a Cloudflare R2 bucket (served by the Worker at `/media/*`). The legal pages (privacy, terms, shipping & returns) are Markdown files in `content/pages/`.
+- **Database (Cloudflare D1)** also stores orders. Each order has a `shipped` column and a `tracking_number`, which you update by hand for now.
 - **Payments**: Stripe Checkout (hosted page), Australian addresses only, flat-rate shipping (overridable per product).
 - **Email**: order confirmation to the customer and a new-order notification to the owner, sent through Resend.
 
@@ -16,15 +16,16 @@ There is no stock management: everything is made to order.
 ## Project layout
 
 ```
-content/            Site text, products, colours, pages (edit these)
-public/images/      Product and hero images
+content/pages/      Legal pages (Markdown)
+seed/               Starting content for a fresh database: data.json plus the images (media/)
+public/images/      Logo
 src/app/            Next.js routes
 src/components/     React components
 src/styles/theme.css  Colours, fonts, spacing: edit tokens here to re-theme
 shared/             Schemas and pricing logic used by both the site and the API
 worker/             Cloudflare Worker (API, Stripe, email)
 migrations/         D1 database schema
-scripts/            Build-time helpers
+scripts/            Build-time helpers: export content from D1, seed a database
 ```
 
 ## Run it locally from scratch
@@ -49,10 +50,10 @@ Prerequisites: Node.js 20 or newer and npm. For payments you also need a free St
    - `OWNER_EMAIL` / `EMAIL_FROM`: where notifications go and the sender name.
    - `IG_TOKEN`: optional. Instagram Graph API token for the Instagram page.
 
-3. Create the local database tables:
+3. Create the local database, with the starting content and images (takes about a minute):
 
    ```bash
-   npm run db:migrate
+   npm run db:reset
    ```
 
 4. Start the site and the API together:
@@ -83,23 +84,23 @@ Without Stripe keys you can still browse the whole site; only checkout needs the
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Site (port 3000) and API (port 8787) with hot reload for the site |
-| `npm run build` | Validates content and builds the static site into `out/` |
+| `npm run build` | Exports content from the database, validates it and builds the static site into `out/` |
 | `npm run typecheck` | Type-checks the site and the Worker |
 | `npm test` | Runs unit tests |
-| `npm run catalog` | Regenerates the product data the API uses (runs automatically on dev and build). Re-run it, and restart the API, after changing prices or products while `npm run dev` is running |
+| `npm run content` | Exports products, colours and site text from the database into the build (runs automatically on dev and build). Re-run it after changing content in the local database while `npm run dev` is running; add `--remote` to read production |
+| `npm run db:seed` | Loads `seed/` into the local database (add `--remote` for production, once) |
+| `npm run db:reset` | Wipes the local database and images, then migrates and seeds them again |
 | `npm run db:migrate` | Applies database migrations to the local database |
 | `npm run db:orders` | Lists recent local orders |
 
-## Editing content
+## Content
 
-- **Site-wide text, nav, shipping rate, lead time, pause switch**: `content/site.json`. Set `acceptingOrders` to `false` to disable checkout while keeping the site browsable.
-- **Products**: one Markdown file per product in `content/products/`. The frontmatter holds name, price (AUD dollars), images, colours and an optional `shipping` override; the body is the description. Colour ids come from `content/colours.json`.
-- **Instagram feed** (`/instagram`): set `instagram.handle` in `content/site.json` to embed your public profile, or set `instagram.embedUrl` to a third-party widget iframe URL (Behold, SnapWidget, etc.) for a fuller grid.
-- **Pages** (about, policies): Markdown files in `content/pages/`. Each file name becomes the URL, e.g. `about.md` becomes `/about`. To link a new page in the nav or footer, add it to `content/site.json`.
-- **Images**: put files in `public/images/products/` and reference the filename. Resize before committing (about 1600px on the long edge, WebP, under ~300 KB each) so the repository stays small. The base path for images is defined in one place, `src/lib/images.ts`.
+Products, colours, site text and images live in D1 and R2. The site is a static export of a snapshot of the database: `npm run content` reads D1 into `.generated/content.json` (and the prices bundled into the Worker), and the build uses that. It reads the **local** database unless `CONTENT_SOURCE=remote` is set (or `--remote` is passed), so don't deploy a build made without it.
+
+- **Legal pages**: Markdown files in `content/pages/`. Each file name becomes the URL, e.g. `terms.md` becomes `/terms`.
+- **Logo**: `public/images/logo.webp`.
 - **Theme**: change the tokens at the top of `src/styles/theme.css`.
-
-Content is validated when you run `npm run dev` or `npm run build`, so typos in frontmatter (unknown colour, missing image, bad price) fail loudly with the file name.
+- **Seed data**: `seed/data.json` and `seed/media/` populate a new database.
 
 ## Deploying
 
@@ -112,17 +113,21 @@ npx wrangler secret put RESEND_API_KEY
 npx wrangler secret put IG_TOKEN
 ```
 
-Then, for each release, apply any new migrations to the production database and deploy:
+For each release, apply any new migrations to the production database, build from the production content, and deploy:
 
 ```bash
 npx wrangler d1 migrations apply DB --remote
-npm run build
+CONTENT_SOURCE=remote npm run build
 npx wrangler deploy
 ```
 
+## Admin portal
+
+`/admin` and `/api/admin/*` are protected by Cloudflare Access. The Worker verifies Access's token and checks the email against `ALLOWED_EMAILS` (`worker/admin/`). Locally there is no Access: set `DEV_ADMIN_EMAIL` in `.dev.vars` and requests to `localhost` are signed in as that address.
+
 ## Marking an order as shipped
 
-For now this is a manual database edit. Locally (use `--remote` instead of `--local` for production):
+This is a manual database edit. Locally (use `--remote` instead of `--local` for production):
 
 ```bash
 npx wrangler d1 execute DB --local --command "UPDATE orders SET shipped = 1, shipped_at = datetime('now'), tracking_number = 'ABC123' WHERE id = 'ORDER_ID'"

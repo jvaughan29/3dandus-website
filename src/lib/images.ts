@@ -1,5 +1,9 @@
-// Single place that decides where images are served from.
-// To move images to external storage later, change the bases below.
-const PRODUCT_IMAGE_BASE = "/images/products";
+// Single place that decides where images are served from (the Worker serves /media/* from R2).
+const MEDIA_BASE = "/media";
 
-export const productImageUrl = (file: string) => `${PRODUCT_IMAGE_BASE}/${file}`;
+export const mediaUrl = (key: string) => `${MEDIA_BASE}/${key}`;
+
+export interface ProductImage {
+  url: string;
+  thumbUrl: string;
+}

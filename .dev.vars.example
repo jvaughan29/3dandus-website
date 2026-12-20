@@ -11,6 +11,9 @@ RESEND_API_KEY=
 # Where new-order and contact-form notifications go
 OWNER_EMAIL=owner@example.com
 
+# Signed-in admin for requests to localhost (there is no Cloudflare Access locally). Never set in production.
+DEV_ADMIN_EMAIL=dev@example.com
+
 # Instagram Graph API token (never-expiring "EAA..." token) for the /instagram page feed.
 # Locally it goes here; in production use `npx wrangler secret put IG_TOKEN`.
 IG_TOKEN=

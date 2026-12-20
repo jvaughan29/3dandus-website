@@ -1,0 +1,611 @@
+{
+  "site": {
+    "name": "3D&US",
+    "tagline": "Your mess becomes your decor",
+    "description": "3D&US is a Melbourne studio designing and 3D printing curated pieces for your home from plant-based PLA. Made to order and shipped Australia-wide.",
+    "url": "https://3dandus.com.au",
+    "contactEmail": "contact@3dandus.com.au",
+    "announcement": "Designed and 3D printed to order in Melbourne.",
+    "acceptingOrders": true,
+    "pausedMessage": "We're not taking new orders right now. Please check back soon.",
+    "leadTime": "Made to order. Dispatched within 48 hours of order.",
+    "shippingFlat": 10,
+    "nav": [
+      {
+        "label": "Core",
+        "href": "/products"
+      },
+      {
+        "label": "Instagram",
+        "href": "/instagram"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "footerLinks": [
+      {
+        "label": "Shipping & Returns",
+        "href": "/shipping-returns"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms"
+      }
+    ],
+    "social": [
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com/3d_and_us"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/people/3DUs/61596816830964/"
+      },
+      {
+        "label": "TikTok",
+        "href": "https://www.tiktok.com/@3dandus"
+      }
+    ],
+    "seasonal": {
+      "keyword": "Christmas",
+      "intro": "Festive pieces, designed and 3D printed to order."
+    },
+    "shop": {
+      "intro": "Made to order."
+    },
+    "instagram": {
+      "intro": "See what we’re making, behind-the-scenes and new designs as they happen.",
+      "handle": "3d_and_us"
+    },
+    "hero": {
+      "title": "Helping turn your mess into\ndecor, one print at a time",
+      "subtitle": "Objects for the home, and the moments in it.\nEach printed to order.",
+      "image": "site/hero.webp"
+    },
+    "home": {
+      "range": "seasonal",
+      "everydayHeading": "Core",
+      "seasonalHeading": "Seasonal",
+      "seasonalPageHeading": "Season is {keyword}",
+      "storyHeading": "Two sisters, two chaotic desks and one 3D printer.",
+      "storyBody": "What started with a gifted 3D printer and a simple tray turned into something a little bigger. Between our work-from-home chaos and love for all things organisation, we started creating practical pieces that look just as good as they work.\n\nWe print every order ourselves, one at a time, in the colours we would keep in our own house.\n\nNothing is warehoused. Your piece starts on the printer after you order it.",
+      "storyCtaLabel": "Our story",
+      "storyCtaHref": "/about",
+      "storyImage": "site/story.webp"
+    },
+    "about": {
+      "storyLabel": "Our story",
+      "storyHeading": "Two sisters, two chaotic desks and one 3D printer.",
+      "storyBody": "So, someone gave us a 3D printer, and the first thing we made was a simple tray.\nWe both work from home, and anyone who does knows how it goes. The desk slowly fills up with chargers, pens, notebooks and the mug you meant to take back to the kitchen. We’ve always loved getting things in order, so that tray was really just us trying to get our own desks back. Then we kept going. We started looking for pieces that actually earn their spot on a desk, things that are useful and still nice to look at.\nThat’s still how we pick everything in the range. If we wouldn’t want it in our own home, it doesn’t make it in.\nWe print every order ourselves, one piece at a time, in colours we’d happily keep around the house. Nothing sits in a warehouse. Your piece goes on the printer once you’ve ordered it, and it’s made just for you.",
+      "storyImage": "site/story.webp",
+      "quote": [
+        "Most organisers are made to be hidden away. We think the things you use every day should be worth displaying.",
+        "Your mess becomes your decor."
+      ],
+      "aboutLabel": "About us",
+      "aboutHeading": "A small Melbourne home studio.",
+      "aboutBody": "3D&US is a small Melbourne home studio designing and 3D printing considered pieces for the home and the desk. Everything we make is printed to order in plant-based PLA.",
+      "whatWeDoLabel": "What we do",
+      "whatWeDo": [
+        {
+          "title": "Practical organisation",
+          "body": "Desk pieces such as headphone stands, notebook holders, trays and desk organisers, designed to look good enough to leave out."
+        },
+        {
+          "title": "Seasonal decor & gifting",
+          "body": "Sculptural Christmas trees, ornaments, coasters, tealight holders and bottle toppers that make easy, thoughtful gifts."
+        }
+      ]
+    }
+  },
+  "colours": [
+    {
+      "id": "white",
+      "name": "Frost White",
+      "hex": "#FFFFFF",
+      "hex2": null
+    },
+    {
+      "id": "forest-green",
+      "name": "Forest Green",
+      "hex": "#174B37",
+      "hex2": null
+    },
+    {
+      "id": "warm-terracotta",
+      "name": "Sand",
+      "hex": "#A26943",
+      "hex2": null
+    },
+    {
+      "id": "red",
+      "name": "Crimson Red",
+      "hex": "#AA0E0F",
+      "hex2": null
+    },
+    {
+      "id": "forest-moss-green",
+      "name": "Forest Moss Green",
+      "hex": "#4B5424",
+      "hex2": null
+    },
+    {
+      "id": "translucent-orange",
+      "name": "Amber Glow",
+      "hex": "#FDB14F",
+      "hex2": null
+    },
+    {
+      "id": "pink",
+      "name": "Pink",
+      "hex": "#D9A5A8",
+      "hex2": null
+    },
+    {
+      "id": "burgundy",
+      "name": "Burgundy",
+      "hex": "#6B1A24",
+      "hex2": null
+    },
+    {
+      "id": "chocolate-brown",
+      "name": "Chocolate Brown",
+      "hex": "#5A3A29",
+      "hex2": null
+    },
+    {
+      "id": "ice-blue",
+      "name": "Ice Blue",
+      "hex": "#B7D3E3",
+      "hex2": null
+    },
+    {
+      "id": "bone-white",
+      "name": "Bone White",
+      "hex": "#EFE4CF",
+      "hex2": null
+    },
+    {
+      "id": "olive-green",
+      "name": "Olive Green",
+      "hex": "#6B7142",
+      "hex2": null
+    },
+    {
+      "id": "sparkling-black",
+      "name": "Sparkling Black",
+      "hex": "#000000",
+      "hex2": null
+    },
+    {
+      "id": "blue",
+      "name": "Blue",
+      "hex": "#0000FF",
+      "hex2": null
+    }
+  ],
+  "products": [
+    {
+      "slug": "frost-coasters",
+      "name": "Frost Coasters",
+      "type": "seasonal",
+      "summary": "Four finely detailed snowflake coasters. Plant-based, made to order, and easy to gift.",
+      "description": "Snowflake coasters, set of 4\n\n4 finely detailed snowflakes for the table this season. Each set holds four coasters, and the snowflake designs in every set are chosen at random, so your four will be a mix of patterns rather than a matched group. Like real snowflakes, no two sets are quite the same.\n\nThe coasters are 3D printed from plant-based PLA and made to order. Their clean edges and flat surface hold a glass or mug steadily. They make an easy and considered gift. Each set is made to order, one fine layer at a time. Small variations are part of its charm.",
+      "priceCents": 1500,
+      "shippingCents": null,
+      "sortOrder": 1,
+      "hidden": false,
+      "lengthCm": 10.4,
+      "widthCm": 10.2,
+      "heightCm": 0.5,
+      "diameterCm": null,
+      "dimensionsNote": null,
+      "printTimeHours": 5,
+      "includes": "Set of 4 coasters, designs chosen at random",
+      "careNote": null,
+      "images": [
+        {
+          "key": "products/frost-coasters/frost-coasters-1.webp",
+          "thumbKey": "products/frost-coasters/frost-coasters-1.thumb.webp"
+        },
+        {
+          "key": "products/frost-coasters/frost-coasters-2.webp",
+          "thumbKey": "products/frost-coasters/frost-coasters-2.thumb.webp"
+        },
+        {
+          "key": "products/frost-coasters/frost-coasters-3.webp",
+          "thumbKey": "products/frost-coasters/frost-coasters-3.thumb.webp"
+        },
+        {
+          "key": "products/frost-coasters/frost-coasters-4.webp",
+          "thumbKey": "products/frost-coasters/frost-coasters-4.thumb.webp"
+        }
+      ],
+      "colourIds": [
+        "white"
+      ],
+      "sizes": []
+    },
+    {
+      "slug": "gilded-baubles",
+      "name": "Gilded Baubles",
+      "type": "seasonal",
+      "summary": "Three sculptural ornaments, each hung from a velvet ribbon. Plant-based, made to order, and an easy stocking filler.",
+      "description": "Three sculptural ornaments, each with its own character. One is a slender teardrop with spiralling ribs, one is an ornate finial with fine relief detail, and one is a rounded bauble with a lattice pattern. Each hangs from a velvet ribbon. Together they add a layer of richness to the tree without making it feel crowded.\n\nThe ornaments are 3D printed from plant-based PLA and made to order. They are light enough for any branch. They also work as a styled arrangement in a bowl, on a wreath or tied to a gift. They are an easy stocking filler or host gift. Each set is made to order, so small variations in finish are part of its charm.",
+      "priceCents": 1500,
+      "shippingCents": null,
+      "sortOrder": 2,
+      "hidden": false,
+      "lengthCm": null,
+      "widthCm": null,
+      "heightCm": null,
+      "diameterCm": 6.5,
+      "dimensionsNote": null,
+      "printTimeHours": 10,
+      "includes": "Set of 3 Baubles. 2 Translucent Orange, 1 Red",
+      "careNote": "Care: The ornate finial has fine, delicate detailing. Please handle gently and hang it on a sturdy branch away from where it might be knocked.",
+      "images": [
+        {
+          "key": "products/gilded-baubles/gilded-baubles-5.webp",
+          "thumbKey": "products/gilded-baubles/gilded-baubles-5.thumb.webp"
+        },
+        {
+          "key": "products/gilded-baubles/gilded-baubles-2.webp",
+          "thumbKey": "products/gilded-baubles/gilded-baubles-2.thumb.webp"
+        },
+        {
+          "key": "products/gilded-baubles/gilded-baubles-3.webp",
+          "thumbKey": "products/gilded-baubles/gilded-baubles-3.thumb.webp"
+        },
+        {
+          "key": "products/gilded-baubles/gilded-baubles-4.webp",
+          "thumbKey": "products/gilded-baubles/gilded-baubles-4.thumb.webp"
+        },
+        {
+          "key": "products/gilded-baubles/gilded-baubles-1.webp",
+          "thumbKey": "products/gilded-baubles/gilded-baubles-1.thumb.webp"
+        },
+        {
+          "key": "products/gilded-baubles/gilded-baubles-6.webp",
+          "thumbKey": "products/gilded-baubles/gilded-baubles-6.thumb.webp"
+        }
+      ],
+      "colourIds": [],
+      "sizes": []
+    },
+    {
+      "slug": "japandi-tree",
+      "name": "Japandi Tree",
+      "type": "seasonal",
+      "summary": "A sculptural, finely ribbed Christmas tree in a calm Japandi style. Plant-based, printed to order.",
+      "description": "Japandi Trees bring the season indoors quietly. Each tree has a simple, tapering shape that draws on the restraint of Japanese and Scandinavian design, so it reads as a calm, sculptural piece rather than a busy decoration. Put one on a mantel, shelf or dining table, or set both sizes together for a small, considered grove.\n\nThey are printed in plant-based PLA in two sizes, each in its own tone. The large tree comes in Pine Green, a deep, grounded green. The small tree comes in Sand, a soft, warm neutral. Each tree is printed only when you order it, so small variations are part of its charm.",
+      "priceCents": 2000,
+      "shippingCents": null,
+      "sortOrder": 3,
+      "hidden": false,
+      "lengthCm": null,
+      "widthCm": null,
+      "heightCm": null,
+      "diameterCm": null,
+      "dimensionsNote": null,
+      "printTimeHours": null,
+      "includes": null,
+      "careNote": null,
+      "images": [
+        {
+          "key": "products/japandi-tree/japandi-tree-5.webp",
+          "thumbKey": "products/japandi-tree/japandi-tree-5.thumb.webp"
+        },
+        {
+          "key": "products/japandi-tree/japandi-tree-2.webp",
+          "thumbKey": "products/japandi-tree/japandi-tree-2.thumb.webp"
+        },
+        {
+          "key": "products/japandi-tree/japandi-tree-3.webp",
+          "thumbKey": "products/japandi-tree/japandi-tree-3.thumb.webp"
+        },
+        {
+          "key": "products/japandi-tree/japandi-tree-4.webp",
+          "thumbKey": "products/japandi-tree/japandi-tree-4.thumb.webp"
+        },
+        {
+          "key": "products/japandi-tree/japandi-tree-1.webp",
+          "thumbKey": "products/japandi-tree/japandi-tree-1.thumb.webp"
+        }
+      ],
+      "colourIds": [
+        "forest-green",
+        "warm-terracotta"
+      ],
+      "sizes": [
+        {
+          "id": "small",
+          "name": "Small",
+          "priceCents": 2000,
+          "heightCm": 15,
+          "printTimeHours": 3
+        },
+        {
+          "id": "large",
+          "name": "Large",
+          "priceCents": 3000,
+          "heightCm": 21,
+          "printTimeHours": 5
+        }
+      ]
+    },
+    {
+      "slug": "noel-glow",
+      "name": "Noel Glow",
+      "type": "seasonal",
+      "summary": "A sculptural honeycomb tree that turns a flameless tea light into a soft seasonal glow. Plant-based, made to order, and easy to gift.",
+      "description": "A softly sculpted Christmas tree for the quieter corners of the season. Fine honeycomb ribs rise in tiers to a gentle peak, and once a tea light is placed inside, its glow filters through the folds and casts a delicate pattern of light and shadow across a mantel, side table or windowsill.\n\nChoose Forest Moss Green for a deep, wintry warmth, or Frost White for something lighter and more luminous. Either will sit easily among greenery, candles and the rest of your festive styling, and makes a considered gift for someone who loves a beautifully set home.",
+      "priceCents": 1500,
+      "shippingCents": null,
+      "sortOrder": 4,
+      "hidden": false,
+      "lengthCm": 9.2,
+      "widthCm": 9.2,
+      "heightCm": 10,
+      "diameterCm": null,
+      "dimensionsNote": null,
+      "printTimeHours": null,
+      "includes": null,
+      "careNote": "Designed for use with flameless LED tea lights only. Not suitable for real flame.",
+      "images": [
+        {
+          "key": "products/noel-glow/noel-glow-4.webp",
+          "thumbKey": "products/noel-glow/noel-glow-4.thumb.webp"
+        },
+        {
+          "key": "products/noel-glow/noel-glow-2.webp",
+          "thumbKey": "products/noel-glow/noel-glow-2.thumb.webp"
+        },
+        {
+          "key": "products/noel-glow/noel-glow-3.webp",
+          "thumbKey": "products/noel-glow/noel-glow-3.thumb.webp"
+        },
+        {
+          "key": "products/noel-glow/noel-glow-1.webp",
+          "thumbKey": "products/noel-glow/noel-glow-1.thumb.webp"
+        },
+        {
+          "key": "products/noel-glow/noel-glow-5.webp",
+          "thumbKey": "products/noel-glow/noel-glow-5.thumb.webp"
+        },
+        {
+          "key": "products/noel-glow/noel-glow-6.webp",
+          "thumbKey": "products/noel-glow/noel-glow-6.thumb.webp"
+        },
+        {
+          "key": "products/noel-glow/noel-glow-7.webp",
+          "thumbKey": "products/noel-glow/noel-glow-7.thumb.webp"
+        },
+        {
+          "key": "products/noel-glow/noel-glow-8.webp",
+          "thumbKey": "products/noel-glow/noel-glow-8.thumb.webp"
+        }
+      ],
+      "colourIds": [
+        "forest-moss-green",
+        "white"
+      ],
+      "sizes": []
+    },
+    {
+      "slug": "santa-toppers",
+      "name": "Santa Toppers",
+      "type": "seasonal",
+      "summary": "A little Santa hat for the neck of a bottle. Plant-based, made to order, and an easy host gift.",
+      "description": "A small finishing touch for the festive table. This little Santa hat slips over the neck of a bottle and turns it into a gift that’s ready to hand over, with no wrapping needed.\n\nIt fits wine bottles and most standard spirit bottles, so it works for a host gift, a Christmas lunch, or a bottle you’re bringing to a friend’s. Afterwards it can go in with the decorations and come out again next year.\n\nEach topper is 3D printed from plant-based PLA and made to order.",
+      "priceCents": 500,
+      "shippingCents": null,
+      "sortOrder": 5,
+      "hidden": false,
+      "lengthCm": null,
+      "widthCm": 4.6,
+      "heightCm": 6.6,
+      "diameterCm": null,
+      "dimensionsNote": null,
+      "printTimeHours": 1,
+      "includes": null,
+      "careNote": null,
+      "images": [
+        {
+          "key": "products/santa-toppers/santa-toppers-2.webp",
+          "thumbKey": "products/santa-toppers/santa-toppers-2.thumb.webp"
+        },
+        {
+          "key": "products/santa-toppers/santa-toppers-1.webp",
+          "thumbKey": "products/santa-toppers/santa-toppers-1.thumb.webp"
+        },
+        {
+          "key": "products/santa-toppers/santa-toppers-3.webp",
+          "thumbKey": "products/santa-toppers/santa-toppers-3.thumb.webp"
+        }
+      ],
+      "colourIds": [
+        "red"
+      ],
+      "sizes": []
+    },
+    {
+      "slug": "mess-and-method",
+      "name": "Mess & Method",
+      "type": "normal",
+      "summary": "A sculptural, fluted desk organiser in plant-based PLA, with removable inserts, made to order.",
+      "description": "Mess & Method brings order to the desk without losing any of its character. Softly curved, finely fluted walls rise in layers to form a series of compartments for pens, stationery and small essentials. A shallow round tray at the front holds the smaller things, like an eraser, clips or a ring. Four removable inserts let you arrange each compartment to suit your day.\n\nMess & Method is printed in matte, plant-based PLA, which has a velvety, muted finish that sits quietly on any desk. Each organiser is printed only when you order it, so small variations are part of its charm.",
+      "priceCents": 5000,
+      "shippingCents": null,
+      "sortOrder": 6,
+      "hidden": true,
+      "lengthCm": null,
+      "widthCm": null,
+      "heightCm": null,
+      "diameterCm": null,
+      "dimensionsNote": "11 cm",
+      "printTimeHours": 24,
+      "includes": null,
+      "careNote": null,
+      "images": [
+        {
+          "key": "products/mess-and-method/mess-and-method-placeholder.svg",
+          "thumbKey": null
+        }
+      ],
+      "colourIds": [
+        "burgundy",
+        "chocolate-brown",
+        "bone-white",
+        "olive-green",
+        "sparkling-black"
+      ],
+      "sizes": []
+    },
+    {
+      "slug": "folio",
+      "name": "Folio",
+      "type": "normal",
+      "summary": "A sculptural, ribbed stand for your laptop, book or iPad in matte plant-based PLA, printed to order in four calming tones.",
+      "description": "Folio gives the things you reach for every day a place to stand. It holds a laptop, a favourite book or an iPad upright, so a desk, shelf or bedside table looks arranged rather than cluttered. The rounded, softly ribbed form looks just as good when the stand is empty.\n\nFolio is printed in matte, plant-based PLA, which has a velvety, muted finish that settles quietly into any room. Each Folio is printed only when you order it, so small variations are part of its charm.",
+      "priceCents": 4000,
+      "shippingCents": null,
+      "sortOrder": 7,
+      "hidden": false,
+      "lengthCm": 22,
+      "widthCm": 11,
+      "heightCm": 19,
+      "diameterCm": null,
+      "dimensionsNote": null,
+      "printTimeHours": 16,
+      "includes": null,
+      "careNote": null,
+      "images": [
+        {
+          "key": "products/folio/folio-1.webp",
+          "thumbKey": "products/folio/folio-1.thumb.webp"
+        },
+        {
+          "key": "products/folio/folio-2.webp",
+          "thumbKey": "products/folio/folio-2.thumb.webp"
+        },
+        {
+          "key": "products/folio/folio-3.webp",
+          "thumbKey": "products/folio/folio-3.thumb.webp"
+        }
+      ],
+      "colourIds": [
+        "burgundy",
+        "chocolate-brown",
+        "bone-white",
+        "olive-green",
+        "sparkling-black"
+      ],
+      "sizes": []
+    },
+    {
+      "slug": "trove",
+      "name": "Trove Set",
+      "type": "normal",
+      "summary": "Three scalloped, stackable trays for jewellery, keys and small essentials, that can be placed anywhere you want.",
+      "description": "Trove is a set of three softly scalloped trays that stack into one neat, sculptural form. Each tray gives jewellery, keys and small essentials their own place, and once stacked, the gentle curves look more like decor than storage. Keep the set together on a dresser, or spread the trays across a hallway console, bedside table or desk.\n\nTrove is printed only when you order it, so small variations are part of its charm.",
+      "priceCents": 3000,
+      "shippingCents": null,
+      "sortOrder": 8,
+      "hidden": false,
+      "lengthCm": 15,
+      "widthCm": 14,
+      "heightCm": null,
+      "diameterCm": null,
+      "dimensionsNote": "height varies",
+      "printTimeHours": 10,
+      "includes": "Set of 3 trays & a lid",
+      "careNote": null,
+      "images": [
+        {
+          "key": "products/trove/trove-1.webp",
+          "thumbKey": "products/trove/trove-1.thumb.webp"
+        },
+        {
+          "key": "products/trove/trove-2.webp",
+          "thumbKey": "products/trove/trove-2.thumb.webp"
+        },
+        {
+          "key": "products/trove/trove-3.webp",
+          "thumbKey": "products/trove/trove-3.thumb.webp"
+        },
+        {
+          "key": "products/trove/trove-4.webp",
+          "thumbKey": "products/trove/trove-4.thumb.webp"
+        }
+      ],
+      "colourIds": [
+        "burgundy",
+        "chocolate-brown",
+        "bone-white",
+        "olive-green",
+        "sparkling-black"
+      ],
+      "sizes": []
+    },
+    {
+      "slug": "overture",
+      "name": "Overture",
+      "type": "normal",
+      "summary": "A sculptural, plant-based PLA headphone stand with a built-in catch-all tray, made to order.",
+      "description": "Overture gives your headphones a place to rest. A tall, curved arch holds them up off the desk, and the softly ridged profile at the back keeps the stand looking sculptural even when it’s empty. At the base, a shallow tray holds the small things that collect around a workspace, like a ring, a spare key or a few paperclips.\n\nOverture is printed only when you order it and takes around 8 hours to print, so small variations are part of its charm.",
+      "priceCents": 2500,
+      "shippingCents": null,
+      "sortOrder": 9,
+      "hidden": false,
+      "lengthCm": 7,
+      "widthCm": 14,
+      "heightCm": 25,
+      "diameterCm": null,
+      "dimensionsNote": null,
+      "printTimeHours": 8,
+      "includes": null,
+      "careNote": null,
+      "images": [
+        {
+          "key": "products/overture/overture-2.webp",
+          "thumbKey": "products/overture/overture-2.thumb.webp"
+        },
+        {
+          "key": "products/overture/overture-1.webp",
+          "thumbKey": "products/overture/overture-1.thumb.webp"
+        },
+        {
+          "key": "products/overture/overture-3.webp",
+          "thumbKey": "products/overture/overture-3.thumb.webp"
+        },
+        {
+          "key": "products/overture/overture-4.webp",
+          "thumbKey": "products/overture/overture-4.thumb.webp"
+        },
+        {
+          "key": "products/overture/overture-5.webp",
+          "thumbKey": "products/overture/overture-5.thumb.webp"
+        }
+      ],
+      "colourIds": [
+        "burgundy",
+        "chocolate-brown",
+        "bone-white",
+        "olive-green",
+        "sparkling-black"
+      ],
+      "sizes": []
+    }
+  ]
+}
