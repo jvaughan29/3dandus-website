@@ -32,11 +32,17 @@
 			"binding": "_3dandus_media"
 		}
 	],
+	"triggers": {
+		"crons": [
+			"0 17 * * *"
+		]
+	},
 	"vars": {
 		"SITE_URL": "https://3dandus.com.au",
 		"EMAIL_FROM": "3D&US <noreply@3dandus.com.au>",
 		"OWNER_EMAIL": "contact@3dandus.com.au",
 		"IG_USER_ID": "17841451392800025",
+		"PUBLISH_REPO": "jvaughan29/3dandus-website",
 		"ACCESS_TEAM_DOMAIN": "3dandus.cloudflareaccess.com",
 		"ACCESS_AUD": "1c965452abbdf45bb2faf8462023420b64e9ecceca551360db02057cfc562396"
 	}

@@ -1,7 +1,10 @@
+import type { MiddlewareHandler } from "hono";
 import { verifyAccessJwt, type JwksFetcher } from "./access";
 import { colourRoutes } from "./colours";
 import { mediaRoutes } from "./media";
+import { orderRoutes } from "./orders";
 import { productRoutes } from "./products";
+import { bumpChanged, createPublishRoutes } from "./publish";
 import { siteRoutes } from "./site";
 import { newAdminApp, type AdminApp } from "./types";
 
@@ -11,7 +14,7 @@ export const parseAllowedEmails = (raw: string | undefined) =>
   new Set((raw ?? "").split(/[,\s;]+/).map((e) => e.trim().toLowerCase()).filter(Boolean));
 
 /** Everything under /api/admin requires a signed-in, allow-listed admin. Fails closed. */
-export function createAdminApp(options: { fetchJwks?: JwksFetcher; now?: () => number } = {}): AdminApp {
+export function createAdminApp(options: { fetchJwks?: JwksFetcher; now?: () => number; fetchGithub?: typeof fetch } = {}): AdminApp {
   const admin = newAdminApp();
 
   admin.use("*", async (c, next) => {
@@ -58,10 +61,20 @@ export function createAdminApp(options: { fetchJwks?: JwksFetcher; now?: () => n
   });
 
   admin.get("/me", (c) => c.json({ email: c.get("adminEmail") }));
+
+  // Successful edits to published content mark the site as having unpublished changes.
+  const markChanged: MiddlewareHandler = async (c, next) => {
+    await next();
+    if (c.req.method !== "GET" && c.res.status < 400) await bumpChanged(c.env.DB);
+  };
+  for (const path of ["/colours", "/products", "/site"]) admin.use(`${path}/*`, markChanged);
+
   admin.route("/colours", colourRoutes);
   admin.route("/products", productRoutes);
   admin.route("/site", siteRoutes);
   admin.route("/media", mediaRoutes);
+  admin.route("/orders", orderRoutes);
+  admin.route("/publish", createPublishRoutes(options.fetchGithub));
 
   return admin;
 }

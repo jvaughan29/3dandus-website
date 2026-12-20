@@ -6,6 +6,7 @@ import { escapeHtml, sendEmail } from "./email";
 import type { Env } from "./env";
 import { getFeed } from "./instagram";
 import { handleMedia } from "./media";
+import { sweepMedia } from "./sweep";
 import { handleStripeWebhook } from "./webhook";
 
 const app = new Hono<{ Bindings: Env }>().basePath("/api");
@@ -60,4 +61,14 @@ const root = new Hono<{ Bindings: Env }>();
 root.get("/media/*", handleMedia);
 root.route("/", app);
 
-export default root;
+export default {
+  fetch: root.fetch,
+  async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(
+      sweepMedia(env).then(
+        (result) => console.log("Media sweep", result),
+        (err) => console.error("Media sweep failed", err),
+      ),
+    );
+  },
+} satisfies ExportedHandler<Env>;

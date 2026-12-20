@@ -7,7 +7,7 @@ A small, made-to-order online store: browse products, pick a colour, pay with St
 - **Storefront**: a statically exported Next.js (React, TypeScript) site with a home page, product grid, product pages, an Instagram feed page, an about/story page, policy pages, a cart and a contact form. It's designed to look like an ordinary shop.
 - **API**: a small Cloudflare Worker (Hono) under `/api/*` that creates Stripe Checkout sessions, receives Stripe webhooks, records orders, and sends emails.
 - **Content lives in the database**: products, colours and site text are rows in Cloudflare D1, and product and site images are objects in a Cloudflare R2 bucket (served by the Worker at `/media/*`). The legal pages (privacy, terms, shipping & returns) are Markdown files in `content/pages/`.
-- **Database (Cloudflare D1)** also stores orders. Each order has a `shipped` column and a `tracking_number`, which you update by hand for now.
+- **Database (Cloudflare D1)** also stores orders. The admin portal lists them and records when each is shipped, with an optional tracking number.
 - **Payments**: Stripe Checkout (hosted page), Australian addresses only, flat-rate shipping (overridable per product).
 - **Email**: order confirmation to the customer and a new-order notification to the owner, sent through Resend.
 
@@ -17,6 +17,7 @@ There is no stock management: everything is made to order.
 
 ```
 content/pages/      Legal pages (Markdown)
+.github/workflows/  The Publish workflow
 seed/               Starting content for a fresh database: data.json plus the images (media/)
 public/images/      Logo
 src/app/            Next.js routes
@@ -25,7 +26,7 @@ src/styles/theme.css  Colours, fonts, spacing: edit tokens here to re-theme
 shared/             Schemas and pricing logic used by both the site and the API
 worker/             Cloudflare Worker (API, Stripe, email)
 migrations/         D1 database schema
-scripts/            Build-time helpers: export content from D1, seed a database
+scripts/            Build-time helpers: export content from D1, seed a database, record a publish
 ```
 
 ## Run it locally from scratch
@@ -104,7 +105,7 @@ Products, colours, site text and images live in D1 and R2. The site is a static 
 
 ## Deploying
 
-Non-secret settings (`SITE_URL`, `EMAIL_FROM`, `OWNER_EMAIL`, `IG_USER_ID`) are in `wrangler.jsonc`. Set the secrets once, using your live Stripe key and the signing secret of a webhook endpoint pointing at `https://<your-domain>/api/stripe-webhook`:
+Non-secret settings (`SITE_URL`, `EMAIL_FROM`, `OWNER_EMAIL`, `IG_USER_ID`, `PUBLISH_REPO`) are in `wrangler.jsonc`. Set the secrets once, using your live Stripe key and the signing secret of a webhook endpoint pointing at `https://<your-domain>/api/stripe-webhook`:
 
 ```bash
 npx wrangler secret put STRIPE_SECRET_KEY
@@ -113,22 +114,29 @@ npx wrangler secret put RESEND_API_KEY
 npx wrangler secret put IG_TOKEN
 ```
 
-For each release, apply any new migrations to the production database, build from the production content, and deploy:
+### Publishing
+
+The live site is a static build of the production database, so edits made in the admin portal go live when the **Publish** button runs `.github/workflows/publish.yml`. The workflow applies any new migrations, builds from the production content, deploys, and then records what was published. The workflow can also be started from the repository's Actions tab, which is how code changes are deployed.
+
+- The workflow reads the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- The Publish button needs the Worker secret `PUBLISH_GITHUB_TOKEN` (a token that can run workflows in `PUBLISH_REPO`). Without it the portal reports that publishing isn't set up.
+- A nightly job deletes images that nothing references: not the database, not the live site, and not anything uploaded in the last day.
+
+The same release by hand:
 
 ```bash
 npx wrangler d1 migrations apply DB --remote
 CONTENT_SOURCE=remote npm run build
 npx wrangler deploy
+npx tsx scripts/mark-published.ts
 ```
 
 ## Admin portal
 
 `/admin` and `/api/admin/*` are protected by Cloudflare Access. The Worker verifies Access's token and checks the email against `ALLOWED_EMAILS` (`worker/admin/`). Locally there is no Access: set `DEV_ADMIN_EMAIL` in `.dev.vars` and requests to `localhost` are signed in as that address.
 
-## Marking an order as shipped
+Pages: Products, Colours and Site settings edit the content; photos are cropped to each spot's shape in the browser and uploaded as WebP (JPEG where the browser can't encode WebP). Orders lists paid orders and records shipping. Locally, Publish reports that it isn't set up, and `npm run content` is the way to see edits on the dev site.
 
-This is a manual database edit. Locally (use `--remote` instead of `--local` for production):
+## Orders
 
-```bash
-npx wrangler d1 execute DB --local --command "UPDATE orders SET shipped = 1, shipped_at = datetime('now'), tracking_number = 'ABC123' WHERE id = 'ORDER_ID'"
-```
+Paid orders appear under Orders in the admin portal, newest first. Open one to see the items and delivery address, then mark it shipped with an optional tracking number. Shipping is recorded but no email is sent.

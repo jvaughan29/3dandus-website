@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Env } from "../env";
+import { sweepMedia } from "../sweep";
 import { createAdminApp } from "./index";
 import { createTestDb } from "./test-db";
 
@@ -297,5 +298,187 @@ describe("image uploads", () => {
     expect((await upload("product", webp(1200, 1200), "image/png")).status).toBe(415);
     expect((await upload("nope", webp(1200, 1200))).status).toBe(400);
     expect((await upload("product-thumb", new Uint8Array(300_000))).status).toBe(413);
+  });
+});
+
+function addOrder(id: string, over: Record<string, unknown> = {}) {
+  const row = {
+    status: "paid",
+    paid_at: "2026-12-01T01:00:00.000Z",
+    email: "sam@example.com",
+    customer_name: "Sam Smith",
+    shipping_address: JSON.stringify({ name: "Sam Smith", address: { line1: "1 High St", city: "Carlton", state: "VIC", postal_code: "3053", country: "AU" } }),
+    ...over,
+  };
+  sqlite
+    .prepare("INSERT INTO orders (id, status, paid_at, email, customer_name, shipping_address, subtotal_cents, shipping_cents, total_cents) VALUES (?, ?, ?, ?, ?, ?, 2500, 1000, 3500)")
+    .run(id, row.status, row.paid_at, row.email, row.customer_name, row.shipping_address);
+  sqlite
+    .prepare("INSERT INTO order_items (order_id, product_slug, product_name, colour, size, quantity, unit_price_cents) VALUES (?, 'tray', 'Tray', 'Sky Blue', 'Large', 1, 2500)")
+    .run(id);
+}
+
+describe("orders", () => {
+  it("lists paid orders only, newest first, with items and address lines", async () => {
+    addOrder("old", { paid_at: "2026-11-01T01:00:00.000Z" });
+    addOrder("new");
+    addOrder("abandoned", { status: "pending", paid_at: null });
+    const { json } = await call("/orders");
+    expect(json.orders.map((o: any) => o.id)).toEqual(["new", "old"]);
+    expect(json.orders[0]).toMatchObject({
+      name: "Sam Smith",
+      address: ["Sam Smith", "1 High St", "Carlton VIC 3053", "AU"],
+      shipped: false,
+      totalCents: 3500,
+      items: [{ productName: "Tray", colour: "Sky Blue", size: "Large", quantity: 1, unitPriceCents: 2500 }],
+    });
+  });
+
+  it("marks an order shipped with a tracking number, and undoes it", async () => {
+    addOrder("o1");
+    const shipped = await call("/orders/o1/shipping", "PUT", { shipping: { shipped: true, trackingNumber: " AP123 " } });
+    expect(shipped.status).toBe(200);
+    expect(shipped.json.order).toMatchObject({ shipped: true, trackingNumber: "AP123" });
+    const firstStamp = shipped.json.order.shippedAt;
+    expect(firstStamp).toBeTruthy();
+
+    const edited = await call("/orders/o1/shipping", "PUT", { shipping: { shipped: true, trackingNumber: "AP999" } });
+    expect(edited.json.order).toMatchObject({ trackingNumber: "AP999", shippedAt: firstStamp });
+
+    const undone = await call("/orders/o1/shipping", "PUT", { shipping: { shipped: false, trackingNumber: "AP999" } });
+    expect(undone.json.order).toMatchObject({ shipped: false, trackingNumber: null, shippedAt: null });
+  });
+
+  it("allows shipping without a tracking number", async () => {
+    addOrder("o1");
+    const res = await call("/orders/o1/shipping", "PUT", { shipping: { shipped: true, trackingNumber: "" } });
+    expect(res.json.order).toMatchObject({ shipped: true, trackingNumber: null });
+  });
+
+  it("returns 404 for unknown or unpaid orders and rejects bad input", async () => {
+    addOrder("pending-one", { status: "pending", paid_at: null });
+    expect((await call("/orders/nope")).status).toBe(404);
+    expect((await call("/orders/pending-one")).status).toBe(404);
+    expect((await call("/orders/nope/shipping", "PUT", { shipping: { shipped: true } })).status).toBe(404);
+    addOrder("o1");
+    expect((await call("/orders/o1/shipping", "PUT", { shipping: { shipped: "yes" } })).status).toBe(400);
+  });
+});
+
+describe("unpublished-change tracking", () => {
+  const changedAt = () => (sqlite.prepare("SELECT changed_at FROM publish_state WHERE id = 1").get() as { changed_at: string }).changed_at;
+  const reset = () => sqlite.prepare("UPDATE publish_state SET changed_at = '2000-01-01T00:00:00.000Z'").run();
+
+  it("moves forward on successful content edits only", async () => {
+    reset();
+    await call("/colours");
+    expect(changedAt()).toBe("2000-01-01T00:00:00.000Z");
+
+    expect((await call("/colours", "POST", { colour: { name: "", hex: "nope" } })).status).toBe(400);
+    expect(changedAt()).toBe("2000-01-01T00:00:00.000Z");
+
+    expect((await call("/colours", "POST", { colour: colour() })).status).toBe(201);
+    expect(changedAt()).not.toBe("2000-01-01T00:00:00.000Z");
+  });
+
+  it("is not moved by order changes", async () => {
+    addOrder("o1");
+    reset();
+    await call("/orders/o1/shipping", "PUT", { shipping: { shipped: true, trackingNumber: null } });
+    expect(changedAt()).toBe("2000-01-01T00:00:00.000Z");
+  });
+});
+
+describe("publishing", () => {
+  type Run = { status: string; conclusion: string | null; created_at: string; html_url: string };
+  function githubStub(runs: Run[], dispatchStatus = 204) {
+    const calls: { url: string; method: string; body?: string }[] = [];
+    const fetcher = (async (url: string, init: RequestInit = {}) => {
+      calls.push({ url, method: init.method ?? "GET", body: init.body as string | undefined });
+      if (url.includes("/dispatches")) return new Response(null, { status: dispatchStatus });
+      return Response.json({ workflow_runs: runs });
+    }) as unknown as typeof fetch;
+    return { fetcher, calls };
+  }
+  async function publish(path: string, method: string, fetcher?: typeof fetch) {
+    const res = await createAdminApp({ fetchGithub: fetcher }).request(`http://localhost${path}`, { method, headers: { origin: ORIGIN } }, env);
+    return { status: res.status, json: (await res.json()) as any };
+  }
+  const configure = () => Object.assign(env, { PUBLISH_GITHUB_TOKEN: "t0ken", PUBLISH_REPO: "owner/repo" });
+
+  it("reports unconfigured publishing and refuses to publish", async () => {
+    const got = await publish("/publish", "GET");
+    expect(got.json).toMatchObject({ configured: false, phase: "idle", pending: true });
+    expect((await publish("/publish", "POST")).status).toBe(503);
+  });
+
+  it("dispatches the workflow and reports it as running", async () => {
+    configure();
+    const { fetcher, calls } = githubStub([]);
+    const res = await publish("/publish", "POST", fetcher);
+    expect(res.status).toBe(202);
+    expect(res.json.phase).toBe("running");
+    const dispatch = calls.find((c) => c.url.includes("/dispatches"))!;
+    expect(dispatch.url).toBe("https://api.github.com/repos/owner/repo/actions/workflows/publish.yml/dispatches");
+    expect(JSON.parse(dispatch.body!)).toEqual({ ref: "main" });
+    expect((await publish("/publish", "POST", fetcher)).status).toBe(409);
+  });
+
+  it("follows the run to success or failure", async () => {
+    configure();
+    await publish("/publish", "POST", githubStub([]).fetcher);
+    const created = new Date().toISOString();
+    const run = (status: string, conclusion: string | null) => ({ status, conclusion, created_at: created, html_url: "https://github.com/owner/repo/actions/runs/1" });
+
+    expect((await publish("/publish", "GET", githubStub([run("in_progress", null)]).fetcher)).json).toMatchObject({ phase: "running" });
+    expect((await publish("/publish", "GET", githubStub([run("completed", "success")]).fetcher)).json).toMatchObject({ phase: "idle" });
+    expect((await publish("/publish", "GET", githubStub([run("completed", "failure")]).fetcher)).json).toMatchObject({
+      phase: "failed",
+      runUrl: "https://github.com/owner/repo/actions/runs/1",
+    });
+  });
+
+  it("reports a refused dispatch without recording a request", async () => {
+    configure();
+    const res = await publish("/publish", "POST", githubStub([], 404).fetcher);
+    expect(res.status).toBe(502);
+    expect(sqlite.prepare("SELECT requested_at FROM publish_state").get()).toEqual({ requested_at: null });
+  });
+});
+
+describe("media sweep", () => {
+  const DAY = 24 * 60 * 60_000;
+  const now = Date.parse("2026-12-20T00:00:00Z");
+  const object = (key: string, ageDays: number) => ({ key, uploaded: new Date(now - ageDays * DAY) });
+
+  it("deletes old unreferenced images and keeps everything else", async () => {
+    sqlite.prepare("INSERT INTO site_settings (id, data) VALUES (1, ?)").run(JSON.stringify(site()));
+    await call("/colours", "POST", { colour: colour() });
+    await call("/products", "POST", { product: product() });
+    sqlite.prepare("UPDATE publish_state SET published_keys = ?").run(JSON.stringify(["products/live/old.webp"]));
+
+    const stored = [
+      object("site/hero.webp", 90),
+      object("products/a/1.webp", 90),
+      object("products/a/1.thumb.webp", 90),
+      object("products/live/old.webp", 90),
+      object("products/orphan.webp", 90),
+      object("products/fresh-upload.webp", 0.2),
+    ];
+    const deleted: string[] = [];
+    const bucket = {
+      list: async () => ({ objects: stored, truncated: false }),
+      delete: async (keys: string[]) => void deleted.push(...keys),
+    };
+    const result = await sweepMedia({ DB: env.DB, MEDIA: bucket as unknown as R2Bucket }, now);
+    expect(result).toEqual({ deleted: 1 });
+    expect(deleted).toEqual(["products/orphan.webp"]);
+  });
+
+  it("does nothing when the site settings can't be read", async () => {
+    const deleted: string[] = [];
+    const bucket = { list: async () => ({ objects: [object("x.webp", 90)], truncated: false }), delete: async (k: string[]) => void deleted.push(...k) };
+    expect(await sweepMedia({ DB: env.DB, MEDIA: bucket as unknown as R2Bucket }, now)).toEqual({ skipped: "site settings are missing or invalid" });
+    expect(deleted).toEqual([]);
   });
 });

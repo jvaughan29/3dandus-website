@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { AdminApiError, adminFetch } from "@/lib/admin-api";
+import { PublishBar } from "./PublishBar";
 
 const NAV = [
   { href: "/admin/products", label: "Products" },
@@ -73,6 +74,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <span>Admin</span>
           </Link>
           <div className="admin-top__right">
+            <PublishBar />
             <span className="admin-top__email">{state.session.email}</span>
             <a href="/" className="admin-top__link" target="_blank" rel="noreferrer">
               View site ↗

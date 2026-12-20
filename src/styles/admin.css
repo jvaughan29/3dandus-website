@@ -197,3 +197,35 @@
 .admin-zoom input { flex: 1; accent-color: var(--color-accent); }
 .admin-zoom span { color: var(--color-muted); font-size: 1.2rem; line-height: 1; }
 .admin-preview--frame { display: block; }
+
+/* Publish bar */
+.admin-publish { display: flex; align-items: center; gap: 12px; }
+.admin-publish__text { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; opacity: 0.95; }
+.admin-publish__dot { width: 9px; height: 9px; border-radius: 50%; background: #9fd49a; flex: none; }
+[data-tone="pending"] .admin-publish__dot { background: #f2c14e; }
+[data-tone="busy"] .admin-publish__dot { background: #f2c14e; animation: admin-pulse 1.1s ease-in-out infinite; }
+[data-tone="bad"] .admin-publish__dot { background: #ff8f80; }
+@keyframes admin-pulse { 50% { opacity: 0.25; } }
+.admin-publish__btn { font: inherit; font-size: 0.85rem; font-weight: 500; padding: 7px 16px; border-radius: var(--radius); border: 1px solid transparent; background: #f4ddc2; color: #4d0e13; cursor: pointer; }
+.admin-publish__btn:hover { background: #fff1de; }
+.admin-publish__btn:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (max-width: 760px) {
+  .admin-publish__label { display: none; }
+  .admin-top__link { display: none; }
+  .admin-publish__text .admin-top__link { display: inline; }
+}
+
+/* Orders */
+.admin-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.admin-tab { font: inherit; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--color-border); background: transparent; color: var(--color-text); cursor: pointer; }
+.admin-tab[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-contrast); }
+.admin-order { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+@media (max-width: 900px) { .admin-order { grid-template-columns: 1fr; } }
+.admin-order dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.admin-order dt { color: var(--color-muted); }
+.admin-order dd { margin: 0; }
+.admin-address { margin: 0; font-style: normal; line-height: 1.5; white-space: pre-line; }
+.admin-num { text-align: right; white-space: nowrap; }
+.admin-total td { font-weight: 600; }
+.admin-back { display: inline-block; margin-bottom: 12px; color: var(--color-muted); text-decoration: none; }
+.admin-back:hover { color: var(--color-text); }

@@ -1,3 +1,6 @@
+/** Fired after a successful change, so status shown elsewhere can refresh. */
+export const ADMIN_WRITE_EVENT = "admin-write";
+
 export class AdminApiError extends Error {
   constructor(
     public status: number,
@@ -21,7 +24,10 @@ export async function adminFetch<T>(path: string, init: { method?: string; body?
   } catch {
     throw new AdminApiError(0, "Couldn't reach the server. Check your connection and try again.");
   }
-  if (res.ok) return (await res.json()) as T;
+  if (res.ok) {
+    if (init.method && init.method !== "GET") window.dispatchEvent(new Event(ADMIN_WRITE_EVENT));
+    return (await res.json()) as T;
+  }
   let body: { error?: string; fields?: Record<string, string>; code?: string } = {};
   try {
     body = await res.json();
