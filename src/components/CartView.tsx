@@ -6,8 +6,19 @@ import { formatPrice } from "@shared/pricing";
 import { useCart } from "./CartProvider";
 import { ProductLine } from "./ProductLine";
 
+function PickupNotice() {
+  const { pickup } = useCart();
+  if (pickup.status === "valid") {
+    return <p className="notice">Pickup is on for this order: no shipping charge. The pickup details are emailed to you after you pay.</p>;
+  }
+  if (pickup.status === "invalid") {
+    return <p className="notice">{pickup.message} Ask for a new link, or check out with standard shipping.</p>;
+  }
+  return null;
+}
+
 export function CartView({ pausedMessage }: { pausedMessage: string }) {
-  const { cart, ready, catalog, setQty, remove } = useCart();
+  const { cart, ready, catalog, pickup, setQty, remove } = useCart();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -16,6 +27,7 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
   if (cart.lines.length === 0) {
     return (
       <div className="empty">
+        <PickupNotice />
         <p>Your cart is empty.</p>
         <Link href="/products" className="btn">
           Continue shopping
@@ -33,6 +45,7 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           items: cart.lines.map((l) => ({ slug: l.product.slug, colour: l.colour?.id, size: l.size?.id, quantity: l.quantity })),
+          pickupToken: pickup.status === "valid" ? pickup.token : undefined,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
@@ -44,9 +57,13 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
     }
   }
 
+  const pickingUp = pickup.status === "valid";
+  const shippingCents = pickingUp ? 0 : cart.shippingCents;
+
   return (
     <div className="cart">
       <div>
+        <PickupNotice />
         {cart.lines.map((line) => (
           <ProductLine
             key={`${line.product.slug}|${line.colour?.id}|${line.size?.id ?? ""}`}
@@ -79,12 +96,12 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
           <span>{formatPrice(cart.subtotalCents)}</span>
         </div>
         <div className="summary__row">
-          <span>Shipping (Australia)</span>
-          <span>{formatPrice(cart.shippingCents)}</span>
+          <span>{pickingUp ? "Pickup" : "Shipping (Australia)"}</span>
+          <span>{pickingUp ? "Free" : formatPrice(shippingCents)}</span>
         </div>
         <div className="summary__row summary__row--total">
           <span>Total</span>
-          <span>{formatPrice(cart.totalCents)}</span>
+          <span>{formatPrice(cart.subtotalCents + shippingCents)}</span>
         </div>
         {!catalog.acceptingOrders && <p className="notice">{pausedMessage}</p>}
         <button type="button" className="btn btn--block" disabled={busy || !catalog.acceptingOrders} onClick={checkout}>

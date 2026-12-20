@@ -15,6 +15,7 @@ export interface AdminOrder {
   name: string | null;
   phone: string | null;
   address: string[];
+  pickupAddress: string[] | null;
   subtotalCents: number;
   shippingCents: number;
   totalCents: number;

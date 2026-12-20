@@ -6,6 +6,7 @@ import { escapeHtml, sendEmail } from "./email";
 import type { Env } from "./env";
 import { getFeed } from "./instagram";
 import { handleMedia } from "./media";
+import { pickupRoutes } from "./pickup";
 import { sweepMedia } from "./sweep";
 import { handleStripeWebhook } from "./webhook";
 
@@ -16,6 +17,7 @@ app.get("/health", (c) => c.json({ ok: true }));
 app.route("/admin", createAdminApp());
 
 app.post("/checkout", handleCheckout);
+app.route("/pickup", pickupRoutes);
 app.post("/stripe-webhook", handleStripeWebhook);
 
 const contactSchema = z.object({

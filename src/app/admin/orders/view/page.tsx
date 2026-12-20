@@ -66,7 +66,7 @@ function Order() {
                   </tr>
                 ))}
                 <tr>
-                  <td colSpan={2}>Shipping</td>
+                  <td colSpan={2}>{order.pickupAddress ? "Pickup" : "Shipping"}</td>
                   <td className="admin-num">{formatPrice(order.shippingCents)}</td>
                 </tr>
                 <tr className="admin-total">
@@ -85,8 +85,14 @@ function Order() {
               <dd>{order.email ? <a href={`mailto:${order.email}`}>{order.email}</a> : "—"}</dd>
               <dt>Phone</dt>
               <dd>{order.phone ?? "—"}</dd>
-              <dt>Deliver to</dt>
-              <dd>{order.address.length > 0 ? <address className="admin-address">{order.address.join("\n")}</address> : "—"}</dd>
+              <dt>{order.pickupAddress ? "Pickup at" : "Deliver to"}</dt>
+              <dd>
+                {(order.pickupAddress ?? order.address).length > 0 ? (
+                  <address className="admin-address">{(order.pickupAddress ?? order.address).join("\n")}</address>
+                ) : (
+                  "—"
+                )}
+              </dd>
             </dl>
           </Card>
         </div>
@@ -102,6 +108,7 @@ function Fulfilment({ order, onUpdated }: { order: AdminOrder; onUpdated: (o: Ad
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const pickup = order.pickupAddress !== null;
 
   async function save(shipped: boolean) {
     setBusy(true);
@@ -123,12 +130,14 @@ function Fulfilment({ order, onUpdated }: { order: AdminOrder; onUpdated: (o: Ad
 
   const form = (
     <>
-      <Field label="Tracking number" hint="Optional. Leave blank if there isn’t one.">
-        <TextInput value={tracking} onChange={(e) => setTracking(e.target.value)} autoComplete="off" />
-      </Field>
+      {!pickup && (
+        <Field label="Tracking number" hint="Optional. Leave blank if there isn’t one.">
+          <TextInput value={tracking} onChange={(e) => setTracking(e.target.value)} autoComplete="off" />
+        </Field>
+      )}
       <div className="admin-modal__actions" style={{ justifyContent: "flex-start" }}>
         <button type="button" className="btn btn--sm" disabled={busy} onClick={() => save(true)}>
-          {order.shipped ? "Save tracking" : "Mark as shipped"}
+          {order.shipped ? "Save tracking" : pickup ? "Mark as handed over" : "Mark as shipped"}
         </button>
         {editing && (
           <button type="button" className="btn btn--outline btn--sm" disabled={busy} onClick={() => (setEditing(false), setTracking(order.trackingNumber ?? ""))}>
@@ -140,7 +149,7 @@ function Fulfilment({ order, onUpdated }: { order: AdminOrder; onUpdated: (o: Ad
   );
 
   return (
-    <Card title="Shipping">
+    <Card title={pickup ? "Pickup" : "Shipping"}>
       {error && <Banner>{error}</Banner>}
       {order.refundedAt && <p className="muted">This order was refunded {formatDateTime(order.refundedAt)}.</p>}
       {!order.shipped ? (
@@ -148,20 +157,26 @@ function Fulfilment({ order, onUpdated }: { order: AdminOrder; onUpdated: (o: Ad
       ) : (
         <>
           <dl>
-            <dt>Shipped</dt>
+            <dt>{pickup ? "Handed over" : "Shipped"}</dt>
             <dd>{formatDateTime(order.shippedAt)}</dd>
-            <dt>Tracking</dt>
-            <dd>{order.trackingNumber ?? "None"}</dd>
+            {!pickup && (
+              <>
+                <dt>Tracking</dt>
+                <dd>{order.trackingNumber ?? "None"}</dd>
+              </>
+            )}
           </dl>
           {editing ? (
             <div style={{ marginTop: 16 }}>{form}</div>
           ) : (
             <div className="admin-modal__actions" style={{ justifyContent: "flex-start", marginTop: 16 }}>
-              <button type="button" className="btn btn--outline btn--sm" onClick={() => setEditing(true)}>
-                Edit tracking
-              </button>
+              {!pickup && (
+                <button type="button" className="btn btn--outline btn--sm" onClick={() => setEditing(true)}>
+                  Edit tracking
+                </button>
+              )}
               <button type="button" className="btn btn--outline btn--sm" disabled={busy} onClick={() => save(false)}>
-                Undo shipped
+                {pickup ? "Undo handed over" : "Undo shipped"}
               </button>
             </div>
           )}

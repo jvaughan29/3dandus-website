@@ -39,6 +39,7 @@ export interface OrderEmailData {
   customerName: string | null;
   email: string;
   address: string[];
+  pickup?: string[];
   items: { name: string; colour: string; size?: string | null; quantity: number; unitPriceCents: number }[];
   subtotalCents: number;
   shippingCents: number;
@@ -64,10 +65,13 @@ function itemRowsHtml(d: OrderEmailData) {
     .join("");
 }
 
+const shippingLabel = (d: OrderEmailData) => (d.pickup ? "Pickup" : "Shipping");
+const shippingAmount = (d: OrderEmailData) => (d.pickup ? "Free" : formatPrice(d.shippingCents));
+
 function totalsHtml(d: OrderEmailData) {
   return `
     <tr><td style="padding:6px 0;border-top:1px solid #ddd">Subtotal</td><td style="padding:6px 0;border-top:1px solid #ddd;text-align:right">${formatPrice(d.subtotalCents)}</td></tr>
-    <tr><td style="padding:6px 0">Shipping</td><td style="padding:6px 0;text-align:right">${formatPrice(d.shippingCents)}</td></tr>
+    <tr><td style="padding:6px 0">${shippingLabel(d)}</td><td style="padding:6px 0;text-align:right">${shippingAmount(d)}</td></tr>
     <tr><td style="padding:6px 0"><strong>Total (AUD)</strong></td><td style="padding:6px 0;text-align:right"><strong>${formatPrice(d.totalCents)}</strong></td></tr>`;
 }
 
@@ -77,6 +81,7 @@ const wrap = (body: string) =>
 export function customerConfirmationEmail(env: Env, siteName: string, leadTime: string, d: OrderEmailData): Omit<Email, "to"> {
   const ref = shortId(d.orderId);
   const greeting = d.customerName ? `Hi ${d.customerName.split(" ")[0]},` : "Hi,";
+  const destination = d.pickup ? { heading: "Pickup details", lines: d.pickup } : { heading: "Shipping to", lines: d.address };
   const text = `${greeting}
 
 Thanks for your order! Here's your confirmation.
@@ -85,11 +90,11 @@ Order ${ref}
 ${itemRowsText(d)}
 
 Subtotal: ${formatPrice(d.subtotalCents)}
-Shipping: ${formatPrice(d.shippingCents)}
+${shippingLabel(d)}: ${shippingAmount(d)}
 Total (AUD): ${formatPrice(d.totalCents)}
 
-Shipping to:
-${d.address.join("\n")}
+${destination.heading}:
+${destination.lines.join("\n")}
 
 ${leadTime}
 
@@ -100,7 +105,7 @@ ${siteName}`;
     <h2 style="margin-bottom:4px">Thanks for your order!</h2>
     <p>${escapeHtml(greeting)} Here's your confirmation for order <strong>${ref}</strong>.</p>
     <table style="width:100%;border-collapse:collapse">${itemRowsHtml(d)}${totalsHtml(d)}</table>
-    <p><strong>Shipping to</strong><br>${d.address.map(escapeHtml).join("<br>")}</p>
+    <p><strong>${destination.heading}</strong><br>${destination.lines.map(escapeHtml).join("<br>")}</p>
     <p>${escapeHtml(leadTime)}</p>
     <p>Questions? Just reply to this email.<br>${escapeHtml(siteName)}</p>`);
 
@@ -109,23 +114,24 @@ ${siteName}`;
 
 export function ownerNotificationEmail(siteName: string, d: OrderEmailData): Omit<Email, "to"> {
   const ref = shortId(d.orderId);
+  const destination = d.pickup ? { heading: "Pickup at", lines: d.pickup } : { heading: "Ship to", lines: d.address };
   const text = `New paid order ${ref} (${d.orderId})
 
 Customer: ${d.customerName ?? "-"} <${d.email}>
 ${itemRowsText(d)}
 
 Subtotal: ${formatPrice(d.subtotalCents)}
-Shipping: ${formatPrice(d.shippingCents)}
+${shippingLabel(d)}: ${shippingAmount(d)}
 Total: ${formatPrice(d.totalCents)}
 
-Ship to:
-${d.address.join("\n")}`;
+${destination.heading}:
+${destination.lines.join("\n")}`;
 
   const html = wrap(`
     <h2>New paid order ${ref}</h2>
     <p>${escapeHtml(d.customerName ?? "-")} &lt;${escapeHtml(d.email)}&gt;<br><small>${escapeHtml(d.orderId)}</small></p>
     <table style="width:100%;border-collapse:collapse">${itemRowsHtml(d)}${totalsHtml(d)}</table>
-    <p><strong>Ship to</strong><br>${d.address.map(escapeHtml).join("<br>")}</p>`);
+    <p><strong>${destination.heading}</strong><br>${destination.lines.map(escapeHtml).join("<br>")}</p>`);
 
-  return { subject: `[${siteName}] New order ${ref} – ${formatPrice(d.totalCents)}`, html, text, replyTo: d.email };
+  return { subject: `[${siteName}] New ${d.pickup ? "pickup " : ""}order ${ref} – ${formatPrice(d.totalCents)}`, html, text, replyTo: d.email };
 }

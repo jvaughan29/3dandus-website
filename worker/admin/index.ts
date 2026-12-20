@@ -3,6 +3,7 @@ import { verifyAccessJwt, type JwksFetcher } from "./access";
 import { colourRoutes } from "./colours";
 import { mediaRoutes } from "./media";
 import { orderRoutes } from "./orders";
+import { pickupLinkRoutes } from "./pickup";
 import { productRoutes } from "./products";
 import { bumpChanged, createPublishRoutes } from "./publish";
 import { siteRoutes } from "./site";
@@ -74,6 +75,7 @@ export function createAdminApp(options: { fetchJwks?: JwksFetcher; now?: () => n
   admin.route("/site", siteRoutes);
   admin.route("/media", mediaRoutes);
   admin.route("/orders", orderRoutes);
+  admin.route("/pickup-links", pickupLinkRoutes);
   admin.route("/publish", createPublishRoutes(options.fetchGithub));
 
   return admin;

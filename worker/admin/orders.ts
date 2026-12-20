@@ -1,3 +1,4 @@
+import { pickupLines } from "../../shared/pickup";
 import { addressLines, shippingUpdateSchema, type AdminOrder, type OrderItem } from "../../shared/orders";
 import { NOW_SQL } from "./db";
 import { notFound, readBody, type Ctx } from "./http";
@@ -12,6 +13,7 @@ interface OrderRow {
   customer_name: string | null;
   phone: string | null;
   shipping_address: string | null;
+  pickup_address: string | null;
   subtotal_cents: number;
   shipping_cents: number;
   total_cents: number;
@@ -30,7 +32,7 @@ interface ItemRow {
 }
 
 const COLUMNS =
-  "id, paid_at, email, customer_name, phone, shipping_address, subtotal_cents, shipping_cents, total_cents, shipped, shipped_at, tracking_number, refunded_at";
+  "id, paid_at, email, customer_name, phone, shipping_address, pickup_address, subtotal_cents, shipping_cents, total_cents, shipped, shipped_at, tracking_number, refunded_at";
 const LIST_LIMIT = 300;
 
 function toOrder(row: OrderRow, items: ItemRow[]): AdminOrder {
@@ -41,6 +43,7 @@ function toOrder(row: OrderRow, items: ItemRow[]): AdminOrder {
     name: row.customer_name,
     phone: row.phone,
     address: addressLines(row.shipping_address),
+    pickupAddress: row.pickup_address ? pickupLines(row.pickup_address) : null,
     subtotalCents: row.subtotal_cents,
     shippingCents: row.shipping_cents,
     totalCents: row.total_cents,

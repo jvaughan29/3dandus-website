@@ -5,6 +5,9 @@ import { priceCart, type PricedCart } from "@shared/pricing";
 import { MAX_QTY_PER_LINE, type CartItem, type Catalog } from "@shared/schema";
 
 const STORAGE_KEY = "cart:v1";
+const PICKUP_KEY = "pickup:v1";
+
+export type PickupState = { status: "none" } | { status: "valid"; token: string } | { status: "invalid"; message: string };
 
 type Action =
   | { type: "load"; items: CartItem[] }
@@ -43,6 +46,7 @@ interface CartContextValue {
   ready: boolean;
   count: number;
   cart: PricedCart;
+  pickup: PickupState;
   add: (item: CartItem) => void;
   setQty: (slug: string, colour: string | undefined, size: string | undefined, quantity: number) => void;
   remove: (slug: string, colour: string | undefined, size?: string) => void;
@@ -54,6 +58,34 @@ const CartContext = createContext<CartContextValue | null>(null);
 export function CartProvider({ catalog, children }: { catalog: Catalog; children: React.ReactNode }) {
   const [items, dispatch] = useReducer(reducer, []);
   const [ready, setReady] = useState(false);
+  const [pickup, setPickup] = useState<PickupState>({ status: "none" });
+
+  useEffect(() => {
+    let token: string | null = null;
+    try {
+      const url = new URL(location.href);
+      const fromLink = url.searchParams.get("pickup");
+      if (fromLink) {
+        localStorage.setItem(PICKUP_KEY, fromLink);
+        url.searchParams.delete("pickup");
+        history.replaceState(history.state, "", url);
+      }
+      token = localStorage.getItem(PICKUP_KEY);
+    } catch {}
+    if (!token) return;
+    const controller = new AbortController();
+    fetch(`/api/pickup/${encodeURIComponent(token)}`, { signal: controller.signal })
+      .then(async (res) => {
+        if (res.ok) return setPickup({ status: "valid", token });
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        try {
+          localStorage.removeItem(PICKUP_KEY);
+        } catch {}
+        setPickup({ status: "invalid", message: body.error ?? "This pickup link isn't valid." });
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     try {
@@ -84,7 +116,13 @@ export function CartProvider({ catalog, children }: { catalog: Catalog; children
   const add = useCallback((item: CartItem) => dispatch({ type: "add", item }), []);
   const setQty = useCallback((slug: string, colour: string | undefined, size: string | undefined, quantity: number) => dispatch({ type: "setQty", slug, colour, size, quantity }), []);
   const remove = useCallback((slug: string, colour: string | undefined, size?: string) => dispatch({ type: "remove", slug, colour, size }), []);
-  const clear = useCallback(() => dispatch({ type: "clear" }), []);
+  const clear = useCallback(() => {
+    dispatch({ type: "clear" });
+    setPickup({ status: "none" });
+    try {
+      localStorage.removeItem(PICKUP_KEY);
+    } catch {}
+  }, []);
 
   const value = useMemo<CartContextValue>(() => {
     const cart = priceCart(items, catalog);
@@ -93,12 +131,13 @@ export function CartProvider({ catalog, children }: { catalog: Catalog; children
       ready,
       count: cart.lines.reduce((n, l) => n + l.quantity, 0),
       cart,
+      pickup,
       add,
       setQty,
       remove,
       clear,
     };
-  }, [items, catalog, ready, add, setQty, remove, clear]);
+  }, [items, catalog, ready, pickup, add, setQty, remove, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

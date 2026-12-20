@@ -3,6 +3,7 @@ import { priceCart } from "../shared/pricing";
 import { checkoutRequestSchema } from "../shared/schema";
 import { catalog } from "./catalog";
 import type { Env } from "./env";
+import { findPickupLink, type PickupLinkRow } from "./pickup";
 import { getStripe } from "./stripe";
 
 export async function handleCheckout(c: Context<{ Bindings: Env }>) {
@@ -19,13 +20,22 @@ export async function handleCheckout(c: Context<{ Bindings: Env }>) {
     return c.json({ error: "Some items in your cart are no longer available. Please review your cart." }, 400);
   }
 
-  const orderId = crypto.randomUUID();
   const env = c.env;
+  let pickup: PickupLinkRow | null = null;
+  if (parsed.data.pickupToken) {
+    const found = await findPickupLink(env.DB, parsed.data.pickupToken);
+    if ("error" in found) return c.json({ error: found.error }, 400);
+    pickup = found.link;
+  }
+
+  const orderId = crypto.randomUUID();
+  const shippingCents = pickup ? 0 : cart.shippingCents;
+  const totalCents = cart.subtotalCents + shippingCents;
 
   await env.DB.batch([
     env.DB.prepare(
-      "INSERT INTO orders (id, status, subtotal_cents, shipping_cents, total_cents) VALUES (?, 'pending', ?, ?, ?)",
-    ).bind(orderId, cart.subtotalCents, cart.shippingCents, cart.totalCents),
+      "INSERT INTO orders (id, status, subtotal_cents, shipping_cents, total_cents, pickup_link_id, pickup_address) VALUES (?, 'pending', ?, ?, ?, ?, ?)",
+    ).bind(orderId, cart.subtotalCents, shippingCents, totalCents, pickup?.id ?? null, pickup?.address ?? null),
     ...cart.lines.map((l) =>
       env.DB.prepare(
         "INSERT INTO order_items (order_id, product_slug, product_name, colour, size, quantity, unit_price_cents) VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -47,17 +57,21 @@ export async function handleCheckout(c: Context<{ Bindings: Env }>) {
           product_data: { name: `${l.product.name} (${[l.size?.name, l.colour?.name].filter(Boolean).join(", ")})` },
         },
       })),
-      shipping_address_collection: { allowed_countries: ["AU"] },
       phone_number_collection: { enabled: true },
-      shipping_options: [
-        {
-          shipping_rate_data: {
-            type: "fixed_amount",
-            display_name: "Standard shipping (Australia)",
-            fixed_amount: { amount: cart.shippingCents, currency: "aud" },
-          },
-        },
-      ],
+      ...(pickup
+        ? { custom_text: { submit: { message: "Pickup order: the pickup details are emailed to you once you've paid." } } }
+        : {
+            shipping_address_collection: { allowed_countries: ["AU"] },
+            shipping_options: [
+              {
+                shipping_rate_data: {
+                  type: "fixed_amount" as const,
+                  display_name: "Standard shipping (Australia)",
+                  fixed_amount: { amount: cart.shippingCents, currency: "aud" },
+                },
+              },
+            ],
+          }),
       // Abandoned carts expire after an hour so the `expired` webhook tidies up pending orders.
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
       success_url: `${site}/checkout/success`,

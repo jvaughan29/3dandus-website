@@ -11,6 +11,7 @@ const NAV = [
   { href: "/admin/colours", label: "Colours" },
   { href: "/admin/site", label: "Site settings" },
   { href: "/admin/orders", label: "Orders" },
+  { href: "/admin/pickup", label: "Pickup links" },
 ];
 
 interface AdminSession {

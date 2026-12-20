@@ -220,4 +220,5 @@ export type CartItem = z.infer<typeof cartItemSchema>;
 
 export const checkoutRequestSchema = z.object({
   items: z.array(cartItemSchema).min(1).max(MAX_LINES),
+  pickupToken: z.string().min(1).max(100).optional(),
 });

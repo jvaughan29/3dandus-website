@@ -259,3 +259,10 @@
 .admin-total td { font-weight: 600; }
 .admin-back { display: inline-block; margin-bottom: 12px; color: var(--color-muted); text-decoration: none; }
 .admin-back:hover { color: var(--color-text); }
+
+.admin-links { display: grid; gap: 12px; margin-bottom: 24px; }
+.admin-link { display: grid; gap: 10px; }
+.admin-link__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-link__meta { margin: 0; font-size: 0.9rem; }
+.admin-linkcopy { display: flex; gap: 8px; align-items: center; }
+.admin-linkcopy .admin-input { min-width: 0; flex: 1; }

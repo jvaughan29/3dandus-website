@@ -1,4 +1,5 @@
 import type { Context } from "hono";
+import { pickupLines } from "../shared/pickup";
 import { customerConfirmationEmail, ownerNotificationEmail, sendEmail, type OrderEmailData } from "./email";
 import type { Env } from "./env";
 import { getStripe, Stripe } from "./stripe";
@@ -77,11 +78,17 @@ async function markPaid(env: Env, session: Stripe.Checkout.Session) {
   if (!update.meta.changes) return;
 
   const order = await env.DB.prepare(
-    "SELECT id, subtotal_cents, shipping_cents, total_cents FROM orders WHERE stripe_session_id = ?",
+    "SELECT id, subtotal_cents, shipping_cents, total_cents, pickup_link_id, pickup_address FROM orders WHERE stripe_session_id = ?",
   )
     .bind(session.id)
-    .first<{ id: string; subtotal_cents: number; shipping_cents: number; total_cents: number }>();
+    .first<{ id: string; subtotal_cents: number; shipping_cents: number; total_cents: number; pickup_link_id: number | null; pickup_address: string | null }>();
   if (!order) return;
+
+  if (order.pickup_link_id) {
+    await env.DB.prepare("UPDATE pickup_links SET used_at = COALESCE(used_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE id = ?")
+      .bind(order.pickup_link_id)
+      .run();
+  }
 
   const items = await env.DB.prepare(
     "SELECT product_name, colour, size, quantity, unit_price_cents FROM order_items WHERE order_id = ?",
@@ -94,6 +101,7 @@ async function markPaid(env: Env, session: Stripe.Checkout.Session) {
     customerName: name,
     email,
     address: addressLines,
+    pickup: order.pickup_address ? pickupLines(order.pickup_address) : undefined,
     items: items.results.map((i) => ({
       name: i.product_name,
       colour: i.colour,
