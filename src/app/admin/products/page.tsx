@@ -31,7 +31,7 @@ export default function ProductsPage() {
       </div>
 
       <div className="admin-card admin-tablewrap">
-        <table className="admin-table">
+        <table className="admin-table admin-table--stack">
           <thead>
             <tr>
               <th aria-label="Photo" />
@@ -45,15 +45,15 @@ export default function ProductsPage() {
           <tbody>
             {list.map((p) => (
               <tr key={p.slug}>
-                <td>{p.images[0] ? <img className="admin-table__thumb" src={mediaUrl(p.images[0].thumbKey ?? p.images[0].key)} alt="" /> : <span className="admin-table__thumb" style={{ display: "block" }} />}</td>
-                <td>
+                <td className="cell-thumb">{p.images[0] ? <img className="admin-table__thumb" src={mediaUrl(p.images[0].thumbKey ?? p.images[0].key)} alt="" /> : <span className="admin-table__thumb" style={{ display: "block" }} />}</td>
+                <td className="cell-name">
                   <Link className="admin-table__name" href={`/admin/products/edit?slug=${p.slug}`}>
                     {p.name}
                   </Link>
                 </td>
-                <td>{p.type === "seasonal" ? "Seasonal" : "Core"}</td>
-                <td>{p.sizes.length > 1 ? "From " : ""}{formatPrice(p.priceCents)}</td>
-                <td>
+                <td className="cell-range">{p.type === "seasonal" ? "Seasonal" : "Core"}</td>
+                <td className="cell-price">{p.sizes.length > 1 ? "From " : ""}{formatPrice(p.priceCents)}</td>
+                <td className="cell-dots">
                   <div className="admin-dots">
                     {p.colourIds.map((id) => {
                       const c = colourById.get(id);
@@ -62,7 +62,7 @@ export default function ProductsPage() {
                     {p.colourIds.length === 0 && <span className="muted">None</span>}
                   </div>
                 </td>
-                <td>{p.hidden ? <span className="admin-badge admin-badge--muted">Hidden</span> : <span className="admin-badge admin-badge--ok">Visible</span>}</td>
+                <td className="cell-status">{p.hidden ? <span className="admin-badge admin-badge--muted">Hidden</span> : <span className="admin-badge admin-badge--ok">Visible</span>}</td>
               </tr>
             ))}
           </tbody>

@@ -18,7 +18,7 @@
 .admin-top__link:hover { border-bottom-color: currentColor; }
 
 /* Layout */
-.admin-body { flex: 1; display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+.admin-body { flex: 1; display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 .admin-nav { display: flex; flex-direction: column; gap: 4px; padding: 24px 16px; background: var(--color-surface); border-right: 1px solid var(--color-border); }
 .admin-nav__link {
   padding: 10px 14px; border-radius: var(--radius); text-decoration: none; font-weight: 500; color: var(--color-text);
@@ -30,9 +30,10 @@
 @media (max-width: 760px) {
   .admin-top { padding: 10px 16px; }
   .admin-top__email { display: none; }
-  .admin-body { grid-template-columns: 1fr; }
-  .admin-nav { flex-direction: row; overflow-x: auto; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--color-border); }
-  .admin-nav__link { white-space: nowrap; }
+  .admin-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .admin-nav { flex-direction: row; align-items: center; overflow-x: auto; padding: 8px 12px; gap: 2px; border-right: 0; border-bottom: 1px solid var(--color-border); scrollbar-width: none; }
+  .admin-nav::-webkit-scrollbar { display: none; }
+  .admin-nav__link { white-space: nowrap; flex: none; padding: 8px 12px; }
 }
 
 /* Page header */
@@ -147,6 +148,35 @@
 .admin-table__name:hover { text-decoration: underline; }
 .admin-dots { display: flex; gap: 4px; flex-wrap: wrap; }
 .admin-tablewrap { padding: 0; overflow-x: auto; }
+
+/* Wide tables become stacked cards on narrow screens */
+@media (max-width: 760px) {
+  .admin-table--stack, .admin-table--stack tbody, .admin-table--stack tr, .admin-table--stack td { display: block; }
+  .admin-table--stack thead { display: none; }
+  .admin-table--stack tr { display: grid; gap: 2px 12px; padding: 14px; border-bottom: 1px solid var(--color-border); }
+  .admin-table--stack tr:last-child { border-bottom: 0; }
+  .admin-table--stack td { padding: 0; border: 0; min-width: 0; overflow-wrap: anywhere; }
+  .admin-table--stack .admin-num { text-align: right; }
+
+  /* Products: photo | name + status, range and price, colours */
+  .admin-table--stack tr:has(.cell-thumb) { grid-template-columns: 52px max-content minmax(0, 1fr) auto; grid-template-areas: "thumb name name status" "thumb range price price" "thumb dots dots dots"; align-items: center; }
+  .cell-thumb { grid-area: thumb; }
+  .cell-name { grid-area: name; }
+  .cell-status { grid-area: status; justify-self: end; }
+  .cell-range { grid-area: range; }
+  .cell-price { grid-area: price; }
+  .cell-dots { grid-area: dots; margin-top: 4px; }
+  .cell-price { margin-left: -6px; }
+  .cell-price::before { content: "· "; }
+  .cell-range, .cell-price { color: var(--color-muted); font-size: 0.92rem; }
+
+  /* Orders: id and date | status, customer | total, items */
+  .admin-table--stack tr:has(.cell-order) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "order status" "customer total" "items items"; }
+  .cell-order { grid-area: order; }
+  .cell-customer { grid-area: customer; }
+  .cell-total { grid-area: total; align-self: end; font-weight: 600; }
+  .cell-items { grid-area: items; margin-top: 6px; color: var(--color-muted); font-size: 0.92rem; }
+}
 
 /* Colour cards */
 .admin-colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }

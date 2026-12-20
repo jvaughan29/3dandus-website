@@ -53,7 +53,7 @@ export default function OrdersPage() {
         </div>
       ) : (
         <div className="admin-card admin-tablewrap">
-          <table className="admin-table">
+          <table className="admin-table admin-table--stack">
             <thead>
               <tr>
                 <th>Order</th>
@@ -66,19 +66,19 @@ export default function OrdersPage() {
             <tbody>
               {shown.map((o) => (
                 <tr key={o.id}>
-                  <td>
+                  <td className="cell-order">
                     <Link className="admin-table__name" href={`/admin/orders/view?id=${encodeURIComponent(o.id)}`}>
                       {shortId(o.id)}
                     </Link>
                     <div className="muted">{formatDate(o.paidAt)}</div>
                   </td>
-                  <td>
+                  <td className="cell-customer">
                     {o.name ?? "—"}
                     <div className="muted">{o.email}</div>
                   </td>
-                  <td>{o.items.map((i) => `${i.quantity} × ${i.productName}`).join(", ")}</td>
-                  <td className="admin-num">{formatPrice(o.totalCents)}</td>
-                  <td>
+                  <td className="cell-items">{o.items.map((i) => `${i.quantity} × ${i.productName}`).join(", ")}</td>
+                  <td className="admin-num cell-total">{formatPrice(o.totalCents)}</td>
+                  <td className="cell-status">
                     <OrderStatus order={o} />
                     {o.trackingNumber && <div className="muted">{o.trackingNumber}</div>}
                   </td>
