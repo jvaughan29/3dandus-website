@@ -4,6 +4,8 @@ import { createContext, useContext, useEffect, useId, useRef, useState } from "r
 import { getIn } from "@/lib/form-state";
 import { mediaUrl } from "@/lib/images";
 import { swatchBackground } from "@/lib/swatch";
+import { IMAGE_SLOTS, type ImageSlot } from "@shared/media";
+import { ImageCropDialog } from "./ImageCropDialog";
 
 /* ---------- Layout ---------- */
 
@@ -317,11 +319,26 @@ export function ListField({
   );
 }
 
-export function ImagePreview({ imageKey, label }: { imageKey: string; label: string }) {
+export function ImagePreview({ imageKey, label, slot, onChange }: { imageKey: string; label: string; slot: ImageSlot; onChange: (key: string) => void }) {
+  const [replacing, setReplacing] = useState(false);
   return (
     <div className="admin-field">
       <span className="admin-field__label">{label}</span>
-      <img className="admin-preview" src={mediaUrl(imageKey)} alt="" />
+      <img className="admin-preview" style={{ aspectRatio: String(IMAGE_SLOTS[slot].aspect) }} src={mediaUrl(imageKey)} alt="" />
+      <button type="button" className="btn btn--outline btn--sm" style={{ marginTop: 10 }} onClick={() => setReplacing(true)}>
+        Replace image
+      </button>
+      {replacing && (
+        <ImageCropDialog
+          slot={slot}
+          title={`Replace ${label.toLowerCase()}`}
+          onClose={() => setReplacing(false)}
+          onDone={(image) => {
+            onChange(image.key);
+            setReplacing(false);
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { verifyAccessJwt, type JwksFetcher } from "./access";
 import { colourRoutes } from "./colours";
+import { mediaRoutes } from "./media";
 import { productRoutes } from "./products";
 import { siteRoutes } from "./site";
 import { newAdminApp, type AdminApp } from "./types";
@@ -60,6 +61,7 @@ export function createAdminApp(options: { fetchJwks?: JwksFetcher; now?: () => n
   admin.route("/colours", colourRoutes);
   admin.route("/products", productRoutes);
   admin.route("/site", siteRoutes);
+  admin.route("/media", mediaRoutes);
 
   return admin;
 }

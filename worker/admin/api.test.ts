@@ -6,6 +6,7 @@ import { createTestDb } from "./test-db";
 const ORIGIN = "http://localhost:3000";
 const knownMedia = new Set(["products/a/1.webp", "products/a/1.thumb.webp", "products/a/2.webp", "site/hero.webp", "site/story.webp", "site/new.webp"]);
 
+const uploaded: string[] = [];
 let env: Env;
 let sqlite: ReturnType<typeof createTestDb>["sqlite"];
 
@@ -14,7 +15,13 @@ beforeEach(() => {
   sqlite = test.sqlite;
   env = {
     DB: test.db,
-    MEDIA: { head: async (key: string) => (knownMedia.has(key) ? {} : null) },
+    MEDIA: {
+      head: async (key: string) => (knownMedia.has(key) ? {} : null),
+      put: async (key: string) => {
+        knownMedia.add(key);
+        uploaded.push(key);
+      },
+    },
     SITE_URL: "https://shop.example.com",
     DEV_ADMIN_EMAIL: "dev@example.com",
   } as unknown as Env;
@@ -235,5 +242,60 @@ describe("site settings", () => {
     const s = site();
     s.hero.image = "site/missing.webp";
     expect((await call("/site", "PUT", { site: s, updatedAt: json.updatedAt })).status).toBe(400);
+  });
+});
+
+function webp(width: number, height: number) {
+  const b = new Uint8Array(40);
+  const text = (at: number, t: string) => b.set([...t].map((ch) => ch.charCodeAt(0)), at);
+  text(0, "RIFF");
+  text(8, "WEBP");
+  text(12, "VP8X");
+  b.set([(width - 1) & 255, ((width - 1) >> 8) & 255, 0, (height - 1) & 255, ((height - 1) >> 8) & 255, 0], 24);
+  return b;
+}
+
+function jpeg(width: number, height: number) {
+  return new Uint8Array([
+    0xff, 0xd8, 0xff, 0xc0, 0x00, 0x0b, 0x08, height >> 8, height & 255, width >> 8, width & 255, 0x01, 0x01, 0x11, 0x00, 0xff, 0xd9,
+  ]);
+}
+
+async function upload(slot: string, body: BodyInit, type = "image/webp") {
+  const res = await createAdminApp().request(
+    `http://localhost/media?slot=${slot}`,
+    { method: "POST", headers: { origin: ORIGIN, "content-type": type }, body },
+    env,
+  );
+  return { status: res.status, json: (await res.json()) as any };
+}
+
+describe("image uploads", () => {
+  it("stores a correctly shaped WebP and returns its key", async () => {
+    const res = await upload("product", webp(1200, 1200));
+    expect(res.status).toBe(201);
+    expect(res.json.key).toMatch(/^products\/[0-9a-f-]+\.webp$/);
+    expect(uploaded).toContain(res.json.key);
+    expect((await upload("product-thumb", webp(600, 600))).json.key).toMatch(/\.thumb\.webp$/);
+    expect((await upload("hero", webp(1600, 900))).status).toBe(201);
+  });
+
+  it("accepts JPEG too, with the same shape checks", async () => {
+    const ok = await upload("product", jpeg(1200, 1200), "image/jpeg");
+    expect(ok.status).toBe(201);
+    expect(ok.json.key).toMatch(/\.jpg$/);
+    expect((await upload("product-thumb", jpeg(600, 600), "image/jpeg")).json.key).toMatch(/\.thumb\.jpg$/);
+    expect((await upload("product", jpeg(1200, 900), "image/jpeg")).status).toBe(400);
+    expect((await upload("product", webp(1200, 1200), "image/jpeg")).status).toBe(400);
+  });
+
+  it("refuses the wrong shape, size, format or slot", async () => {
+    expect((await upload("product", webp(1200, 900))).status).toBe(400);
+    expect((await upload("product", webp(100, 100))).status).toBe(400);
+    expect((await upload("product", webp(2400, 2400))).status).toBe(400);
+    expect((await upload("product", new Uint8Array([1, 2, 3, 4]))).status).toBe(400);
+    expect((await upload("product", webp(1200, 1200), "image/png")).status).toBe(415);
+    expect((await upload("nope", webp(1200, 1200))).status).toBe(400);
+    expect((await upload("product-thumb", new Uint8Array(300_000))).status).toBe(413);
   });
 });

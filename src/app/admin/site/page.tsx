@@ -139,7 +139,7 @@ function SiteForm({
         <Card title="Homepage">
           <AreaField path="hero.title" label="Headline" rows={2} hint="Press Enter for a line break." />
           <AreaField path="hero.subtitle" label="Subheading" rows={2} />
-          <ImagePreview imageKey={draft.hero.image} label="Banner image" />
+          <ImagePreview imageKey={draft.hero.image} label="Banner image" slot="hero" onChange={(k) => edit("hero.image", k)} />
           <SelectField
             path="home.range"
             label="Range shown on the homepage"
@@ -159,14 +159,14 @@ function SiteForm({
             <TextField path="home.storyCtaLabel" label="Story link text" />
             <TextField path="home.storyCtaHref" label="Story link address" />
           </div>
-          <ImagePreview imageKey={draft.home.storyImage} label="Story image" />
+          <ImagePreview imageKey={draft.home.storyImage} label="Story image" slot="story" onChange={(k) => edit("home.storyImage", k)} />
         </Card>
 
         <Card title="About page">
           <TextField path="about.storyLabel" label="Story label" />
           <TextField path="about.storyHeading" label="Story heading" />
           <AreaField path="about.storyBody" label="Story text" rows={10} hint="Each new line starts a new paragraph." />
-          <ImagePreview imageKey={draft.about.storyImage} label="Story image" />
+          <ImagePreview imageKey={draft.about.storyImage} label="Story image" slot="story" onChange={(k) => edit("about.storyImage", k)} />
           <ListField path="about.quote" label="Quote lines" itemName="Line" addLabel="Add a line" newItem={() => ""} min={1}>
             {(i) => <AreaField path={`about.quote.${i}`} label="Text" rows={2} />}
           </ListField>

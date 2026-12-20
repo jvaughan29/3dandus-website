@@ -11,6 +11,7 @@ import { fieldErrors } from "@shared/form";
 import type { StoredColour, StoredProduct } from "@shared/rows";
 import { productRecordSchema, type ProductRecord } from "@shared/schema";
 import { slugify } from "@shared/slug";
+import { ImageCropDialog } from "./ImageCropDialog";
 import {
   AreaField,
   Banner,
@@ -110,6 +111,7 @@ export function ProductForm({ mode, initial, updatedAt, colours, defaultShipping
   const [message, setMessage] = useState<{ text: string; stale: boolean } | null>(null);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [addingPhoto, setAddingPhoto] = useState(false);
   useUnsavedWarning(dirty);
 
   const clientErrors = validate(draft);
@@ -215,6 +217,9 @@ export function ProductForm({ mode, initial, updatedAt, colours, defaultShipping
                 ))}
               </ul>
             )}
+            <button type="button" className="btn btn--outline btn--sm" onClick={() => setAddingPhoto(true)}>
+              Add a photo
+            </button>
           </Card>
 
           <Card title="Colours" description="The first colour is selected by default on the product page.">
@@ -391,6 +396,17 @@ export function ProductForm({ mode, initial, updatedAt, colours, defaultShipping
       </div>
 
       <SaveBar dirty={dirty} saving={saving} savedAt={savedAt} onSave={save} onDiscard={() => { reset(); setAttempted(false); setServerErrors({}); setMessage(null); }} label={mode === "create" ? "Create product" : "Save changes"} blocked={blocked} />
+      {addingPhoto && (
+        <ImageCropDialog
+          slot="product"
+          title="Add a photo"
+          onClose={() => setAddingPhoto(false)}
+          onDone={(image) => {
+            edit("images", [...draft.images, image]);
+            setAddingPhoto(false);
+          }}
+        />
+      )}
       {deleting && <DeleteDialog name={initial.name} slug={initial.slug} onClose={() => setDeleting(false)} />}
     </FormProvider>
   );

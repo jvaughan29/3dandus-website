@@ -179,3 +179,21 @@
 
 .admin-preview { width: 100%; max-width: 320px; max-height: 200px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--color-border); background: var(--color-surface); }
 .admin-narrow { max-width: 760px; }
+
+/* Photo cropper */
+.admin-drop { display: grid; place-items: center; gap: 4px; padding: 48px 16px; margin-bottom: 16px; text-align: center; border: 2px dashed var(--color-border); border-radius: var(--radius); background: rgba(255, 255, 255, 0.5); cursor: pointer; }
+.admin-drop:hover { border-color: var(--color-accent); }
+.admin-drop input { position: absolute; opacity: 0; width: 0; height: 0; }
+.admin-crop { position: relative; width: 100%; overflow: hidden; border-radius: var(--radius); background: #2a1a1a; cursor: grab; touch-action: none; user-select: none; }
+.admin-crop:active { cursor: grabbing; }
+.admin-crop img { position: absolute; max-width: none; pointer-events: none; }
+.admin-crop::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(33.33% - 0.5px), rgba(255,255,255,0.35) calc(33.33% - 0.5px) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px) calc(66.66% - 0.5px), rgba(255,255,255,0.35) calc(66.66% - 0.5px) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(33.33% - 0.5px), rgba(255,255,255,0.35) calc(33.33% - 0.5px) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px) calc(66.66% - 0.5px), rgba(255,255,255,0.35) calc(66.66% - 0.5px) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px));
+}
+.admin-zoom { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; }
+.admin-zoom input { flex: 1; accent-color: var(--color-accent); }
+.admin-zoom span { color: var(--color-muted); font-size: 1.2rem; line-height: 1; }
+.admin-preview--frame { display: block; }
