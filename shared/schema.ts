@@ -6,14 +6,14 @@ const hexColour = z.string().regex(/^#[0-9a-fA-F]{6}$/, "hex colour like #1a1a1a
 
 export const slugSchema = z
   .string()
-  .min(1)
+  .min(1, "Required")
   .max(80)
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase letters, numbers and single hyphens");
 
 export const colourSchema = z.object({
   /** Slug of the name at creation. Never changes: carts reference it. */
   id: slugSchema,
-  name: z.string().trim().min(1).max(60),
+  name: z.string().trim().min(1, "Required").max(60),
   hex: hexColour,
   /** Second colour of a two-tone option */
   hex2: hexColour.nullish(),
@@ -34,7 +34,7 @@ export interface Size {
   priceCents: number;
 }
 
-const measure = z.number().positive().max(10000).nullable();
+const measure = z.number().positive("Must be more than 0").max(10000, "Too large").nullable();
 const optionalText = (max: number) =>
   z
     .string()
@@ -45,8 +45,8 @@ const optionalText = (max: number) =>
 
 export const productSizeSchema = z.object({
   id: slugSchema,
-  name: z.string().trim().min(1).max(40),
-  priceCents: z.number().int().positive(),
+  name: z.string().trim().min(1, "Required").max(40),
+  priceCents: z.number().int().positive("Enter a price above $0"),
   heightCm: measure,
   printTimeHours: measure,
 });
@@ -61,13 +61,13 @@ export const productImageSchema = z.object({
 export const productRecordSchema = z
   .object({
     slug: slugSchema,
-    name: z.string().trim().min(1).max(100),
+    name: z.string().trim().min(1, "Required").max(100),
     type: z.enum(["seasonal", "normal"]),
     summary: z.string().trim().max(300).default(""),
     /** Blank lines separate paragraphs */
     description: z.string().trim().max(5000).default(""),
     /** With sizes, the lowest size price */
-    priceCents: z.number().int().positive(),
+    priceCents: z.number().int().positive("Enter a price above $0"),
     /** Null: use the site's flat rate */
     shippingCents: z.number().int().nonnegative().nullable(),
     sortOrder: z.number().int().default(100),

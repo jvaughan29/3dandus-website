@@ -2,6 +2,8 @@ export class AdminApiError extends Error {
   constructor(
     public status: number,
     message: string,
+    public fields: Record<string, string> = {},
+    public code?: string,
   ) {
     super(message);
   }
@@ -20,11 +22,11 @@ export async function adminFetch<T>(path: string, init: { method?: string; body?
     throw new AdminApiError(0, "Couldn't reach the server. Check your connection and try again.");
   }
   if (res.ok) return (await res.json()) as T;
-  let message = res.statusText;
+  let body: { error?: string; fields?: Record<string, string>; code?: string } = {};
   try {
-    message = ((await res.json()) as { error?: string }).error ?? message;
+    body = await res.json();
   } catch {
     /* not JSON */
   }
-  throw new AdminApiError(res.status, message || "Something went wrong.");
+  throw new AdminApiError(res.status, body.error || res.statusText || "Something went wrong.", body.fields, body.code);
 }

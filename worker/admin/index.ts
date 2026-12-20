@@ -1,9 +1,8 @@
-import { Hono } from "hono";
-import type { Env } from "../env";
 import { verifyAccessJwt, type JwksFetcher } from "./access";
-
-export type AdminVariables = { adminEmail: string };
-export type AdminApp = Hono<{ Bindings: Env; Variables: AdminVariables }>;
+import { colourRoutes } from "./colours";
+import { productRoutes } from "./products";
+import { siteRoutes } from "./site";
+import { newAdminApp, type AdminApp } from "./types";
 
 const isLocalHost = (hostname: string) => hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
 
@@ -12,7 +11,7 @@ export const parseAllowedEmails = (raw: string | undefined) =>
 
 /** Everything under /api/admin requires a signed-in, allow-listed admin. Fails closed. */
 export function createAdminApp(options: { fetchJwks?: JwksFetcher; now?: () => number } = {}): AdminApp {
-  const admin: AdminApp = new Hono();
+  const admin = newAdminApp();
 
   admin.use("*", async (c, next) => {
     const env = c.env;
@@ -58,6 +57,9 @@ export function createAdminApp(options: { fetchJwks?: JwksFetcher; now?: () => n
   });
 
   admin.get("/me", (c) => c.json({ email: c.get("adminEmail") }));
+  admin.route("/colours", colourRoutes);
+  admin.route("/products", productRoutes);
+  admin.route("/site", siteRoutes);
 
   return admin;
 }
