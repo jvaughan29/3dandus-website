@@ -61,7 +61,7 @@ const product = (over: object = {}) => ({
   includes: null,
   careNote: null,
   images: [{ key: "products/a/1.webp", thumbKey: "products/a/1.thumb.webp" }],
-  colourIds: [],
+  colourIds: ["sky-blue"],
   sizes: [],
   ...over,
 });
@@ -101,7 +101,7 @@ describe("colours", () => {
 
   it("won't delete a colour that products use", async () => {
     await call("/colours", "POST", { colour: colour() });
-    await call("/products", "POST", { product: product({ colourIds: ["sky-blue"] }) });
+    await call("/products", "POST", { product: product() });
     const blocked = await call("/colours/sky-blue", "DELETE");
     expect(blocked.status).toBe(409);
     expect(blocked.json.error).toContain("Tray");
@@ -111,11 +111,13 @@ describe("colours", () => {
 });
 
 describe("products", () => {
-  it("creates and reads back a product with colours and sizes", async () => {
+  beforeEach(async () => {
     await call("/colours", "POST", { colour: colour() });
+  });
+
+  it("creates and reads back a product with colours and sizes", async () => {
     const created = await call("/products", "POST", {
       product: product({
-        colourIds: ["sky-blue"],
         sizes: [
           { id: "large", name: "Large", priceCents: 3000, heightCm: 21, printTimeHours: 5 },
           { id: "small", name: "Small", priceCents: 2000, heightCm: null, printTimeHours: null },
@@ -126,6 +128,12 @@ describe("products", () => {
     expect(created.json.product.priceCents).toBe(2000);
     expect(created.json.product.sizes.map((s: any) => s.id)).toEqual(["large", "small"]);
     expect((await call("/products/tray")).json.product.colourIds).toEqual(["sky-blue"]);
+  });
+
+  it("requires at least one colour", async () => {
+    const res = await call("/products", "POST", { product: product({ colourIds: [] }) });
+    expect(res.status).toBe(400);
+    expect(res.json.fields.colourIds).toBeTruthy();
   });
 
   it("refuses unknown colours, missing images and visible products without images", async () => {

@@ -83,7 +83,7 @@ export const productRecordSchema = z
     careNote: optionalText(300),
     images: z.array(productImageSchema),
     /** In display order; the first is the default */
-    colourIds: z.array(slugSchema),
+    colourIds: z.array(slugSchema).min(1, "Add at least one colour"),
     /** In display order; the first is the default */
     sizes: z.array(productSizeSchema),
   })

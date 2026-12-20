@@ -225,7 +225,7 @@ export function ProductForm({ mode, initial, updatedAt, colours, defaultShipping
           <Card title="Colours" description="The first colour is selected by default on the product page.">
             {colourError && <p className="admin-field__error" role="alert" style={{ marginBottom: 12 }}>{colourError}</p>}
             {chosen.length === 0 ? (
-              <p className="admin-empty-inline">No colour options. Customers just add it to their cart.</p>
+              <p className="admin-empty-inline">No colours yet. Add at least one below.</p>
             ) : (
               <ul className="admin-items">
                 {chosen.map((id, i) => {

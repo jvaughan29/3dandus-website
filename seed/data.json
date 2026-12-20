@@ -280,7 +280,10 @@
           "thumbKey": "products/gilded-baubles/gilded-baubles-6.thumb.webp"
         }
       ],
-      "colourIds": [],
+      "colourIds": [
+        "translucent-orange",
+        "red"
+      ],
       "sizes": []
     },
     {
