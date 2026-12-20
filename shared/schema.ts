@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-/* ---------- Content ---------- */
-
 const hexColour = z.string().regex(/^#[0-9a-fA-F]{6}$/, "hex colour like #1a1a1a");
 
 export const slugSchema = z
@@ -15,7 +13,6 @@ export const colourSchema = z.object({
   id: slugSchema,
   name: z.string().trim().min(1, "Required").max(60),
   hex: hexColour,
-  /** Second colour of a two-tone option */
   hex2: hexColour.nullish(),
 });
 export type Colour = z.infer<typeof colourSchema>;
@@ -115,7 +112,6 @@ export const siteSchema = z.object({
   name: requiredText,
   tagline: requiredText,
   description: requiredText,
-  /** Canonical public URL, used for sitemap and metadata */
   url: z.string().url(),
   contactEmail: z.email(),
   announcement: z.string().default(""),
@@ -130,11 +126,9 @@ export const siteSchema = z.object({
   social: z.array(linkSchema).default([]),
   /** Current seasonal range. `keyword` is the nav label and page heading (e.g. "Christmas"). */
   seasonal: z.object({ keyword: z.string().min(1), intro: z.string().default("") }),
-  /** Intro line under the heading on the shop page */
   shop: z.object({ intro: z.string().default("") }).default({ intro: "" }),
   instagram: z
     .object({
-      /** Intro line under the heading on the Instagram page */
       intro: z.string().default(""),
       /** Instagram username; drives the Follow button */
       handle: z.string().trim().regex(/^[A-Za-z0-9._]*$/, "Username only, without the @").default(""),
@@ -166,7 +160,6 @@ export const siteSchema = z.object({
     storyBody: requiredText,
     /** Kept separate from home.storyImage so the two can use different photos */
     storyImage: z.string().min(1),
-    /** Lines of the pull-quote band */
     quote: z.array(requiredText),
     aboutLabel: requiredText,
     aboutHeading: requiredText,
@@ -183,8 +176,6 @@ export const contentExportSchema = z.object({
   products: z.array(productRecordSchema),
 });
 export type ContentExport = z.infer<typeof contentExportSchema>;
-
-/* ---------- Catalog (derived; shared by storefront cart + Worker) ---------- */
 
 export interface CatalogProduct {
   slug: string;
@@ -203,14 +194,11 @@ export interface Catalog {
   products: CatalogProduct[];
 }
 
-/* ---------- Cart / checkout payloads ---------- */
-
 export const MAX_QTY_PER_LINE = 10;
 export const MAX_LINES = 20;
 
 export const cartItemSchema = z.object({
   slug: z.string().min(1).max(100),
-  /** Omitted for products with no colour options */
   colour: z.string().min(1).max(50).optional(),
   /** Required only for products that have sizes; defaults to the first size. */
   size: z.string().min(1).max(50).optional(),

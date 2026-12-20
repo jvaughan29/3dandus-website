@@ -1,4 +1,3 @@
-/** Decodes a picked file with its camera rotation applied. */
 export const decodeImage = (file: File) => createImageBitmap(file, { imageOrientation: "from-image" });
 
 export function renderCrop(bitmap: ImageBitmap, rect: { sx: number; sy: number; sw: number; sh: number }, width: number, height: number) {

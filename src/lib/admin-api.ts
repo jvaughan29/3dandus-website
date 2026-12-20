@@ -31,9 +31,7 @@ export async function adminFetch<T>(path: string, init: { method?: string; body?
   let body: { error?: string; fields?: Record<string, string>; code?: string } = {};
   try {
     body = await res.json();
-  } catch {
-    /* not JSON */
-  }
+  } catch {}
   throw new AdminApiError(res.status, body.error || res.statusText || "Something went wrong.", body.fields, body.code);
 }
 
@@ -53,8 +51,6 @@ export async function adminUpload(slot: string, image: Blob): Promise<{ key: str
   let message = "The upload failed.";
   try {
     message = ((await res.json()) as { error?: string }).error ?? message;
-  } catch {
-    /* not JSON */
-  }
+  } catch {}
   throw new AdminApiError(res.status, message);
 }

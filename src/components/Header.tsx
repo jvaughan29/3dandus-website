@@ -19,9 +19,7 @@ interface Props {
   name: string;
   nav: { label: string; href: string }[];
   social: { label: string; href: string }[];
-  /** Slugs of products that belong under the seasonal ("Moments") tab */
   seasonalSlugs: string[];
-  /** Product index for the search panel */
   searchItems: SearchItem[];
 }
 

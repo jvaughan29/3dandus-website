@@ -1,9 +1,7 @@
 // Verifies the signed token (Cf-Access-Jwt-Assertion) Cloudflare Access attaches to requests it lets through.
 
 export interface AccessConfig {
-  /** e.g. "yourteam.cloudflareaccess.com" */
   teamDomain: string;
-  /** Audience tag of the Access application */
   aud: string;
 }
 

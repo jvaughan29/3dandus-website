@@ -2,12 +2,9 @@ import type { CartItem, Catalog, CatalogProduct, Colour, Size } from "./schema";
 
 export interface PricedLine {
   product: CatalogProduct;
-  /** Undefined for products with no colour options */
   colour?: Colour;
-  /** Set only for products with size options */
   size?: Size;
   quantity: number;
-  /** Price of one unit (size price if the product has sizes) */
   unitCents: number;
   lineCents: number;
 }
@@ -24,14 +21,7 @@ export const toCents = (dollars: number) => Math.round(dollars * 100);
 export const formatPrice = (cents: number) =>
   new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" }).format(cents / 100);
 
-/**
- * Prices a cart against the catalog. Lines that reference unknown products,
- * colours or sizes are dropped and reported in `invalid`. Quantities of the
- * same product + colour + size are merged. A product with sizes uses its first
- * size when the item doesn't name one.
- *
- * Shipping is the highest per-product rate in the cart (one parcel, flat rate).
- */
+/** Shipping is the highest per-product rate in the cart (one parcel, flat rate). */
 export function priceCart(
   items: CartItem[],
   catalog: Catalog,

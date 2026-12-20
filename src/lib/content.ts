@@ -39,8 +39,6 @@ function readContent(): ContentExport {
 
 const renderMarkdown = (body: string) => marked.parse(body, { async: false }) as string;
 
-/* ---------- Site ---------- */
-
 export function getSite(): SiteConfig {
   const site = structuredClone(readContent().site);
   site.hero.image = mediaUrl(site.hero.image);
@@ -49,8 +47,6 @@ export function getSite(): SiteConfig {
   return site;
 }
 export const getColours = (): Colour[] => readContent().colours;
-
-/* ---------- Products ---------- */
 
 export interface Product {
   slug: string;
@@ -127,8 +123,6 @@ export function getSearchIndex(): SearchItem[] {
     order: p.order,
   }));
 }
-
-/* ---------- Static pages ---------- */
 
 export interface Page {
   slug: string;

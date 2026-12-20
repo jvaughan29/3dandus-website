@@ -12,7 +12,6 @@ interface Props {
   onOpenChange: (open: boolean) => void;
 }
 
-/** Header search: an icon button plus a panel with instant, ranked product results. */
 export function SearchBox({ items, open, onOpenChange }: Props) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -30,7 +29,6 @@ export function SearchBox({ items, open, onOpenChange }: Props) {
     if (returnFocus) buttonRef.current?.focus();
   };
 
-  // Focus the input on open; start fresh each time.
   useEffect(() => {
     if (open) inputRef.current?.focus();
     else {
@@ -39,7 +37,6 @@ export function SearchBox({ items, open, onOpenChange }: Props) {
     }
   }, [open]);
 
-  // Click outside, Escape, and the "/" or Cmd/Ctrl+K shortcuts.
   useEffect(() => {
     const onPointerDown = (e: PointerEvent) => {
       if (open && wrapRef.current && !wrapRef.current.contains(e.target as Node)) onOpenChange(false);

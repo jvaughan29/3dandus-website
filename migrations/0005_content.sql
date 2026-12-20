@@ -2,7 +2,6 @@ CREATE TABLE colours (
   id         TEXT PRIMARY KEY, -- slug of the name at creation; carts reference it, so it never changes
   name       TEXT NOT NULL UNIQUE,
   hex        TEXT NOT NULL CHECK (length(hex) = 7 AND hex GLOB '#*' AND substr(hex, 2) NOT GLOB '*[^0-9a-fA-F]*'),
-  -- second colour of a two-tone option
   hex2       TEXT CHECK (hex2 IS NULL OR (length(hex2) = 7 AND hex2 GLOB '#*' AND substr(hex2, 2) NOT GLOB '*[^0-9a-fA-F]*')),
   sort_order INTEGER NOT NULL DEFAULT 100,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),

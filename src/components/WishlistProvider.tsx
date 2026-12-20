@@ -30,9 +30,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
       if (Array.isArray(stored)) setItems(stored);
-    } catch {
-      /* ignore corrupt storage */
-    }
+    } catch {}
     setReady(true);
   }, []);
 
@@ -40,9 +38,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     if (!ready) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      /* storage unavailable */
-    }
+    } catch {}
   }, [items, ready]);
 
   const has = useCallback((item: CartItem) => items.some((i) => sameItem(i, item)), [items]);

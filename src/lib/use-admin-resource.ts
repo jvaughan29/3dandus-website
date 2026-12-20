@@ -5,7 +5,6 @@ import { adminFetch } from "./admin-api";
 
 type State<T> = { status: "loading" } | { status: "ready"; data: T } | { status: "error"; message: string };
 
-/** Loads `/api/admin<path>` on mount. `reload` fetches again. */
 export function useAdminResource<T>(path: string) {
   const [state, setState] = useState<State<T>>({ status: "loading" });
   const reload = useCallback(() => {

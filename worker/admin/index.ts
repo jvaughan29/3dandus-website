@@ -54,9 +54,7 @@ export function createAdminApp(options: { fetchJwks?: JwksFetcher; now?: () => n
     try {
       const o = new URL(origin);
       ok = o.origin === new URL(c.env.SITE_URL).origin || (isLocalHost(o.hostname) && isLocalHost(new URL(c.req.url).hostname));
-    } catch {
-      /* malformed Origin */
-    }
+    } catch {}
     if (!ok) return c.json({ error: "Cross-site request refused." }, 403);
     return next();
   });

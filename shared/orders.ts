@@ -42,7 +42,6 @@ interface StripeShipping {
   address?: { line1?: string | null; line2?: string | null; city?: string | null; state?: string | null; postal_code?: string | null; country?: string | null } | null;
 }
 
-/** The delivery address as display lines, from the JSON Stripe provided at checkout. */
 export function addressLines(stored: string | null): string[] {
   if (!stored) return [];
   let shipping: StripeShipping | null;

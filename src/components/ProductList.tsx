@@ -1,7 +1,6 @@
 import { ProductCard } from "@/components/ProductCard";
 import type { Product } from "@/lib/content";
 
-/** Shared range view used by the Everyday / seasonal pages and the home page. */
 export function ProductList({
   title,
   intro,

@@ -98,9 +98,7 @@ export function CartProvider({ catalog, children }: { catalog: Catalog; children
         });
         dispatch({ type: "load", items });
       }
-    } catch {
-      /* ignore corrupt storage */
-    }
+    } catch {}
     setReady(true);
   }, [catalog]);
 
@@ -108,9 +106,7 @@ export function CartProvider({ catalog, children }: { catalog: Catalog; children
     if (!ready) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      /* storage unavailable */
-    }
+    } catch {}
   }, [items, ready]);
 
   const add = useCallback((item: CartItem) => dispatch({ type: "add", item }), []);

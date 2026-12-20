@@ -24,7 +24,6 @@ interface View {
 
 const MAX_ZOOM = 4;
 
-/** Pick a photo, frame it in a fixed-shape window, then resize, convert to WebP and upload it. */
 export function ImageCropDialog({ slot, title, onClose, onDone }: { slot: ImageSlot; title: string; onClose: () => void; onDone: (image: UploadedImage) => void }) {
   const spec = IMAGE_SLOTS[slot];
   const frame = useRef<HTMLDivElement>(null);
@@ -54,7 +53,6 @@ export function ImageCropDialog({ slot, title, onClose, onDone }: { slot: ImageS
 
   const geometry = (scale: number) => ({ iw: source!.bitmap.width, ih: source!.bitmap.height, vw, vh, scale });
 
-  // Frame the middle of the photo whenever a photo is chosen or the window changes size.
   useEffect(() => {
     if (!source || !vw) return;
     const scale = coverScale(source.bitmap.width, source.bitmap.height, vw, vh);

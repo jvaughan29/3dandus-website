@@ -16,7 +16,6 @@ export function setIn<T>(obj: T, path: Path, value: unknown): T {
   return clone;
 }
 
-/** A draft copy of `initial` that can be edited by dotted path, with dirty tracking. */
 export function useDraft<T>(initial: T) {
   const [draft, setDraft] = useState<T>(initial);
   const initialJson = useMemo(() => JSON.stringify(initial), [initial]);

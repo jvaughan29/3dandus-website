@@ -11,7 +11,6 @@ export interface Env {
   OWNER_EMAIL: string;
   /** e.g. "yourteam.cloudflareaccess.com" */
   ACCESS_TEAM_DOMAIN: string;
-  /** Audience tag of the Access application */
   ACCESS_AUD: string;
   /** Comma-separated emails allowed into the admin portal. Secret: `wrangler secret put ALLOWED_EMAILS` */
   ALLOWED_EMAILS?: string;

@@ -1,4 +1,3 @@
-/** Pixel size read from a JPEG file's header, or null if the bytes aren't a JPEG image. */
 export function jpegSize(b: Uint8Array): { width: number; height: number } | null {
   if (b.length < 4 || b[0] !== 0xff || b[1] !== 0xd8) return null;
 

@@ -58,7 +58,6 @@ describe("cacheState", () => {
   });
 });
 
-/** Minimal in-memory stand-in for the single-row instagram_cache table. */
 function fakeDb(initial: { payload: string; fetched_at: string; refreshing_at: string | null } | null) {
   let row = initial;
   const db = {

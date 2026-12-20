@@ -7,8 +7,6 @@ import { swatchBackground } from "@/lib/swatch";
 import { IMAGE_SLOTS, type ImageSlot } from "@shared/media";
 import { ImageCropDialog } from "./ImageCropDialog";
 
-/* ---------- Layout ---------- */
-
 export function Field({
   label,
   hint,
@@ -54,8 +52,6 @@ export function Banner({ tone = "error", children }: { tone?: "error" | "success
 export function Swatch({ colour, size = 24 }: { colour: { hex: string; hex2?: string | null }; size?: number }) {
   return <span className="admin-swatch" style={{ background: swatchBackground(colour), width: size, height: size }} aria-hidden="true" />;
 }
-
-/* ---------- Inputs ---------- */
 
 type InputProps = { id?: string; invalid?: boolean };
 
@@ -140,7 +136,6 @@ export function Toggle({ checked, onChange, label, disabled }: { checked: boolea
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
-/** Colour picker plus a hex text box. Only valid six-digit values are passed on. */
 export function HexInput({ id, value, onChange, invalid }: InputProps & { value: string; onChange: (hex: string) => void }) {
   const [text, setText] = useState(value);
   useEffect(() => setText((t) => (normaliseHex(t) === value.toLowerCase() ? t : value)), [value]);
@@ -171,8 +166,6 @@ function normaliseHex(t: string): string | null {
   const m = /^#?([0-9a-fA-F]{6})$/.exec(t.trim());
   return m ? `#${m[1].toLowerCase()}` : null;
 }
-
-/* ---------- Bound fields (read and write the surrounding form's draft by path) ---------- */
 
 interface FormApi {
   draft: unknown;
@@ -342,8 +335,6 @@ export function ImagePreview({ imageKey, label, slot, onChange }: { imageKey: st
     </div>
   );
 }
-
-/* ---------- Dialogs and bars ---------- */
 
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);

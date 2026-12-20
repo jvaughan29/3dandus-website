@@ -2,7 +2,6 @@ import Link from "next/link";
 import { formatPrice, type PricedLine } from "@shared/pricing";
 import { swatchBackground } from "@/lib/swatch";
 
-/** A product row shared by the cart and wishlist: thumbnail, name, variant, and caller-supplied actions + right-hand column. */
 export function ProductLine({ line, actions, aside }: { line: PricedLine; actions: React.ReactNode; aside: React.ReactNode }) {
   return (
     <div className="cart__line">

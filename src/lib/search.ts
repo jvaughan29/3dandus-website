@@ -5,7 +5,6 @@ export interface SearchItem {
   summary: string;
   image: string;
   priceCents: number;
-  /** True when the price is a "from" price (several sizes). */
   fromPrice: boolean;
   colours: string[];
   /** Everything else worth matching: details and the description as plain text. */
@@ -13,7 +12,6 @@ export interface SearchItem {
   order: number;
 }
 
-/** Lower-case and strip accents so "Cafe" matches "Café". */
 const normalise = (s: string) =>
   s
     .normalize("NFD")

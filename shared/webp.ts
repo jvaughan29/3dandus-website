@@ -1,7 +1,6 @@
 const ascii = (b: Uint8Array, at: number, text: string) => [...text].every((ch, i) => b[at + i] === ch.charCodeAt(0));
 const u24 = (b: Uint8Array, at: number) => b[at] | (b[at + 1] << 8) | (b[at + 2] << 16);
 
-/** Pixel size read from a WebP file's header, or null if the bytes aren't a WebP image. */
 export function webpSize(b: Uint8Array): { width: number; height: number } | null {
   if (b.length < 30 || !ascii(b, 0, "RIFF") || !ascii(b, 8, "WEBP")) return null;
 

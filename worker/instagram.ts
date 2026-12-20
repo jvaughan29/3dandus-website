@@ -64,7 +64,6 @@ export function normalizeMedia(raw: unknown): InstagramPost[] {
 
 export type CacheState = "fresh" | "stale" | "empty";
 
-/** Pure: how should a cached row be treated at `now`? */
 export function cacheState(row: { fetched_at: string } | null, now: number): CacheState {
   if (!row) return "empty";
   const fetched = Date.parse(row.fetched_at);
@@ -119,7 +118,6 @@ async function writeCache(db: D1Database, posts: InstagramPost[], now: number) {
     .run();
 }
 
-/** Try to become the single in-flight refresher. */
 async function claimRefresh(db: D1Database, now: number): Promise<boolean> {
   const cutoff = new Date(now - REFRESH_LOCK_MS).toISOString();
   const res = await db

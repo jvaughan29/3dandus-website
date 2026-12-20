@@ -13,7 +13,6 @@ type Rows = Record<string, unknown>[];
 const wrangler = (args: string[]) =>
   execFileSync(BIN, args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "inherit"] });
 
-/** Runs read statements and returns the rows of each one. */
 export function d1Query(sql: string, remote: boolean): Rows[] {
   const stdout = wrangler(["d1", "execute", "DB", target(remote), "--command", sql, "--json"]);
   // Wrangler can print progress lines before the JSON.
@@ -21,7 +20,6 @@ export function d1Query(sql: string, remote: boolean): Rows[] {
   return results.map((r) => r.results);
 }
 
-/** Runs a .sql file of write statements. */
 export function d1Exec(file: string, remote: boolean) {
   wrangler(["d1", "execute", "DB", target(remote), "--file", file]);
 }
