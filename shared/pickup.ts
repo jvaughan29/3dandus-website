@@ -35,4 +35,4 @@ export const pickupLines = (address: string) =>
     .map((l) => l.trim())
     .filter(Boolean);
 
-export const pickupPath = (token: string) => `/products?pickup=${encodeURIComponent(token)}`;
+export const pickupPath = (token: string) => `/?pickup=${encodeURIComponent(token)}`;
