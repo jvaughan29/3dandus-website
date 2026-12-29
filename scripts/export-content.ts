@@ -15,7 +15,7 @@ const changedAt = remote ? (d1Query("SELECT changed_at FROM publish_state WHERE 
 const { site: storedSite, colours, products } = assembleContent(d1Query(CONTENT_QUERIES.join(" "), remote));
 
 if (!storedSite) {
-  console.error(`No site settings in the ${remote ? "remote" : "local"} database. Locally, run: npm run db:reset`);
+  console.error(`No site settings in the ${remote ? "remote" : "local"} database. Locally, run: pnpm db:reset`);
   process.exit(1);
 }
 

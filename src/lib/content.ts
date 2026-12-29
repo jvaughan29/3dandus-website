@@ -28,7 +28,7 @@ function readContent(): ContentExport {
   try {
     stat = fs.statSync(CONTENT_FILE);
   } catch {
-    throw new Error("Missing .generated/content.json. Run `npm run content` (it reads the D1 database).");
+    throw new Error("Missing .generated/content.json. Run `pnpm content` (it reads the D1 database).");
   }
   if (cache?.mtimeMs !== stat.mtimeMs) {
     const result = contentExportSchema.safeParse(JSON.parse(fs.readFileSync(CONTENT_FILE, "utf8")));

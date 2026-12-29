@@ -31,12 +31,12 @@ scripts/            Build-time helpers: export content from D1, seed a database,
 
 ## Run it locally from scratch
 
-Prerequisites: Node.js 20 or newer and npm. For payments you also need a free Stripe account (test mode) and the [Stripe CLI](https://docs.stripe.com/stripe-cli).
+Prerequisites: Node.js 20 or newer and [pnpm](https://pnpm.io/). For payments you also need a free Stripe account (test mode) and the [Stripe CLI](https://docs.stripe.com/stripe-cli).
 
 1. Install dependencies:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 2. Create your local environment file and fill in the values:
@@ -54,19 +54,19 @@ Prerequisites: Node.js 20 or newer and npm. For payments you also need a free St
 3. Create the local database, with the starting content and images (takes about a minute):
 
    ```bash
-   npm run db:reset
+   pnpm db:reset
    ```
 
 4. Start the site and the API together:
 
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
    - Site: http://localhost:3000
    - API: http://localhost:8787 (the site proxies `/api/*` to it)
 
-5. In a second terminal, forward Stripe webhooks to the local API and copy the `whsec_...` secret it prints into `.dev.vars` (then restart `npm run dev`):
+5. In a second terminal, forward Stripe webhooks to the local API and copy the `whsec_...` secret it prints into `.dev.vars` (then restart `pnpm dev`):
 
    ```bash
    stripe listen --forward-to localhost:8787/api/stripe-webhook
@@ -75,7 +75,7 @@ Prerequisites: Node.js 20 or newer and npm. For payments you also need a free St
 6. Try a purchase: add a product to the cart, check out, and pay with the Stripe test card `4242 4242 4242 4242` (any future expiry, any CVC). You'll land on the confirmation page, and the order appears in the local database:
 
    ```bash
-   npm run db:orders
+   pnpm db:orders
    ```
 
 Without Stripe keys you can still browse the whole site; only checkout needs them.
@@ -84,19 +84,19 @@ Without Stripe keys you can still browse the whole site; only checkout needs the
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Site (port 3000) and API (port 8787) with hot reload for the site |
-| `npm run build` | Exports content from the database, validates it and builds the static site into `out/` |
-| `npm run typecheck` | Type-checks the site and the Worker |
-| `npm test` | Runs unit tests |
-| `npm run content` | Exports products, colours and site text from the database into the build (runs automatically on dev and build). Re-run it after changing content in the local database while `npm run dev` is running; add `--remote` to read production |
-| `npm run db:seed` | Loads `seed/` into the local database (add `--remote` for production, once) |
-| `npm run db:reset` | Wipes the local database and images, then migrates and seeds them again |
-| `npm run db:migrate` | Applies database migrations to the local database |
-| `npm run db:orders` | Lists recent local orders |
+| `pnpm dev` | Site (port 3000) and API (port 8787) with hot reload for the site |
+| `pnpm build` | Exports content from the database, validates it and builds the static site into `out/` |
+| `pnpm typecheck` | Type-checks the site and the Worker |
+| `pnpm test` | Runs unit tests |
+| `pnpm content` | Exports products, colours and site text from the database into the build (runs automatically on dev and build). Re-run it after changing content in the local database while `pnpm dev` is running; add `--remote` to read production |
+| `pnpm db:seed` | Loads `seed/` into the local database (add `--remote` for production, once) |
+| `pnpm db:reset` | Wipes the local database and images, then migrates and seeds them again |
+| `pnpm db:migrate` | Applies database migrations to the local database |
+| `pnpm db:orders` | Lists recent local orders |
 
 ## Content
 
-Products, colours, site text and images live in D1 and R2. The site is a static export of a snapshot of the database: `npm run content` reads D1 into `.generated/content.json` (and the prices bundled into the Worker), and the build uses that. It reads the **local** database unless `CONTENT_SOURCE=remote` is set (or `--remote` is passed), so don't deploy a build made without it.
+Products, colours, site text and images live in D1 and R2. The site is a static export of a snapshot of the database: `pnpm content` reads D1 into `.generated/content.json` (and the prices bundled into the Worker), and the build uses that. It reads the **local** database unless `CONTENT_SOURCE=remote` is set (or `--remote` is passed), so don't deploy a build made without it.
 
 - **Legal pages**: Markdown files in `content/pages/`. Each file name becomes the URL, e.g. `terms.md` becomes `/terms`.
 - **Logo**: `public/images/logo.webp`.
@@ -108,10 +108,10 @@ Products, colours, site text and images live in D1 and R2. The site is a static 
 Non-secret settings (`SITE_URL`, `EMAIL_FROM`, `OWNER_EMAIL`, `IG_USER_ID`, `PUBLISH_REPO`) are in `wrangler.jsonc`. Set the secrets once, using your live Stripe key and the signing secret of a webhook endpoint pointing at `https://<your-domain>/api/stripe-webhook`:
 
 ```bash
-npx wrangler secret put STRIPE_SECRET_KEY
-npx wrangler secret put STRIPE_WEBHOOK_SECRET
-npx wrangler secret put RESEND_API_KEY
-npx wrangler secret put IG_TOKEN
+pnpm exec wrangler secret put STRIPE_SECRET_KEY
+pnpm exec wrangler secret put STRIPE_WEBHOOK_SECRET
+pnpm exec wrangler secret put RESEND_API_KEY
+pnpm exec wrangler secret put IG_TOKEN
 ```
 
 ### Publishing
@@ -125,17 +125,17 @@ The live site is a static build of the production database, so edits made in the
 The same release by hand:
 
 ```bash
-npx wrangler d1 migrations apply DB --remote
-CONTENT_SOURCE=remote npm run build
-npx wrangler deploy
-npx tsx scripts/mark-published.ts
+pnpm exec wrangler d1 migrations apply DB --remote
+CONTENT_SOURCE=remote pnpm build
+pnpm exec wrangler deploy
+pnpm exec tsx scripts/mark-published.ts
 ```
 
 ## Admin portal
 
 `/admin` and `/api/admin/*` are protected by Cloudflare Access. The Worker verifies Access's token and checks the email against `ALLOWED_EMAILS` (`worker/admin/`). Locally there is no Access: set `DEV_ADMIN_EMAIL` in `.dev.vars` and requests to `localhost` are signed in as that address.
 
-Pages: Products, Colours and Site settings edit the content; photos are cropped to each spot's shape in the browser and uploaded as WebP (JPEG where the browser can't encode WebP). Orders lists paid orders and records shipping. Locally, Publish reports that it isn't set up, and `npm run content` is the way to see edits on the dev site.
+Pages: Products, Colours and Site settings edit the content; photos are cropped to each spot's shape in the browser and uploaded as WebP (JPEG where the browser can't encode WebP). Orders lists paid orders and records shipping. Locally, Publish reports that it isn't set up, and `pnpm content` is the way to see edits on the dev site.
 
 ## Orders
 
