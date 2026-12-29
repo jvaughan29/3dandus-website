@@ -20,7 +20,12 @@ export default function NewProductPage() {
       <div className="admin-pagehead">
         <h1>New product</h1>
       </div>
-      <ProductForm mode="create" initial={blankProduct()} colours={colours.state.data.colours} defaultShippingCents={toCents(site.state.data.site.shippingFlat)} />
+      <ProductForm
+        mode="create"
+        initial={blankProduct()}
+        colours={colours.state.data.colours}
+        defaultShippingCents={toCents(site.state.data.site.shippingFlat)}
+      />
     </>
   );
 }

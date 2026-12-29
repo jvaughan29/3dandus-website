@@ -17,7 +17,7 @@ function PickupNotice() {
   return null;
 }
 
-export function CartView({ pausedMessage }: { pausedMessage: string }) {
+export function CartView({ pausedMessage, continueShoppingHref }: { pausedMessage: string; continueShoppingHref: string }) {
   const { cart, ready, catalog, pickup, setQty, remove } = useCart();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -29,7 +29,7 @@ export function CartView({ pausedMessage }: { pausedMessage: string }) {
       <div className="empty">
         <PickupNotice />
         <p>Your cart is empty.</p>
-        <Link href="/products" className="btn">
+        <Link href={continueShoppingHref} className="btn">
           Continue shopping
         </Link>
       </div>

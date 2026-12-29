@@ -13,6 +13,7 @@ import {
   type SiteConfig,
 } from "../../shared/schema";
 import { toCents } from "../../shared/pricing";
+import { isRangeEnabled } from "../../shared/ranges";
 import { mediaUrl, type ProductImage } from "./images";
 import type { SearchItem } from "./search";
 import { buildSpecs, type Spec } from "./specs";
@@ -70,7 +71,7 @@ export function getProducts(): Product[] {
   const colourById = new Map(colours.map((c) => [c.id, c]));
 
   return products
-    .filter((p) => !p.hidden)
+    .filter((p) => !p.hidden && isRangeEnabled(site.rangePages, p.type))
     .map((p) => ({
       slug: p.slug,
       name: p.name,

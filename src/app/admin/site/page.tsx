@@ -144,12 +144,13 @@ function SiteForm({
             path="home.range"
             label="Range shown on the homepage"
             options={[
-              { value: "seasonal", label: "Seasonal" },
-              { value: "normal", label: "Core" },
+              { value: "seasonal", label: "Seasonal", disabled: !draft.rangePages.seasonalEnabled },
+              { value: "normal", label: "Core", disabled: !draft.rangePages.coreEnabled },
             ]}
           />
-          <TextField path="home.everydayHeading" label="Core range name" hint="Used on buttons and headings." />
-          <TextField path="home.seasonalHeading" label="Seasonal range name" />
+          <ToggleField path="home.showRangeButtons" label="Show range buttons" hint="The Core and Seasonal button section appears only while both range pages are enabled." />
+          <TextField path="home.everydayHeading" label="Core range name" hint="Used on the Core page and its navigation links." />
+          <TextField path="home.seasonalHeading" label="Seasonal range name" hint="Used on Seasonal navigation links." />
           <TextField path="seasonal.keyword" label="Current season" hint="For example “Christmas”." />
           <TextField path="home.seasonalPageHeading" label="Seasonal page heading" hint="{keyword} is replaced by the current season." />
           <AreaField path="seasonal.intro" label="Seasonal page intro" rows={2} />
@@ -185,7 +186,9 @@ function SiteForm({
         </Card>
 
         <Card title="Links">
-          <ListField path="nav" label="Menu" itemName="Link" addLabel="Add a menu link" newItem={() => ({ label: "", href: "/" })}>
+          <ToggleField path="rangePages.coreEnabled" label="Show Core page" hint="Hiding Core pauses its products and removes its menu links. Its direct URL will still work." />
+          <ToggleField path="rangePages.seasonalEnabled" label="Show Seasonal page" hint="Hiding Seasonal pauses its products and removes its menu links. Its direct URL will still work." />
+          <ListField path="nav" label="Other menu links" itemName="Link" addLabel="Add a menu link" newItem={() => ({ label: "", href: "/" })}>
             {(i) => (
               <div className="admin-row">
                 <TextField path={`nav.${i}.label`} label="Text" />

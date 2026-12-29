@@ -4,11 +4,12 @@ import { getPages, getProducts, getSite } from "@/lib/content";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = getSite().url.replace(/\/$/, "");
+  const site = getSite();
+  const base = site.url.replace(/\/$/, "");
   const paths = [
     "",
-    "/products",
-    "/seasonal",
+    ...(site.rangePages.coreEnabled ? ["/core"] : []),
+    ...(site.rangePages.seasonalEnabled ? ["/seasonal"] : []),
     "/instagram",
     "/about",
     "/contact",

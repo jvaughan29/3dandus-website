@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import rangePagesMigration from "../../migrations/0008_range_pages.sql?raw";
 import type { Env } from "../env";
 import { sweepMedia } from "../sweep";
 import { createAdminApp } from "./index";
@@ -251,6 +252,95 @@ describe("site settings", () => {
     const s = site();
     s.hero.image = "site/missing.webp";
     expect((await call("/site", "PUT", { site: s, updatedAt: json.updatedAt })).status).toBe(400);
+  });
+
+  it("validates range pages and configurable links", async () => {
+    const { json } = await call("/site");
+
+    const bothOff = await call("/site", "PUT", {
+      site: { ...site(), rangePages: { coreEnabled: false, seasonalEnabled: false } },
+      updatedAt: json.updatedAt,
+    });
+    expect(bothOff.status).toBe(400);
+    expect(bothOff.json.fields["rangePages.coreEnabled"]).toBeTruthy();
+
+    const hiddenHome = await call("/site", "PUT", {
+      site: { ...site(), rangePages: { coreEnabled: true, seasonalEnabled: false }, home: { ...site().home, range: "seasonal" } },
+      updatedAt: json.updatedAt,
+    });
+    expect(hiddenHome.status).toBe(400);
+    expect(hiddenHome.json.fields["home.range"]).toBeTruthy();
+
+    const badNav = await call("/site", "PUT", {
+      site: {
+        ...site(),
+        nav: [
+          { label: "Core", href: "/products" },
+          { label: "Core abs", href: "https://shop.example.com/products/" },
+          { label: "Core page", href: "/core" },
+          { label: "Seasonal", href: "https://shop.example.com/seasonal" },
+        ],
+      },
+      updatedAt: json.updatedAt,
+    });
+    expect(badNav.status).toBe(400);
+    expect(badNav.json.fields["nav.0.href"]).toBe("The Core collection page is now at /core.");
+    expect(badNav.json.fields["nav.1.href"]).toBe("The Core collection page is now at /core.");
+    expect(badNav.json.fields["nav.2.href"]).toBeTruthy();
+    expect(badNav.json.fields["nav.3.href"]).toBeTruthy();
+
+    const badLinks = await call("/site", "PUT", {
+      site: {
+        ...site(),
+        rangePages: { coreEnabled: true, seasonalEnabled: false },
+        home: { ...site().home, range: "normal", storyCtaHref: "/seasonal" },
+        footerLinks: [{ label: "Old", href: "/products" }, { label: "Seasonal", href: "/seasonal" }],
+      },
+      updatedAt: json.updatedAt,
+    });
+    expect(badLinks.status).toBe(400);
+    expect(badLinks.json.fields["home.storyCtaHref"]).toBeTruthy();
+    expect(badLinks.json.fields["footerLinks.0.href"]).toBe("The Core collection page is now at /core.");
+    expect(badLinks.json.fields["footerLinks.1.href"]).toBeTruthy();
+  });
+
+  it("allows disabling a range even while it has visible products", async () => {
+    await call("/colours", "POST", { colour: colour() });
+    const created = await call("/products", "POST", { product: product({ type: "seasonal", hidden: false }) });
+    expect(created.status).toBe(201);
+
+    const { json } = await call("/site");
+    const saved = await call("/site", "PUT", {
+      site: { ...site(), rangePages: { coreEnabled: true, seasonalEnabled: false }, home: { ...site().home, range: "normal" } },
+      updatedAt: json.updatedAt,
+    });
+    expect(saved.status).toBe(200);
+    expect(saved.json.site.rangePages).toEqual({ coreEnabled: true, seasonalEnabled: false });
+  });
+
+  it("returns raw stored site settings instead of 500 if a legacy link is invalid", async () => {
+    sqlite.prepare("UPDATE site_settings SET data = ? WHERE id = 1").run(
+      JSON.stringify({ ...site(), nav: [{ label: "Old", href: "/products" }] }),
+    );
+    const got = await call("/site");
+    expect(got.status).toBe(200);
+    expect(got.json.site.nav).toEqual([{ label: "Old", href: "/products" }]);
+  });
+
+  it("migrates legacy site settings and removes /products nav entries", () => {
+    const legacy = site();
+    legacy.nav = [
+      { label: "Core", href: "/products" },
+      { label: "Core abs", href: "https://shop.example.com/products/" },
+      { label: "About", href: "/about" },
+    ];
+    sqlite.prepare("UPDATE site_settings SET data = ? WHERE id = 1").run(JSON.stringify(legacy));
+    sqlite.exec(rangePagesMigration);
+    const row = sqlite.prepare("SELECT data FROM site_settings WHERE id = 1").get() as { data: string };
+    const migrated = JSON.parse(row.data);
+    expect(migrated.rangePages).toEqual({ coreEnabled: true, seasonalEnabled: true });
+    expect(migrated.home.showRangeButtons).toBe(true);
+    expect(migrated.nav).toEqual([{ label: "About", href: "/about" }]);
   });
 });
 

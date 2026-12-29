@@ -5,7 +5,7 @@ import { useCart } from "./CartProvider";
 import { ProductLine } from "./ProductLine";
 import { useWishlist } from "./WishlistProvider";
 
-export function WishlistView() {
+export function WishlistView({ continueShoppingHref }: { continueShoppingHref: string }) {
   const { lines, ready, remove } = useWishlist();
   const { add, catalog } = useCart();
 
@@ -15,7 +15,7 @@ export function WishlistView() {
     return (
       <div className="empty">
         <p>Your wishlist is empty.</p>
-        <Link href="/products" className="btn">
+        <Link href={continueShoppingHref} className="btn">
           Browse products
         </Link>
       </div>

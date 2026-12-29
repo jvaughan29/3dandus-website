@@ -19,15 +19,22 @@ interface Props {
   name: string;
   nav: { label: string; href: string }[];
   social: { label: string; href: string }[];
+  coreSlugs: string[];
   seasonalSlugs: string[];
   searchItems: SearchItem[];
 }
 
-export function Header({ name, nav, social, seasonalSlugs, searchItems }: Props) {
+export function Header({ name, nav, social, coreSlugs, seasonalSlugs, searchItems }: Props) {
   const pathname = usePathname();
-  // Product pages live under /products/ regardless of range, so map seasonal ones to the seasonal tab.
+  // Product pages keep /products/ slugs, so map them back to their collection tab.
   const productSlug = pathname.startsWith("/products/") ? pathname.slice("/products/".length) : null;
-  const activePath = productSlug && seasonalSlugs.includes(productSlug) ? "/seasonal" : pathname;
+  const activePath = productSlug
+    ? seasonalSlugs.includes(productSlug)
+      ? "/seasonal"
+      : coreSlugs.includes(productSlug)
+        ? "/core"
+        : pathname
+    : pathname;
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   // The mobile menu and the search panel share the same space, so only one is open at a time.

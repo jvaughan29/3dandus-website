@@ -10,11 +10,11 @@
     "pausedMessage": "We're not taking new orders right now. Please check back soon.",
     "leadTime": "Made to order. Dispatched within 48 hours of order.",
     "shippingFlat": 10,
+    "rangePages": {
+      "coreEnabled": true,
+      "seasonalEnabled": true
+    },
     "nav": [
-      {
-        "label": "Core",
-        "href": "/products"
-      },
       {
         "label": "Instagram",
         "href": "/instagram"
@@ -74,6 +74,7 @@
     },
     "home": {
       "range": "seasonal",
+      "showRangeButtons": true,
       "everydayHeading": "Core",
       "seasonalHeading": "Seasonal",
       "seasonalPageHeading": "Season is {keyword}",

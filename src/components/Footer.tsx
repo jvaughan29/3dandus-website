@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { footerShopLinks } from "@/lib/site-navigation";
+import { isHrefAvailable } from "@shared/ranges";
 import type { SiteConfig } from "@shared/schema";
 
 export function Footer({ site }: { site: SiteConfig }) {
@@ -15,9 +17,7 @@ export function Footer({ site }: { site: SiteConfig }) {
         <div>
           <h3>Shop</h3>
           <ul>
-            {site.nav
-              .flatMap((l) => (l.href === "/products" ? [l, { label: site.home.seasonalHeading, href: "/seasonal" }] : [l]))
-              .map((l) => (
+            {footerShopLinks(site).map((l) => (
               <li key={l.href}>
                 <Link href={l.href}>{l.label}</Link>
               </li>
@@ -27,7 +27,7 @@ export function Footer({ site }: { site: SiteConfig }) {
         <div>
           <h3>Information</h3>
           <ul>
-            {site.footerLinks.map((l) => (
+            {site.footerLinks.filter((l) => isHrefAvailable(l.href, site)).map((l) => (
               <li key={l.href}>
                 <Link href={l.href}>{l.label}</Link>
               </li>

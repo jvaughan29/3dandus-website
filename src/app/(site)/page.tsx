@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProductList } from "@/components/ProductList";
 import { getProducts, getSite } from "@/lib/content";
+import { isHrefAvailable } from "@shared/ranges";
 
 export default function HomePage() {
   const site = getSite();
@@ -8,6 +9,8 @@ export default function HomePage() {
   const products = getProducts().filter(
     (p) => p.type === (seasonal ? "seasonal" : "normal"),
   );
+  const showRangeButtons = site.home.showRangeButtons && site.rangePages.coreEnabled && site.rangePages.seasonalEnabled;
+  const showStoryCta = isHrefAvailable(site.home.storyCtaHref, site);
 
   return (
     <>
@@ -23,22 +26,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="band band--cool">
-        <nav className="container range-links" aria-label="Browse ranges">
-          <Link
-            href="/products"
-            className={`btn${seasonal ? " btn--outline" : ""}`}
-          >
-            {site.home.everydayHeading}
-          </Link>
-          <Link
-            href="/seasonal"
-            className={`btn${seasonal ? "" : " btn--outline"}`}
-          >
-            {site.home.seasonalHeading}
-          </Link>
-        </nav>
-      </div>
+      {showRangeButtons && (
+        <div className="band band--cool">
+          <nav className="container range-links" aria-label="Browse ranges">
+            <Link href="/core" className={`btn${seasonal ? " btn--outline" : ""}`}>
+              {site.home.everydayHeading}
+            </Link>
+            <Link href="/seasonal" className={`btn${seasonal ? "" : " btn--outline"}`}>
+              {site.home.seasonalHeading}
+            </Link>
+          </nav>
+        </div>
+      )}
 
       <section className="band band--warm">
         <ProductList
@@ -56,9 +55,11 @@ export default function HomePage() {
             {site.home.storyBody.split(/\n\s*\n/).map((para, i) => (
               <p key={i}>{para}</p>
             ))}
-            <Link href={site.home.storyCtaHref} className="story__cta">
-              {site.home.storyCtaLabel} <span aria-hidden="true">→</span>
-            </Link>
+            {showStoryCta && (
+              <Link href={site.home.storyCtaHref} className="story__cta">
+                {site.home.storyCtaLabel} <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </div>
           <div className="story__frame">
             <img src={site.home.storyImage} alt="" />

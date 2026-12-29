@@ -4,15 +4,11 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WishlistProvider } from "@/components/WishlistProvider";
 import { getCatalog, getProducts, getSearchIndex, getSite } from "@/lib/content";
+import { headerNavigation } from "@/lib/site-navigation";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const site = getSite();
-  const nav = [
-    { label: "Home", href: "/" },
-    ...site.nav.flatMap((item) =>
-      item.href === "/products" ? [item, { label: site.home.seasonalHeading, href: "/seasonal" }] : [item],
-    ),
-  ];
+  const products = getProducts();
 
   return (
     <>
@@ -20,7 +16,14 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <CartProvider catalog={getCatalog()}>
         <WishlistProvider>
           {site.announcement && <div className="announcement">{site.announcement}</div>}
-          <Header name={site.name} nav={nav} social={site.social} seasonalSlugs={getProducts().filter((p) => p.type === "seasonal").map((p) => p.slug)} searchItems={getSearchIndex()} />
+          <Header
+            name={site.name}
+            nav={headerNavigation(site)}
+            social={site.social}
+            coreSlugs={products.filter((p) => p.type === "normal").map((p) => p.slug)}
+            seasonalSlugs={products.filter((p) => p.type === "seasonal").map((p) => p.slug)}
+            searchItems={getSearchIndex()}
+          />
           <main>{children}</main>
           <Footer site={site} />
         </WishlistProvider>

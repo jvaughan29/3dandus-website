@@ -5,11 +5,14 @@ import { newAdminApp } from "./types";
 
 export const siteRoutes = newAdminApp();
 
-const respond = (site: NonNullable<Awaited<ReturnType<typeof loadContent>>["site"]>) => ({
-  site: site.data,
-  updatedAt: site.updatedAt,
-  updatedBy: site.updatedBy,
-});
+const respond = (site: NonNullable<Awaited<ReturnType<typeof loadContent>>["site"]>) => {
+  const parsed = siteSchema.safeParse(site.data);
+  return {
+    site: parsed.success ? parsed.data : site.data,
+    updatedAt: site.updatedAt,
+    updatedBy: site.updatedBy,
+  };
+};
 
 siteRoutes.get("/", async (c) => {
   const { site } = await loadContent(c.env.DB);

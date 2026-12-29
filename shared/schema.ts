@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isOldProductsListingHref, rangeForHref } from "./ranges";
 
 const hexColour = z.string().regex(/^#[0-9a-fA-F]{6}$/, "hex colour like #1a1a1a");
 
@@ -121,6 +122,13 @@ export const siteSchema = z.object({
   leadTime: requiredText,
   /** Flat shipping rate in AUD dollars */
   shippingFlat: z.number().nonnegative(),
+  rangePages: z
+    .object({
+      coreEnabled: z.boolean().default(true),
+      seasonalEnabled: z.boolean().default(true),
+    })
+    .default({ coreEnabled: true, seasonalEnabled: true }),
+  /** Menu links for pages other than the two product ranges. Range links come from rangePages. */
   nav: z.array(linkSchema),
   footerLinks: z.array(linkSchema),
   social: z.array(linkSchema).default([]),
@@ -143,6 +151,7 @@ export const siteSchema = z.object({
   home: z.object({
     /** Which range the home page shows: the "seasonal" range or the "normal" (everyday) range */
     range: z.enum(["seasonal", "normal"]).default("seasonal"),
+    showRangeButtons: z.boolean().default(true),
     everydayHeading: z.string().default("Everyday"),
     seasonalHeading: z.string().default("Moments"),
     /** Heading on the seasonal page; {keyword} is replaced by seasonal.keyword */
@@ -167,6 +176,67 @@ export const siteSchema = z.object({
     whatWeDoLabel: requiredText,
     whatWeDo: z.array(z.object({ title: requiredText, body: requiredText })),
   }),
+}).superRefine((site, ctx) => {
+  if (!site.rangePages.coreEnabled && !site.rangePages.seasonalEnabled) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["rangePages", "coreEnabled"],
+      message: "Keep at least one product range enabled.",
+    });
+  }
+
+  if (site.home.range === "normal" && !site.rangePages.coreEnabled) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["home", "range"],
+      message: "Choose an enabled range for the homepage, or turn Core back on.",
+    });
+  }
+  if (site.home.range === "seasonal" && !site.rangePages.seasonalEnabled) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["home", "range"],
+      message: "Choose an enabled range for the homepage, or turn Seasonal back on.",
+    });
+  }
+
+  site.nav.forEach((link, i) => {
+    if (isOldProductsListingHref(link.href, site.url)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["nav", i, "href"],
+        message: "The Core collection page is now at /core.",
+      });
+      return;
+    }
+    if (rangeForHref(link.href, site.url)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["nav", i, "href"],
+        message: "Core and Seasonal links are controlled by their range settings.",
+      });
+    }
+  });
+
+  site.footerLinks.forEach((link, i) => {
+    if (isOldProductsListingHref(link.href, site.url)) {
+      ctx.addIssue({ code: "custom", path: ["footerLinks", i, "href"], message: "The Core collection page is now at /core." });
+      return;
+    }
+    const range = rangeForHref(link.href, site.url);
+    if (range && !(range === "normal" ? site.rangePages.coreEnabled : site.rangePages.seasonalEnabled)) {
+      ctx.addIssue({ code: "custom", path: ["footerLinks", i, "href"], message: "Remove this link or enable its range page first." });
+    }
+  });
+
+  if (isOldProductsListingHref(site.home.storyCtaHref, site.url)) {
+    ctx.addIssue({ code: "custom", path: ["home", "storyCtaHref"], message: "The Core collection page is now at /core." });
+  } else {
+    const range = rangeForHref(site.home.storyCtaHref, site.url);
+    if (range && !(range === "normal" ? site.rangePages.coreEnabled : site.rangePages.seasonalEnabled)) {
+      ctx.addIssue({ code: "custom", path: ["home", "storyCtaHref"], message: "Choose an enabled page for this link." });
+    }
+  }
 });
 export type SiteConfig = z.infer<typeof siteSchema>;
 

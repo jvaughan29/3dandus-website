@@ -232,14 +232,14 @@ export function NumberField({ path, label, hint, suffix, prefix, scale, decimals
   );
 }
 
-export function SelectField({ path, label, hint, options }: BoundProps & { options: { value: string; label: string }[] }) {
+export function SelectField({ path, label, hint, options }: BoundProps & { options: { value: string; label: string; disabled?: boolean }[] }) {
   const { draft, set, errors } = useFormApi();
   const id = useId();
   return (
     <Field label={label} hint={hint} error={errors[path]} htmlFor={id}>
       <Select id={id} value={getIn(draft, path)} onChange={(e) => set(path, e.target.value)}>
         {options.map((o) => (
-          <option key={o.value} value={o.value}>
+          <option key={o.value} value={o.value} disabled={o.disabled}>
             {o.label}
           </option>
         ))}
