@@ -258,6 +258,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .page-title { padding: 48px 0 8px; }
 .page-title h1, .page-title h2 { font-size: clamp(2.25rem, 4.5vw, 3.5rem); }
 .page-title p { color: var(--color-muted); max-width: 60ch; }
+@media (min-width: 861px) { .page-title p { max-width: none; } }
 .prose { max-width: 70ch; }
 .prose h2 { margin-top: 1.8em; }
 .prose img { border-radius: var(--radius); margin: 1.5em 0; }
@@ -267,15 +268,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .breadcrumbs a { text-decoration: none; }
 .breadcrumbs a:hover { text-decoration: underline; }
 
-.product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; padding: 24px 0 0; }
+.product { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; padding: 24px 0 0; }
 @media (max-width: 860px) { .product { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.gallery { min-width: 0; }
 .gallery__main {
-  aspect-ratio: 1 / 1; background: var(--color-bg); border-radius: var(--radius);
+  width: 100%; min-width: 0; aspect-ratio: 1 / 1; background: var(--color-bg); border-radius: var(--radius);
   display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
 }
 .gallery__main::-webkit-scrollbar { display: none; }
-.gallery__main img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; scroll-snap-stop: always; }
-.gallery__thumbs { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; }
+.gallery__main img { flex: 0 0 100%; min-width: 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; scroll-snap-stop: always; }
+.gallery__thumbs { display: flex; gap: 10px; max-width: 564px; margin-top: 10px; overflow-x: auto; }
 .gallery__thumb { flex: none; width: 72px; height: 72px; padding: 0; border: 2px solid transparent; border-radius: var(--radius); overflow: hidden; background: var(--color-bg); }
 .gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
 .gallery__thumb[aria-current="true"] { border-color: var(--color-accent); }
