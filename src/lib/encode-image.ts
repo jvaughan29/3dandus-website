@@ -28,10 +28,10 @@ function flatten(canvas: HTMLCanvasElement) {
   return flat;
 }
 
-/** Encodes as WebP where the browser can, otherwise JPEG, lowering the quality until the file fits in `maxBytes`. */
-export async function encodeImage(canvas: HTMLCanvasElement, maxBytes: number): Promise<Blob> {
-  let source = canvas;
-  let type = "image/webp";
+/** Encodes as WebP where the browser can (or JPEG when forced), lowering the quality until the file fits in `maxBytes`. */
+export async function encodeImage(canvas: HTMLCanvasElement, maxBytes: number, format: "auto" | "jpeg" = "auto"): Promise<Blob> {
+  let source = format === "jpeg" ? flatten(canvas) : canvas;
+  let type = format === "jpeg" ? "image/jpeg" : "image/webp";
   for (const quality of QUALITIES) {
     let blob = await toBlob(source, type, quality);
     if (blob && blob.type !== type && type === "image/webp") {

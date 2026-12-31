@@ -7,6 +7,7 @@ import type { Env } from "./env";
 import { getFeed } from "./instagram";
 import { handleMedia } from "./media";
 import { pickupRoutes } from "./pickup";
+import { createSubscribeRoutes } from "./subscribe";
 import { sweepMedia } from "./sweep";
 import { handleStripeWebhook } from "./webhook";
 
@@ -18,6 +19,7 @@ app.route("/admin", createAdminApp());
 
 app.post("/checkout", handleCheckout);
 app.route("/pickup", pickupRoutes);
+app.route("/subscribe", createSubscribeRoutes());
 app.post("/stripe-webhook", handleStripeWebhook);
 
 const contactSchema = z.object({

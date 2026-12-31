@@ -2,10 +2,23 @@ import Link from "next/link";
 import { footerShopLinks } from "@/lib/site-navigation";
 import { isHrefAvailable } from "@shared/ranges";
 import type { SiteConfig } from "@shared/schema";
+import { SubscribeForm } from "./SubscribeForm";
 
 export function Footer({ site }: { site: SiteConfig }) {
   return (
     <footer className="footer">
+      {site.newsletter.enabled && (
+        <div className="footer__subscribe">
+          <div className="container">
+            <SubscribeForm
+              source="footer"
+              variant="band"
+              heading={site.newsletter.heading}
+              intro={site.newsletter.intro}
+            />
+          </div>
+        </div>
+      )}
       <div className="container footer__inner">
         <div>
           <h3>{site.name}</h3>

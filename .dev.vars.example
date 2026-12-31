@@ -8,6 +8,13 @@ STRIPE_WEBHOOK_SECRET=whsec_REPLACE_ME
 
 # Leave RESEND_API_KEY blank to print emails to the terminal instead of sending.
 RESEND_API_KEY=
+# Resend Segment UUID for email alert subscribers (leave blank locally to log instead of calling Resend)
+RESEND_SEGMENT_ID=
+# Marketing/broadcast sender address (replies still go to OWNER_EMAIL)
+MARKETING_EMAIL_FROM=3D&US <hello@3dandus.com.au>
+# Optional Cloudflare Turnstile keys for /api/subscribe bot protection (leave blank locally to skip)
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
 # Where new-order and contact-form notifications go
 OWNER_EMAIL=owner@example.com
 

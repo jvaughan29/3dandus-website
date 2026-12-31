@@ -48,7 +48,10 @@ export async function handleCheckout(c: Context<{ Bindings: Env }>) {
     const session = await getStripe(env).checkout.sessions.create({
       mode: "payment",
       client_reference_id: orderId,
-      metadata: { order_id: orderId },
+      metadata: {
+        order_id: orderId,
+        ...(parsed.data.marketingOptIn ? { marketing_opt_in: "1" } : {}),
+      },
       line_items: cart.lines.map((l) => ({
         quantity: l.quantity,
         price_data: {

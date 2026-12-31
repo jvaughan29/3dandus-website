@@ -88,7 +88,7 @@ export function ImageCropDialog({ slot, title, onClose, onDone }: { slot: ImageS
     setBusy(true);
     setError("");
     try {
-      const fullBlob = await encodeImage(renderCrop(source.bitmap, rect, full.width, full.height), spec.maxBytes);
+      const fullBlob = await encodeImage(renderCrop(source.bitmap, rect, full.width, full.height), spec.maxBytes, spec.format ?? "auto");
       const { key } = await adminUpload(slot, fullBlob);
 
       let thumbKey: string | null = null;

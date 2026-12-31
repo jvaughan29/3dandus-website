@@ -8,7 +8,14 @@ export interface Env {
   /** Leave empty to log emails instead of sending them */
   RESEND_API_KEY?: string;
   EMAIL_FROM: string;
+  /** Marketing/broadcast sender, e.g. "3D&US <hello@3dandus.com.au>" */
+  MARKETING_EMAIL_FROM?: string;
+  /** Resend Segment UUID for newsletter/alert subscribers */
+  RESEND_SEGMENT_ID?: string;
   OWNER_EMAIL: string;
+  /** Optional Cloudflare Turnstile keys for public signup bot protection */
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
   /** e.g. "yourteam.cloudflareaccess.com" */
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;

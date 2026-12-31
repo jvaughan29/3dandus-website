@@ -17,6 +17,8 @@ export async function sweepMedia(env: Pick<Env, "DB" | "MEDIA">, now = Date.now(
   const state = await env.DB.prepare("SELECT published_keys FROM publish_state WHERE id = 1").first<{ published_keys: string }>();
   const keep = collectMediaKeys(site.data, content.products);
   for (const key of JSON.parse(state?.published_keys ?? "[]") as string[]) keep.add(key);
+  const emailImages = await env.DB.prepare("SELECT hero_image_key FROM email_drafts WHERE hero_image_key IS NOT NULL").all<{ hero_image_key: string }>();
+  for (const row of emailImages.results) keep.add(row.hero_image_key);
 
   let deleted = 0;
   let cursor: string | undefined;

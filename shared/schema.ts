@@ -142,6 +142,17 @@ export const siteSchema = z.object({
       handle: z.string().trim().regex(/^[A-Za-z0-9._]*$/, "Username only, without the @").default(""),
     })
     .default({ intro: "", handle: "" }),
+  newsletter: z
+    .object({
+      enabled: z.boolean().default(true),
+      heading: z.string().trim().max(120).default("First to know about new prints & seasonal drops"),
+      intro: z.string().trim().max(300).default("Occasional emails when new designs, colours or seasonal pieces land. Unsubscribe anytime."),
+    })
+    .default({
+      enabled: true,
+      heading: "First to know about new prints & seasonal drops",
+      intro: "Occasional emails when new designs, colours or seasonal pieces land. Unsubscribe anytime.",
+    }),
   /** `image` is an R2 object key */
   hero: z.object({
     title: requiredText,
@@ -279,4 +290,5 @@ export type CartItem = z.infer<typeof cartItemSchema>;
 export const checkoutRequestSchema = z.object({
   items: z.array(cartItemSchema).min(1).max(MAX_LINES),
   pickupToken: z.string().min(1).max(100).optional(),
+  marketingOptIn: z.boolean().optional(),
 });

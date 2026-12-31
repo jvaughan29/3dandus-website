@@ -40,6 +40,9 @@
 	"vars": {
 		"SITE_URL": "https://3dandus.com.au",
 		"EMAIL_FROM": "3D&US <noreply@3dandus.com.au>",
+		"MARKETING_EMAIL_FROM": "3D&US <hello@3dandus.com.au>",
+		"RESEND_SEGMENT_ID": "47c69f7e-16c2-40c6-86b3-3cf471bbcd04",
+		"TURNSTILE_SITE_KEY": "0x4AAAAAAHKw7i3iputHCFMQ",
 		"OWNER_EMAIL": "contact@3dandus.com.au",
 		"IG_USER_ID": "17841451392800025",
 		"PUBLISH_REPO": "jvaughan29/3dandus-website",

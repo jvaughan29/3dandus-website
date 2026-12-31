@@ -6,15 +6,15 @@ title: Privacy Policy
 
 ## What we collect
 
-When you place an order or contact us, we collect your name, email address, delivery address, phone number if you provide one, and the contents of your order or message. Payment details are entered directly on Stripe's secure checkout page. We never see or store your card number.
+When you place an order, contact us, or sign up for email updates, we collect the details you provide — such as your name, email address, delivery address, phone number if you provide one, and the contents of your order or message. Payment details are entered directly on Stripe's secure checkout page. We never see or store your card number.
 
 ## How we use it
 
-We use your information to make and deliver your order, send order confirmations and shipping updates, respond to your enquiries, and meet our legal and accounting obligations. We don't sell your information or use it for marketing without your consent.
+We use your information to make and deliver your order, send order confirmations and shipping updates, respond to your enquiries, and meet our legal and accounting obligations. If you choose to subscribe to our email list (via our website or by ticking the opt-in box before checkout), we use your email address to send occasional announcements about new designs, colours, seasonal drops and shop reopening updates. You can unsubscribe at any time using the link at the bottom of any alert email, and we never sell your information or add you to marketing emails without your consent.
 
 ## Who we share it with
 
-We share information only with the services needed to run the shop: Stripe (payment processing), Australia Post (delivery), Resend (transactional email) and Cloudflare (website hosting and order records). These providers may process data outside Australia under their own privacy policies.
+We share information only with the services needed to run the shop: Stripe (payment processing), Australia Post (delivery), Resend (order emails, email alerts and subscriber list management) and Cloudflare (website hosting, bot protection and order records). These providers may process data outside Australia under their own privacy policies.
 
 ## Cookies and storage
 

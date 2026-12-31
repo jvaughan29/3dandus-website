@@ -7,6 +7,7 @@ import content from "../../migrations/0005_content.sql?raw";
 import publish from "../../migrations/0006_publish.sql?raw";
 import pickup from "../../migrations/0007_pickup_links.sql?raw";
 import rangePages from "../../migrations/0008_range_pages.sql?raw";
+import emailDrafts from "../../migrations/0009_email_drafts.sql?raw";
 
 /** Just enough of D1 on top of an in-memory SQLite database to run the admin routes against the real schema. */
 class Statement {
@@ -36,7 +37,7 @@ class Statement {
 export function createTestDb() {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec("PRAGMA foreign_keys = ON");
-  for (const migration of [init, refunds, itemSize, instagram, content, publish, pickup, rangePages]) sqlite.exec(migration);
+  for (const migration of [init, refunds, itemSize, instagram, content, publish, pickup, rangePages, emailDrafts]) sqlite.exec(migration);
 
   const db = {
     prepare: (sql: string) => new Statement(sqlite, sql),

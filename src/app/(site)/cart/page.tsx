@@ -13,7 +13,7 @@ export default function CartPage() {
         <h1>Your cart</h1>
       </div>
       <div className="section--tight">
-        <CartView pausedMessage={site.pausedMessage} continueShoppingHref={continueShoppingHref(site)} />
+        <CartView pausedMessage={site.pausedMessage} continueShoppingHref={continueShoppingHref(site)} newsletterEnabled={site.newsletter.enabled} />
       </div>
     </div>
   );

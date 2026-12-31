@@ -6,19 +6,20 @@ interface Email {
   subject: string;
   html: string;
   text: string;
+  from?: string;
   replyTo?: string;
 }
 
-export async function sendEmail(env: Env, email: Email): Promise<void> {
+export async function sendEmail(env: Env, email: Email, fetchImpl: typeof fetch = fetch): Promise<void> {
   if (!env.RESEND_API_KEY) {
-    console.log(`[email not sent: RESEND_API_KEY empty]\nTo: ${email.to}\nSubject: ${email.subject}\n\n${email.text}\n`);
+    console.log(`[email not sent: RESEND_API_KEY empty]\nFrom: ${email.from ?? env.EMAIL_FROM}\nTo: ${email.to}\nSubject: ${email.subject}\n\n${email.text}\n`);
     return;
   }
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetchImpl("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: env.EMAIL_FROM,
+      from: email.from ?? env.EMAIL_FROM,
       to: [email.to],
       subject: email.subject,
       html: email.html,

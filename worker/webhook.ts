@@ -2,6 +2,7 @@ import type { Context } from "hono";
 import { pickupLines } from "../shared/pickup";
 import { customerConfirmationEmail, ownerNotificationEmail, sendEmail, type OrderEmailData } from "./email";
 import type { Env } from "./env";
+import { subscribeContact } from "./resend";
 import { getStripe, Stripe } from "./stripe";
 import siteInfo from "./generated/site.json";
 
@@ -115,9 +116,12 @@ async function markPaid(env: Env, session: Stripe.Checkout.Session) {
   };
 
   // The order is already saved; an email failure shouldn't make Stripe retry the webhook.
-  const sends = [sendEmail(env, { to: env.OWNER_EMAIL, ...ownerNotificationEmail(siteInfo.name, data) })];
+  const sends: Promise<unknown>[] = [sendEmail(env, { to: env.OWNER_EMAIL, ...ownerNotificationEmail(siteInfo.name, data) })];
   if (email) {
     sends.push(sendEmail(env, { to: email, ...customerConfirmationEmail(env, siteInfo.name, siteInfo.leadTime, data) }));
+    if (session.metadata?.marketing_opt_in === "1") {
+      sends.push(subscribeContact(env, email, "checkout"));
+    }
   }
   const results = await Promise.allSettled(sends);
   for (const r of results) if (r.status === "rejected") console.error("Email failed", r.reason);

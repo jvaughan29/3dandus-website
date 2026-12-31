@@ -218,6 +218,16 @@ function SiteForm({
           <TextField path="instagram.handle" label="Username" hint="Without the @." />
           <AreaField path="instagram.intro" label="Intro" rows={2} />
         </Card>
+
+        <Card title="Email alerts">
+          <ToggleField
+            path="newsletter.enabled"
+            label="Show email signup"
+            hint="Shows the signup bar in the footer, the paused-orders alert signup, and the optional opt-in checkbox in the cart."
+          />
+          <TextField path="newsletter.heading" label="Heading" />
+          <AreaField path="newsletter.intro" label="Intro" rows={2} />
+        </Card>
       </div>
 
       <SaveBar

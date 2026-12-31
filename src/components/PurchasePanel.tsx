@@ -6,6 +6,7 @@ import { formatPrice } from "@shared/pricing";
 import type { Colour, Size } from "@shared/schema";
 import { swatchBackground } from "@/lib/swatch";
 import { useCart } from "./CartProvider";
+import { SubscribeForm } from "./SubscribeForm";
 import { useWishlist } from "./WishlistProvider";
 
 interface Props {
@@ -15,9 +16,10 @@ interface Props {
   /** Price for products without sizes */
   priceCents: number;
   pausedMessage: string;
+  newsletterEnabled: boolean;
 }
 
-export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage }: Props) {
+export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage, newsletterEnabled }: Props) {
   const { add, catalog } = useCart();
   const wishlist = useWishlist();
   const [colourId, setColourId] = useState(colours[0]?.id);
@@ -40,7 +42,19 @@ export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage 
   return (
     <div>
       <p className="product__price">{formatPrice(unitCents)}</p>
-      {!catalog.acceptingOrders && <p className="notice">{pausedMessage}</p>}
+      {!catalog.acceptingOrders && (
+        <div className="notice notice--paused">
+          <p>{pausedMessage}</p>
+          {newsletterEnabled && (
+            <SubscribeForm
+              source="paused"
+              variant="compact"
+              intro="Leave your email and we’ll let you know when orders reopen."
+              buttonLabel="Notify me"
+            />
+          )}
+        </div>
+      )}
       {sizes.length > 0 && (
         <div className="field">
           <span className="field__label" id="size-label">

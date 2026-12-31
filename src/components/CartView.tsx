@@ -5,6 +5,7 @@ import { useState } from "react";
 import { formatPrice } from "@shared/pricing";
 import { useCart } from "./CartProvider";
 import { ProductLine } from "./ProductLine";
+import { SubscribeForm } from "./SubscribeForm";
 
 function PickupNotice() {
   const { pickup } = useCart();
@@ -17,8 +18,17 @@ function PickupNotice() {
   return null;
 }
 
-export function CartView({ pausedMessage, continueShoppingHref }: { pausedMessage: string; continueShoppingHref: string }) {
+export function CartView({
+  pausedMessage,
+  continueShoppingHref,
+  newsletterEnabled,
+}: {
+  pausedMessage: string;
+  continueShoppingHref: string;
+  newsletterEnabled: boolean;
+}) {
   const { cart, ready, catalog, pickup, setQty, remove } = useCart();
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -46,6 +56,7 @@ export function CartView({ pausedMessage, continueShoppingHref }: { pausedMessag
         body: JSON.stringify({
           items: cart.lines.map((l) => ({ slug: l.product.slug, colour: l.colour?.id, size: l.size?.id, quantity: l.quantity })),
           pickupToken: pickup.status === "valid" ? pickup.token : undefined,
+          ...(newsletterEnabled && marketingOptIn ? { marketingOptIn: true } : {}),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
@@ -103,7 +114,25 @@ export function CartView({ pausedMessage, continueShoppingHref }: { pausedMessag
           <span>Total</span>
           <span>{formatPrice(cart.subtotalCents + shippingCents)}</span>
         </div>
-        {!catalog.acceptingOrders && <p className="notice">{pausedMessage}</p>}
+        {!catalog.acceptingOrders && (
+          <div className="notice notice--paused">
+            <p>{pausedMessage}</p>
+            {newsletterEnabled && (
+              <SubscribeForm
+                source="paused"
+                variant="compact"
+                intro="Leave your email and we’ll let you know when orders reopen."
+                buttonLabel="Notify me"
+              />
+            )}
+          </div>
+        )}
+        {catalog.acceptingOrders && newsletterEnabled && (
+          <label className="cart-optin">
+            <input type="checkbox" checked={marketingOptIn} onChange={(e) => setMarketingOptIn(e.target.checked)} />
+            <span>Email me about new prints &amp; seasonal drops</span>
+          </label>
+        )}
         <button type="button" className="btn btn--block" disabled={busy || !catalog.acceptingOrders} onClick={checkout}>
           {busy ? "Redirecting…" : "Checkout"}
         </button>

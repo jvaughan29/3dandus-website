@@ -67,6 +67,11 @@
       "intro": "See what we’re making, behind-the-scenes and new designs as they happen.",
       "handle": "3d_and_us"
     },
+    "newsletter": {
+      "enabled": true,
+      "heading": "First to know about new prints & seasonal drops",
+      "intro": "Occasional emails when new designs, colours or seasonal pieces land. Unsubscribe anytime."
+    },
     "hero": {
       "title": "Helping turn your mess into\ndecor, one print at a time",
       "subtitle": "Objects for the home, and the moments in it.\nEach printed to order.",

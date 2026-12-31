@@ -60,6 +60,7 @@ export default async function ProductPage({ params }: Props) {
             sizes={product.sizes}
             priceCents={product.priceCents}
             pausedMessage={site.pausedMessage}
+            newsletterEnabled={site.newsletter.enabled}
           />
           <div className="prose" style={{ marginTop: 24 }}>
             {product.description.map((para, i) => (
