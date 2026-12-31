@@ -17,8 +17,18 @@ export async function sweepMedia(env: Pick<Env, "DB" | "MEDIA">, now = Date.now(
   const state = await env.DB.prepare("SELECT published_keys FROM publish_state WHERE id = 1").first<{ published_keys: string }>();
   const keep = collectMediaKeys(site.data, content.products);
   for (const key of JSON.parse(state?.published_keys ?? "[]") as string[]) keep.add(key);
-  const emailImages = await env.DB.prepare("SELECT hero_image_key FROM email_drafts WHERE hero_image_key IS NOT NULL").all<{ hero_image_key: string }>();
-  for (const row of emailImages.results) keep.add(row.hero_image_key);
+  const emailRows = await env.DB.prepare(
+    "SELECT hero_image_key, instagram_card FROM email_drafts WHERE hero_image_key IS NOT NULL OR instagram_card IS NOT NULL",
+  ).all<{ hero_image_key: string | null; instagram_card: string | null }>();
+  for (const row of emailRows.results) {
+    if (row.hero_image_key) keep.add(row.hero_image_key);
+    if (row.instagram_card) {
+      try {
+        const card = JSON.parse(row.instagram_card) as { imageKey?: unknown };
+        if (typeof card.imageKey === "string" && card.imageKey) keep.add(card.imageKey);
+      } catch {}
+    }
+  }
 
   let deleted = 0;
   let cursor: string | undefined;

@@ -49,8 +49,8 @@ export function PurchasePanel({ slug, colours, sizes, priceCents, pausedMessage,
             <SubscribeForm
               source="paused"
               variant="compact"
-              intro="Leave your email and we’ll let you know when orders reopen."
-              buttonLabel="Notify me"
+              intro="Join our email list and we’ll let you know when orders reopen, plus occasional new drops (unsubscribe anytime)."
+              buttonLabel="Join"
             />
           )}
         </div>

@@ -28,7 +28,8 @@ export function createSubscribeRoutes(fetchImpl: typeof fetch = fetch) {
 
   routes.get("/config", (c) => {
     c.header("Cache-Control", "public, max-age=300");
-    return c.json({ turnstileSiteKey: c.env.TURNSTILE_SITE_KEY?.trim() || null });
+    const enabled = Boolean(c.env.TURNSTILE_SITE_KEY?.trim() && c.env.TURNSTILE_SECRET_KEY?.trim());
+    return c.json({ turnstileSiteKey: enabled ? c.env.TURNSTILE_SITE_KEY!.trim() : null });
   });
 
   routes.post("/", async (c) => {

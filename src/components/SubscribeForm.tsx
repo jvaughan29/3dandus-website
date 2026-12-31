@@ -161,7 +161,7 @@ export function SubscribeForm({ source, variant = "band", heading, intro, button
         {heading && <h2 className="subscribe__heading">{heading}</h2>}
         <p className="subscribe__done">
           {source === "paused"
-            ? "Thanks! We’ll email you as soon as orders reopen."
+            ? "Thanks — you’re on the list! We’ll email you when orders reopen and when new pieces drop."
             : "Thanks — you’re on the list! We’ll email you when new pieces drop."}
         </p>
       </div>

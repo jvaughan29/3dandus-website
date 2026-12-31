@@ -12,13 +12,16 @@ function makeEnv(over: Partial<Env> = {}): Env {
 }
 
 describe("public subscribe routes", () => {
-  it("exposes turnstileSiteKey config (or null when unset)", async () => {
+  it("exposes turnstileSiteKey config only when both site and secret keys are set", async () => {
     const app = createSubscribeRoutes();
     const unset = await app.request("/config", {}, makeEnv());
     expect(unset.status).toBe(200);
     expect(await unset.json()).toEqual({ turnstileSiteKey: null });
 
-    const set = await app.request("/config", {}, makeEnv({ TURNSTILE_SITE_KEY: "0xsite" }));
+    const siteOnly = await app.request("/config", {}, makeEnv({ TURNSTILE_SITE_KEY: "0xsite" }));
+    expect(await siteOnly.json()).toEqual({ turnstileSiteKey: null });
+
+    const set = await app.request("/config", {}, makeEnv({ TURNSTILE_SITE_KEY: "0xsite", TURNSTILE_SECRET_KEY: "0xsecret" }));
     expect(await set.json()).toEqual({ turnstileSiteKey: "0xsite" });
   });
 

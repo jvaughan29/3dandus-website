@@ -31,6 +31,19 @@ const safeOptionalHref = z
   .default("")
   .refine((h) => h === "" || h.startsWith("/") || /^https?:\/\/\S+$/.test(h), "Use a page like /seasonal or a full https:// link.");
 
+export const emailInstagramCardSchema = z.object({
+  imageKey: z.string().trim().min(1).max(300),
+  permalink: z
+    .string()
+    .trim()
+    .max(500)
+    .refine((u) => /^https:\/\/(www\.)?instagram\.com\/\S+$/i.test(u), "Must be an Instagram link."),
+  caption: z.string().trim().max(280).default(""),
+  handle: z.string().trim().max(60).default(""),
+  isVideo: z.boolean().optional().default(false),
+});
+export type EmailInstagramCard = z.infer<typeof emailInstagramCardSchema>;
+
 export const emailDraftInputSchema = z.object({
   subject: z.string().trim().max(200).default(""),
   previewText: z.string().trim().max(240).default(""),
@@ -47,6 +60,7 @@ export const emailDraftInputSchema = z.object({
     .max(MAX_FEATURED_PRODUCTS, `Choose up to ${MAX_FEATURED_PRODUCTS} featured products.`)
     .default([])
     .transform((slugs) => [...new Set(slugs)]),
+  instagramCard: emailInstagramCardSchema.nullable().optional().default(null),
   ctaLabel: z.string().trim().max(80).default(""),
   ctaUrl: safeOptionalHref,
 });
@@ -88,6 +102,7 @@ export interface EmailDraftRecord {
   heroImageKey: string | null;
   bodyMarkdown: string;
   productSlugs: string[];
+  instagramCard: EmailInstagramCard | null;
   ctaLabel: string;
   ctaUrl: string;
   status: EmailDraftStatus;
@@ -245,6 +260,33 @@ function renderProductsHtml(products: EmailProductCard[], siteUrl: string, media
   </table>`;
 }
 
+function renderInstagramCardHtml(card: EmailInstagramCard | null | undefined, mediaBase: string): string {
+  if (!card) return "";
+  const img = `${mediaBase}${card.imageKey}`;
+  const headerLabel = card.handle ? `@${card.handle.replace(/^@/, "")}` : "Instagram";
+  const cta = card.isVideo ? "Watch reel on Instagram &rarr;" : "View on Instagram &rarr;";
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 16px;background:#efe0d1;border:1px solid #e8bab4;border-radius:8px;overflow:hidden;">
+    <tr>
+      <td style="padding:10px 14px;border-bottom:1px solid #e8bab4;font-size:13px;color:#7a4a4d;">
+        <strong style="color:#4d0e13;">${escapeHtml(headerLabel)}</strong> &middot; Instagram
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="${escapeHtml(card.permalink)}" style="display:block;text-decoration:none;">
+          <img src="${escapeHtml(img)}" alt="${escapeHtml(card.caption || `Instagram post by ${headerLabel}`)}" width="544" style="display:block;width:100%;height:auto;max-height:460px;object-fit:cover;border:0;">
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:14px 16px 16px;">
+        ${card.caption ? `<p style="margin:0 0 10px;font-size:14px;line-height:1.55;color:#4d0e13;">${escapeHtml(card.caption)}</p>` : ""}
+        <a href="${escapeHtml(card.permalink)}" style="font-size:14px;font-weight:600;color:#6d161d;text-decoration:underline;">${cta}</a>
+      </td>
+    </tr>
+  </table>`;
+}
+
 function markdownToPlainText(markdown: string, siteUrl: string): string {
   return markdown
     .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
@@ -266,6 +308,7 @@ export interface RenderBroadcastOptions {
     previewText: string;
     heroImageKey: string | null;
     bodyMarkdown: string;
+    instagramCard?: EmailInstagramCard | null;
     ctaLabel: string;
     ctaUrl: string;
   };
@@ -301,6 +344,7 @@ export function renderBroadcastEmail({ draft, products, site, mode }: RenderBroa
     : `<p style="margin:0;color:#7a4a4d;font-style:italic;">Start writing your message to see a live preview.</p>`;
 
   const productsHtml = renderProductsHtml(products, origin, mediaBase);
+  const instagramHtml = renderInstagramCardHtml(draft.instagramCard, mediaBase);
 
   const safeCtaUrl = draft.ctaLabel.trim() && draft.ctaUrl.trim() ? resolveEmailUrl(draft.ctaUrl, origin) : null;
   const ctaHtml = safeCtaUrl
@@ -340,6 +384,7 @@ ${preheader}
           <td style="padding:4px 28px 28px;">
             ${bodyHtml}
             ${productsHtml}
+            ${instagramHtml}
             ${ctaHtml}
           </td>
         </tr>
@@ -370,6 +415,13 @@ ${preheader}
       .map((p) => `- ${p.name} (${p.fromPrice ? "From " : ""}${formatPrice(p.priceCents)}): ${origin}/products/${p.slug}`)
       .join("\n");
     textParts.push(`Featured pieces:\n${list}`);
+  }
+  if (draft.instagramCard) {
+    const handle = draft.instagramCard.handle ? `@${draft.instagramCard.handle.replace(/^@/, "")}` : "Instagram";
+    const lines = [`From ${handle} on Instagram:`];
+    if (draft.instagramCard.caption) lines.push(draft.instagramCard.caption);
+    lines.push(draft.instagramCard.permalink);
+    textParts.push(lines.join("\n"));
   }
   if (safeCtaUrl) {
     textParts.push(`${draft.ctaLabel.trim()}: ${safeCtaUrl}`);

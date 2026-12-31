@@ -32,7 +32,7 @@ function seedSite() {
         social: [],
         seasonal: { keyword: "Christmas", intro: "" },
         shop: { intro: "" },
-        instagram: { intro: "", handle: "" },
+        instagram: { intro: "", handle: "3d_and_us" },
         newsletter: { enabled: true, heading: "Updates", intro: "No spam" },
         hero: { title: "Hi", subtitle: "", image: "site/hero.webp" },
         home: {
@@ -73,6 +73,9 @@ beforeEach(() => {
     DB: test.db,
     MEDIA: {
       head: async (key: string) => (mediaKeys.has(key) ? {} : null),
+      put: async (key: string) => {
+        mediaKeys.add(key);
+      },
       list: async () => ({
         objects: [...mediaKeys].map((key) => ({ key, uploaded: new Date("2025-01-01T00:00:00Z") })),
         truncated: false,
@@ -90,6 +93,8 @@ beforeEach(() => {
     OWNER_EMAIL: "contact@3dandus.com.au",
     RESEND_API_KEY: "re_test",
     RESEND_SEGMENT_ID: "seg_123",
+    IG_USER_ID: "17841",
+    IG_TOKEN: "ig_tok",
     DEV_ADMIN_EMAIL: "admin@3dandus.com.au",
   } as unknown as Env;
 });
@@ -300,5 +305,61 @@ describe("admin emails", () => {
 
     const removed = await call("/subscribers/c_2", "DELETE", undefined, mockFetch);
     expect(removed.json.totalCount).toBe(2);
+  });
+
+  it("snapshots an Instagram post thumbnail to R2, saves it on a draft, and protects it in sweepMedia", async () => {
+    const mockFetch: typeof fetch = async (input) => {
+      const url = String(input);
+      if (url.includes("graph.facebook.com")) {
+        return new Response(
+          JSON.stringify({
+            data: [
+              {
+                id: "ig_1",
+                media_type: "VIDEO",
+                media_url: "https://cdn.example/video.mp4",
+                thumbnail_url: "https://cdn.example/thumb.jpg",
+                permalink: "https://www.instagram.com/reel/XYZ/",
+                caption: "Printing a festive tree!",
+                timestamp: "2026-12-20T00:00:00Z",
+              },
+            ],
+          }),
+          { status: 200 },
+        );
+      }
+      if (url === "https://cdn.example/thumb.jpg") {
+        return new Response(new Uint8Array([0xff, 0xd8, 0xff, 0xd9]), {
+          status: 200,
+          headers: { "content-type": "image/jpeg" },
+        });
+      }
+      return new Response("{}", { status: 404 });
+    };
+
+    const feed = await call("/instagram", "GET", undefined, mockFetch);
+    expect(feed.status).toBe(200);
+    expect(feed.json).toMatchObject({ configured: true, handle: "3d_and_us" });
+    expect(feed.json.posts).toHaveLength(1);
+
+    const snap = await call("/instagram-snapshot", "POST", { postId: "ig_1" }, mockFetch);
+    expect(snap.status).toBe(201);
+    expect(snap.json.card).toMatchObject({
+      permalink: "https://www.instagram.com/reel/XYZ/",
+      caption: "Printing a festive tree!",
+      handle: "3d_and_us",
+      isVideo: true,
+    });
+    const igKey = snap.json.card.imageKey as string;
+    expect(igKey).toMatch(/^email\/ig-.*\.jpg$/);
+    expect(mediaKeys.has(igKey)).toBe(true);
+
+    const saved = await call("/drafts", "POST", { draft: sampleDraft({ heroImageKey: null, instagramCard: snap.json.card }) });
+    expect(saved.status).toBe(201);
+    expect(saved.json.draft.instagramCard.imageKey).toBe(igKey);
+
+    // sweepMedia preserves the snapshotted Instagram thumbnail while referenced by the draft.
+    await sweepMedia(env, Date.parse("2026-12-31T00:00:00Z"));
+    expect(mediaKeys.has(igKey)).toBe(true);
   });
 });

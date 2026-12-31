@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AdminApiError, adminFetch } from "@/lib/admin-api";
 import { formatDateTime } from "@/lib/dates";
 import { mediaUrl } from "@/lib/images";
@@ -15,6 +15,7 @@ import {
   type EmailDraftRecord,
   type EmailDraftStatus,
   type EmailImageOption,
+  type EmailInstagramCard,
   type EmailProductCard,
 } from "@shared/newsletter";
 import { formatPrice } from "@shared/pricing";
@@ -36,6 +37,7 @@ const EMPTY_INPUT: EmailDraftInput = {
   heroImageKey: null,
   bodyMarkdown: "",
   productSlugs: [],
+  instagramCard: null,
   ctaLabel: "",
   ctaUrl: "",
 };
@@ -48,6 +50,7 @@ function draftToInput(d: EmailDraftRecord | null): EmailDraftInput {
     heroImageKey: d.heroImageKey,
     bodyMarkdown: d.bodyMarkdown,
     productSlugs: d.productSlugs,
+    instagramCard: d.instagramCard,
     ctaLabel: d.ctaLabel,
     ctaUrl: d.ctaUrl,
   };
@@ -94,6 +97,7 @@ export function EmailComposer({
   const [busy, setBusy] = useState<"" | "save" | "test" | "send" | "cancel" | "delete" | "duplicate">("");
   const [previewWidth, setPreviewWidth] = useState<"desktop" | "mobile">("desktop");
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [pickingInstagram, setPickingInstagram] = useState(false);
   const [confirmSend, setConfirmSend] = useState(false);
   const [scheduling, setScheduling] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -511,6 +515,53 @@ export function EmailComposer({
             )}
           </Card>
 
+          <Card
+            title="Instagram post preview (optional)"
+            description="Include a clickable preview card for one of your recent Instagram posts. Its thumbnail is saved to your media bucket so it never expires."
+          >
+            {form.instagramCard ? (
+              <div className="admin-ig-selected">
+                <img className="admin-ig-selected__thumb" src={mediaUrl(form.instagramCard.imageKey)} alt="" />
+                <div className="admin-ig-selected__body">
+                  <Field label="Caption snippet" hint="Shown beneath the Instagram photo in the email.">
+                    <TextArea
+                      rows={3}
+                      maxLength={280}
+                      disabled={readOnly}
+                      value={form.instagramCard.caption}
+                      onChange={(e) =>
+                        update("instagramCard", form.instagramCard ? { ...form.instagramCard, caption: e.target.value } : null)
+                      }
+                    />
+                  </Field>
+                  <p className="muted" style={{ fontSize: "0.85rem", margin: "0 0 10px", overflowWrap: "anywhere" }}>
+                    Link:{" "}
+                    <a href={form.instagramCard.permalink} target="_blank" rel="noreferrer">
+                      {form.instagramCard.permalink}
+                    </a>
+                  </p>
+                  {!readOnly && (
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                      <button type="button" className="btn btn--outline btn--sm" onClick={() => setPickingInstagram(true)}>
+                        Change post
+                      </button>
+                      <button type="button" className="btn btn--outline btn--sm" onClick={() => update("instagramCard", null)}>
+                        Remove
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              !readOnly && (
+                <button type="button" className="btn btn--outline btn--sm" onClick={() => setPickingInstagram(true)}>
+                  Pick an Instagram post
+                </button>
+              )
+            )}
+            {errors.instagramCard && <p className="admin-field__error" role="alert">{errors.instagramCard}</p>}
+          </Card>
+
           <Card title="Call-to-action button (optional)" description="Add a burgundy button at the bottom of the email.">
             <div className="admin-row">
               <Field label="Button label" error={errors.ctaLabel}>
@@ -673,6 +724,16 @@ export function EmailComposer({
         />
       )}
 
+      {pickingInstagram && (
+        <InstagramPostModal
+          onClose={() => setPickingInstagram(false)}
+          onSelected={(card) => {
+            update("instagramCard", card);
+            setPickingInstagram(false);
+          }}
+        />
+      )}
+
       {confirmSend && (
         <Modal title="Send broadcast now?" onClose={() => setConfirmSend(false)}>
           <p>
@@ -782,6 +843,93 @@ function ScheduleModal({
         </button>
         <button type="button" className="btn btn--sm" disabled={busy} onClick={submit}>
           {busy ? "Scheduling…" : "Schedule broadcast"}
+        </button>
+      </div>
+    </Modal>
+  );
+}
+
+interface InstagramFeedItem {
+  id: string;
+  type: "image" | "video" | "carousel";
+  imageUrl: string;
+  permalink: string;
+  caption: string;
+}
+
+function InstagramPostModal({
+  onClose,
+  onSelected,
+}: {
+  onClose: () => void;
+  onSelected: (card: EmailInstagramCard) => void;
+}) {
+  const [state, setState] = useState<
+    | { status: "loading" }
+    | { status: "error"; message: string }
+    | { status: "ready"; configured: boolean; handle: string; posts: InstagramFeedItem[] }
+  >({ status: "loading" });
+  const [pickingId, setPickingId] = useState<string | null>(null);
+  const [pickError, setPickError] = useState("");
+
+  useEffect(() => {
+    adminFetch<{ configured: boolean; handle: string; posts: InstagramFeedItem[] }>("/emails/instagram").then(
+      (res) => setState({ status: "ready", ...res }),
+      (err: Error) => setState({ status: "error", message: err.message }),
+    );
+  }, []);
+
+  async function pick(postId: string) {
+    setPickingId(postId);
+    setPickError("");
+    try {
+      const res = await adminFetch<{ card: EmailInstagramCard }>("/emails/instagram-snapshot", {
+        method: "POST",
+        body: { postId },
+      });
+      onSelected(res.card);
+    } catch (err) {
+      setPickError(err instanceof Error ? err.message : "Could not attach Instagram post.");
+      setPickingId(null);
+    }
+  }
+
+  return (
+    <Modal title="Pick an Instagram post" onClose={onClose}>
+      {pickError && <Banner>{pickError}</Banner>}
+      {state.status === "loading" ? (
+        <p className="muted" role="status">Loading recent posts…</p>
+      ) : state.status === "error" ? (
+        <Banner>{state.message}</Banner>
+      ) : !state.configured ? (
+        <p className="muted">Instagram isn’t configured in this environment (set <code>IG_TOKEN</code>).</p>
+      ) : state.posts.length === 0 ? (
+        <p className="muted">No Instagram posts found yet.</p>
+      ) : (
+        <>
+          <p className="muted" style={{ marginTop: 0, fontSize: "0.9rem" }}>
+            Click a post{state.handle ? ` from @${state.handle}` : ""} to add a permanent preview card to your email.
+          </p>
+          <div className="admin-ig-grid">
+            {state.posts.map((post) => (
+              <button
+                key={post.id}
+                type="button"
+                className="admin-ig-tile"
+                disabled={pickingId !== null}
+                onClick={() => void pick(post.id)}
+              >
+                <img src={post.imageUrl} alt={post.caption.slice(0, 60) || "Instagram post"} />
+                {post.type === "video" && <span className="admin-ig-tile__badge">Reel</span>}
+                {pickingId === post.id && <span className="admin-ig-tile__busy">Saving…</span>}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      <div className="admin-modal__actions">
+        <button type="button" className="btn btn--outline btn--sm" disabled={pickingId !== null} onClick={onClose}>
+          Close
         </button>
       </div>
     </Modal>

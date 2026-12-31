@@ -276,3 +276,13 @@
 .admin-email-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
 .admin-email-stat__value { font-family: var(--font-heading); font-size: 1.8rem; margin-top: 4px; }
 .admin-email-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+
+.admin-ig-selected { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: start; }
+.admin-ig-selected__thumb { width: 120px; height: 120px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--color-border); background: var(--color-surface); }
+@media (max-width: 560px) { .admin-ig-selected { grid-template-columns: 1fr; } }
+.admin-ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-height: 360px; overflow-y: auto; margin-bottom: 12px; }
+.admin-ig-tile { position: relative; aspect-ratio: 1 / 1; padding: 0; border: 2px solid transparent; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); }
+.admin-ig-tile:hover:not(:disabled) { border-color: var(--color-accent); }
+.admin-ig-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.admin-ig-tile__badge { position: absolute; top: 6px; right: 6px; padding: 2px 6px; border-radius: 4px; background: rgba(77, 14, 19, 0.85); color: #efe0d1; font-size: 0.7rem; font-weight: 500; }
+.admin-ig-tile__busy { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(77, 14, 19, 0.65); color: #fff; font-size: 0.85rem; font-weight: 500; }

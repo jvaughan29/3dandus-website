@@ -99,4 +99,34 @@ describe("renderBroadcastEmail", () => {
     expect(test.html).toContain('href="https://3dandus.com.au/?unsubscribe=preview"');
     expect(test.html).not.toContain(RESEND_UNSUBSCRIBE_PLACEHOLDER);
   });
+
+  it("renders an optional Instagram preview card in both HTML and plain text", () => {
+    const out = renderBroadcastEmail({
+      draft: {
+        subject: "Behind the scenes",
+        previewText: "",
+        heroImageKey: null,
+        bodyMarkdown: "Watch us print this tray.",
+        instagramCard: {
+          imageKey: "email/ig-123.jpg",
+          permalink: "https://www.instagram.com/reel/ABC123/",
+          caption: "Fresh off the print bed!",
+          handle: "3d_and_us",
+          isVideo: true,
+        },
+        ctaLabel: "",
+        ctaUrl: "",
+      },
+      products: [],
+      site,
+      mode: "broadcast",
+    });
+
+    expect(out.html).toContain("@3d_and_us");
+    expect(out.html).toContain("https://3dandus.com.au/media/email/ig-123.jpg");
+    expect(out.html).toContain("https://www.instagram.com/reel/ABC123/");
+    expect(out.html).toContain("Watch reel on Instagram");
+    expect(out.text).toContain("From @3d_and_us on Instagram:");
+    expect(out.text).toContain("https://www.instagram.com/reel/ABC123/");
+  });
 });

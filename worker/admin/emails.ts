@@ -2,18 +2,21 @@ import {
   adminSubscriberInputSchema,
   emailDraftInputSchema,
   emailDraftReadySchema,
+  emailInstagramCardSchema,
   emailSendRequestSchema,
   renderBroadcastEmail,
   validateScheduledAt,
   type EmailDraftRecord,
   type EmailDraftStatus,
   type EmailImageOption,
+  type EmailInstagramCard,
   type EmailProductCard,
 } from "../../shared/newsletter";
 import { fieldErrors } from "../../shared/form";
 import { siteSchema, type ProductRecord, type SiteConfig } from "../../shared/schema";
 import { sendEmail } from "../email";
 import type { Env } from "../env";
+import { getFeed } from "../instagram";
 import {
   ResendApiError,
   cancelBroadcast,
@@ -39,6 +42,7 @@ interface DraftRow {
   hero_image_key: string | null;
   body_markdown: string;
   product_slugs: string;
+  instagram_card: string | null;
   cta_label: string;
   cta_url: string;
   status: EmailDraftStatus;
@@ -51,7 +55,7 @@ interface DraftRow {
 }
 
 const COLUMNS =
-  "id, subject, preview_text, hero_image_key, body_markdown, product_slugs, cta_label, cta_url, status, resend_broadcast_id, scheduled_at, sent_at, created_at, updated_at, updated_by";
+  "id, subject, preview_text, hero_image_key, body_markdown, product_slugs, instagram_card, cta_label, cta_url, status, resend_broadcast_id, scheduled_at, sent_at, created_at, updated_at, updated_by";
 
 function parseSlugs(raw: string): string[] {
   try {
@@ -59,6 +63,16 @@ function parseSlugs(raw: string): string[] {
     return Array.isArray(parsed) ? parsed.filter((s): s is string => typeof s === "string") : [];
   } catch {
     return [];
+  }
+}
+
+function parseInstagramCard(raw: string | null): EmailInstagramCard | null {
+  if (!raw) return null;
+  try {
+    const parsed = emailInstagramCardSchema.safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
   }
 }
 
@@ -70,6 +84,7 @@ function toDraft(row: DraftRow): EmailDraftRecord {
     heroImageKey: row.hero_image_key,
     bodyMarkdown: row.body_markdown,
     productSlugs: parseSlugs(row.product_slugs),
+    instagramCard: parseInstagramCard(row.instagram_card),
     ctaLabel: row.cta_label,
     ctaUrl: row.cta_url,
     status: row.status,
@@ -159,6 +174,7 @@ async function loadSiteAndProducts(env: Env) {
       url: (site?.url ?? env.SITE_URL).replace(/\/$/, ""),
       contactEmail: site?.contactEmail ?? env.OWNER_EMAIL,
     },
+    instagramHandle: site?.instagram.handle ?? "",
     products: toProductCards(products),
     siteImages: site ? collectSiteImages(site, products) : [],
   };
@@ -201,16 +217,28 @@ export function createEmailRoutes(fetchImpl: typeof fetch = fetch) {
     if ("response" in body) return body.response;
     const d = body.value;
 
-    if (d.heroImageKey && (await missingMedia(c.env, [d.heroImageKey])).length > 0) {
-      return rejected(c, { heroImageKey: "That image could not be found. Choose or upload it again." });
+    const missing = await missingMedia(c.env, [d.heroImageKey, d.instagramCard?.imageKey ?? null]);
+    if (missing.length > 0) {
+      const field = d.heroImageKey && missing.includes(d.heroImageKey) ? "heroImageKey" : "instagramCard";
+      return rejected(c, { [field]: "That image could not be found. Choose or upload it again." });
     }
 
     const admin = c.get("adminEmail");
     const inserted = await c.env.DB.prepare(
-      `INSERT INTO email_drafts (subject, preview_text, hero_image_key, body_markdown, product_slugs, cta_label, cta_url, updated_by)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING ${COLUMNS}`,
+      `INSERT INTO email_drafts (subject, preview_text, hero_image_key, body_markdown, product_slugs, instagram_card, cta_label, cta_url, updated_by)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING ${COLUMNS}`,
     )
-      .bind(d.subject, d.previewText, d.heroImageKey, d.bodyMarkdown, JSON.stringify(d.productSlugs), d.ctaLabel, d.ctaUrl, admin)
+      .bind(
+        d.subject,
+        d.previewText,
+        d.heroImageKey,
+        d.bodyMarkdown,
+        JSON.stringify(d.productSlugs),
+        d.instagramCard ? JSON.stringify(d.instagramCard) : null,
+        d.ctaLabel,
+        d.ctaUrl,
+        admin,
+      )
       .first<DraftRow>();
 
     const drafts = (await listDraftRows(c.env.DB)).map(toDraft);
@@ -230,17 +258,30 @@ export function createEmailRoutes(fetchImpl: typeof fetch = fetch) {
     if (body.updatedAt && body.updatedAt !== existing.updated_at) return stale(c);
     const d = body.value;
 
-    if (d.heroImageKey && (await missingMedia(c.env, [d.heroImageKey])).length > 0) {
-      return rejected(c, { heroImageKey: "That image could not be found. Choose or upload it again." });
+    const missing = await missingMedia(c.env, [d.heroImageKey, d.instagramCard?.imageKey ?? null]);
+    if (missing.length > 0) {
+      const field = d.heroImageKey && missing.includes(d.heroImageKey) ? "heroImageKey" : "instagramCard";
+      return rejected(c, { [field]: "That image could not be found. Choose or upload it again." });
     }
 
     await c.env.DB.prepare(
       `UPDATE email_drafts
-       SET subject = ?, preview_text = ?, hero_image_key = ?, body_markdown = ?, product_slugs = ?, cta_label = ?, cta_url = ?,
+       SET subject = ?, preview_text = ?, hero_image_key = ?, body_markdown = ?, product_slugs = ?, instagram_card = ?, cta_label = ?, cta_url = ?,
            updated_at = ${NOW_SQL}, updated_by = ?
        WHERE id = ?`,
     )
-      .bind(d.subject, d.previewText, d.heroImageKey, d.bodyMarkdown, JSON.stringify(d.productSlugs), d.ctaLabel, d.ctaUrl, c.get("adminEmail"), existing.id)
+      .bind(
+        d.subject,
+        d.previewText,
+        d.heroImageKey,
+        d.bodyMarkdown,
+        JSON.stringify(d.productSlugs),
+        d.instagramCard ? JSON.stringify(d.instagramCard) : null,
+        d.ctaLabel,
+        d.ctaUrl,
+        c.get("adminEmail"),
+        existing.id,
+      )
       .run();
 
     const updated = await findDraftRow(c.env.DB, String(existing.id));
@@ -253,8 +294,8 @@ export function createEmailRoutes(fetchImpl: typeof fetch = fetch) {
     if (!existing) return notFound(c, "Email");
 
     const inserted = await c.env.DB.prepare(
-      `INSERT INTO email_drafts (subject, preview_text, hero_image_key, body_markdown, product_slugs, cta_label, cta_url, updated_by)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING ${COLUMNS}`,
+      `INSERT INTO email_drafts (subject, preview_text, hero_image_key, body_markdown, product_slugs, instagram_card, cta_label, cta_url, updated_by)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING ${COLUMNS}`,
     )
       .bind(
         existing.subject ? `${existing.subject} (copy)`.slice(0, 200) : "",
@@ -262,6 +303,7 @@ export function createEmailRoutes(fetchImpl: typeof fetch = fetch) {
         existing.hero_image_key,
         existing.body_markdown,
         existing.product_slugs,
+        existing.instagram_card,
         existing.cta_label,
         existing.cta_url,
         c.get("adminEmail"),
@@ -429,6 +471,76 @@ export function createEmailRoutes(fetchImpl: typeof fetch = fetch) {
     const updated = await findDraftRow(c.env.DB, String(row.id));
     const drafts = (await listDraftRows(c.env.DB)).map(toDraft);
     return c.json({ draft: updated ? toDraft(updated) : null, drafts });
+  });
+
+  routes.get("/instagram", async (c) => {
+    const { instagramHandle } = await loadSiteAndProducts(c.env);
+    if (!c.env.IG_TOKEN || !c.env.IG_USER_ID) {
+      return c.json({ configured: false, handle: instagramHandle, posts: [] });
+    }
+    const waitUntil = (p: Promise<unknown>) => {
+      try {
+        c.executionCtx.waitUntil(p);
+      } catch {
+        void p;
+      }
+    };
+    const feed = await getFeed({ env: c.env, waitUntil, fetchImpl });
+    if ("error" in feed) return c.json({ error: "Could not load Instagram posts right now." }, 502);
+    return c.json({ configured: true, handle: instagramHandle, posts: feed.posts.slice(0, 18) });
+  });
+
+  routes.post("/instagram-snapshot", async (c) => {
+    const body = (await c.req.json().catch(() => null)) as { postId?: unknown } | null;
+    const postId = typeof body?.postId === "string" ? body.postId.trim() : "";
+    if (!postId) return c.json({ error: "Choose an Instagram post." }, 400);
+
+    const waitUntil = (p: Promise<unknown>) => {
+      try {
+        c.executionCtx.waitUntil(p);
+      } catch {
+        void p;
+      }
+    };
+    const [{ instagramHandle }, feed] = await Promise.all([
+      loadSiteAndProducts(c.env),
+      getFeed({ env: c.env, waitUntil, fetchImpl }),
+    ]);
+    if ("error" in feed) return c.json({ error: "Could not load Instagram feed." }, 502);
+    const post = feed.posts.find((p) => p.id === postId);
+    if (!post) return notFound(c, "Instagram post");
+
+    let imgRes: Response;
+    try {
+      imgRes = await fetchImpl(post.imageUrl);
+    } catch {
+      return c.json({ error: "Could not download the Instagram thumbnail." }, 502);
+    }
+    if (!imgRes.ok) return c.json({ error: "Could not download the Instagram thumbnail." }, 502);
+
+    const contentType = (imgRes.headers.get("content-type") ?? "image/jpeg").split(";")[0].trim().toLowerCase();
+    const extMap: Record<string, string> = { "image/jpeg": "jpg", "image/jpg": "jpg", "image/png": "png", "image/webp": "webp" };
+    const ext = extMap[contentType];
+    if (!ext) return c.json({ error: "Unsupported Instagram thumbnail format." }, 400);
+
+    const bytes = new Uint8Array(await imgRes.arrayBuffer());
+    if (bytes.length === 0 || bytes.length > 3_000_000) {
+      return c.json({ error: "Instagram thumbnail was empty or too large." }, 400);
+    }
+
+    const imageKey = `email/ig-${crypto.randomUUID()}.${ext}`;
+    await c.env.MEDIA.put(imageKey, bytes, { httpMetadata: { contentType: contentType === "image/jpg" ? "image/jpeg" : contentType } });
+
+    const trimmedCaption = post.caption.replace(/\s+/g, " ").trim();
+    const caption = trimmedCaption.length > 220 ? `${trimmedCaption.slice(0, 217).trimEnd()}…` : trimmedCaption;
+    const card: EmailInstagramCard = {
+      imageKey,
+      permalink: post.permalink,
+      caption,
+      handle: instagramHandle,
+      isVideo: post.type === "video",
+    };
+    return c.json({ card }, 201);
   });
 
   async function subscribersPayload(env: Env) {
